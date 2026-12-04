@@ -1,41 +1,79 @@
-/** Planos de thumbnail da página /thumbnails.
-    PREÇOS E DETALHES AGUARDANDO O DONO: não inventar valores, prazos, revisões ou quantidades.
-    Enquanto `price` for null, o card mostra "Sob consulta" (coerente com "Orçamentos sem compromisso"). */
+/** Planos mensais de thumbnail da página /thumbnails (valores e condições definidos pelo dono). */
 export type ThumbnailPlan = {
   id: string;
   name: string;
-  description: string;
-  price: string | null;
-  priceNote?: string;
+  /** Linha curta abaixo do nome (ex.: "Para começar"). */
+  tagline: string;
+  /** Preço mensal já formatado. */
+  price: string;
+  /** Linha abaixo do preço (preço por thumb, economia). */
+  priceNote: string;
+  /** Plano anterior incluído ("Tudo do Ouro, e mais:"). */
+  includes?: string;
   features: string[];
-  highlight?: string;
+  highlight?: boolean;
   whatsappMessage: string;
 };
 
 export const THUMBNAIL_PLANS: ThumbnailPlan[] = [
   {
-    id: "avulsa",
-    name: "Avulsa",
-    description: "Uma thumb pensada para um vídeo específico.",
-    price: null,
-    features: ["1 thumbnail", "Feita à mão, sem IA generativa", "Pensada para funcionar pequena no feed"],
-    whatsappMessage: "Olá, Nicioso! Tenho interesse no plano Avulsa de thumbnail.",
+    id: "ouro",
+    name: "Ouro",
+    tagline: "Para começar",
+    price: "R$ 190",
+    priceNote: "R$ 38 por thumbnail",
+    features: [
+      "5 thumbnails por mês",
+      "1 rodada de ajustes por peça",
+      "Identidade visual padronizada para o canal",
+      "Arquivos otimizados para YouTube (1280×720, até 2 MB)",
+      "Entrega em até 72h",
+    ],
+    whatsappMessage: "Olá, Nicioso! Tenho interesse no plano Ouro de thumbnails.",
   },
   {
-    id: "pacote",
-    name: "Pacote",
-    description: "Várias thumbs de uma vez, com a mesma identidade.",
-    price: null,
-    features: ["Mais de uma thumbnail", "Visual consistente entre os vídeos", "Feitas à mão, sem IA generativa"],
-    whatsappMessage: "Olá, Nicioso! Tenho interesse no plano Pacote de thumbnails.",
+    id: "diamante",
+    name: "Diamante",
+    tagline: "Mais popular",
+    price: "R$ 350",
+    priceNote: "R$ 35 por thumbnail · economize 22% em relação à avulsa",
+    includes: "Tudo do Ouro, e mais:",
+    features: [
+      "10 thumbnails por mês",
+      "Entrega em até 48h, com prioridade na fila",
+      "Direção criativa: sugestão de conceito, texto e enquadramento para cada vídeo",
+    ],
+    highlight: true,
+    whatsappMessage: "Olá, Nicioso! Tenho interesse no plano Diamante de thumbnails.",
   },
   {
-    id: "parceria",
-    name: "Parceria",
-    description: "Thumbs recorrentes para quem publica sempre.",
-    price: null,
-    features: ["Thumbnails recorrentes", "Identidade do canal acompanhada de perto", "Feitas à mão, sem IA generativa"],
-    highlight: "Para canais ativos",
-    whatsappMessage: "Olá, Nicioso! Tenho interesse no plano Parceria de thumbnails.",
+    id: "desafiante",
+    name: "Desafiante",
+    tagline: "Estratégia e performance",
+    price: "R$ 625",
+    priceNote: "~R$ 42 por thumbnail · testes A/B e análise inclusos",
+    includes: "Tudo do Diamante, e mais:",
+    features: [
+      "15 thumbnails por mês",
+      "2 rodadas de ajustes por peça",
+      "Entrega em até 24h, com prioridade máxima",
+      "2 testes A/B por mês, com variações extras que não contam nas 15",
+      "Relatório mensal com os resultados e recomendações para os próximos vídeos",
+    ],
+    whatsappMessage: "Olá, Nicioso! Tenho interesse no plano Desafiante de thumbnails.",
   },
+];
+
+export const SINGLE_THUMBNAIL = {
+  price: "R$ 45",
+  whatsappMessage: "Olá, Nicioso! Quero uma thumbnail avulsa.",
+};
+
+/** "Como funciona": termos que valem para todos os planos. */
+export const PLAN_TERMS: { title: string; text: string }[] = [
+  { title: "Ajuste", text: "Mudanças pontuais de texto, cor, posição ou troca de imagem. Mudar o conceito inteiro conta como uma nova thumbnail." },
+  { title: "Prazos", text: "Contados a partir do envio do briefing e do material (título, prints ou frames do vídeo)." },
+  { title: "Thumbs não usadas", text: "Passam para o mês seguinte, por no máximo 1 mês." },
+  { title: "Fidelidade", text: "Nenhuma. Dá pra cancelar a qualquer momento, avisando antes da próxima cobrança." },
+  { title: "Testes A/B", text: "Eu crio as variações e analiso os resultados. O teste roda no próprio YouTube, pela ferramenta “Testar e comparar”, no canal do cliente." },
 ];

@@ -7,7 +7,7 @@ import { nitro } from "nitro/vite";
 
 // STATIC=1 gera o site como arquivos HTML prontos (pasta .output/public), para hospedagens
 // sem Node.js, como a HostGator. Sem STATIC, continua o servidor Node (bun run start).
-const isStatic = process.env.STATIC === "1";
+const isStatic = process.env["STATIC"] === "1";
 
 export default defineConfig({
   plugins: [

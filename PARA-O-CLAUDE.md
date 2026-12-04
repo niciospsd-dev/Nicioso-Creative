@@ -18,6 +18,6 @@ Não invente projetos, números, preços, depoimentos, currículo ou retrato.
 A página /thumbnails mantém abertura, galeria (12 por vez, "Ver mais", filtro por criador; dados em
 src/lib/thumbnail-gallery.ts), faixa "Como aparece no feed" com thumbs se revezando,
 faixa verde do vídeo pendente, números de views e curtidas e fechamento com 3 planos
-(src/lib/thumbnail-plans.ts — preços e detalhes só com dados do dono; sem preço, "Sob consulta").
+(src/lib/thumbnail-plans.ts — Ouro, Diamante e Desafiante em 3 colunas, avulsa menor embaixo).
 Não altere src/routeTree.gen.ts manualmente: a ferramenta o regenera.
 Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imagens e versão mobile.

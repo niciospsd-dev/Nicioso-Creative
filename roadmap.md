@@ -48,7 +48,7 @@
 - [x] Números atualizados (1º/12/2026): 4,85 milhões de views, 424 mil curtidas, 164 vídeos — curtidas com destaque ao lado das views.
 - [x] Views, curtidas e vídeos com o mesmo visual (formato 4,85M · 424K), peso das letras seguindo o cursor; logo pequeno removido dos números.
 - [x] Página de thumbnails: botão "Ver mais" interativo, faixas separadas para o feed (thumbs se revezando, aumento no hover) e para o vídeo, títulos com peso seguindo o cursor, 3 planos no fechamento.
-- [ ] Preços, quantidades, prazos e revisões dos planos — aguardando o usuário (hoje "Sob consulta").
+- [x] Planos de thumbnail: Ouro (R$ 190), Diamante (R$ 350, destaque) e Desafiante (R$ 625), avulsa R$ 45 e "Como funciona".
 - [x] Topo com asteriscos (vetorizados da referência, public/media/asterisco-nicioso.svg) e o símbolo da logo flutuando e girando, com desfoque para profundidade e paralaxe leve com o cursor.
 - [x] Retrato em quadro quadrado: a foto começa na altura do texto do topo (no desktop, a cabeça sai um pouco do arco); mais elementos flutuantes no celular.
 - [x] Logos de clientes com o mesmo tamanho visual (margens recortadas em public/media/clientes, dimensionados por área igual).
