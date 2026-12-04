@@ -1,6 +1,13 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Início": "Home",
+  "Brasil": "Brazil",
+  "Onde estou": "Where I am",
+  "Diga oi!": "Say hi!",
+  "Vamos conversar": "Let's talk",
+  "Vamos mais longe!": "Let's go further!",
+  "Por que parar aqui?": "Why stop here?",
   "Melhor Social Media de Clube · Brand Bola Awards 2025": "Best Club Social Media · Brand Bola Awards 2025",
   "Brand Bola Awards 2025: Melhor Social Media de Clube": "Brand Bola Awards 2025: Best Club Social Media",
   "Prêmio": "Award",

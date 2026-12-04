@@ -5,8 +5,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
   FileText,
+  Instagram,
+  Linkedin,
   Mail,
   Menu,
   MessageCircle,
@@ -223,8 +226,8 @@ const FLOATERS: Floater[] = [
 
 /** Asteriscos e o símbolo da logo flutuando e girando no topo, com desfoque para profundidade
     e uma leve paralaxe com o cursor. Decorativo: parado para quem reduz movimento. */
-function HeroFloaters({ layer }: { layer: "back" | "front" }) {
-  const items = FLOATERS.map((f, i) => ({ ...f, i })).filter((f) => (layer === "front") === !!f.front);
+function HeroFloaters({ layer, floaters = FLOATERS }: { layer: "back" | "front"; floaters?: Floater[] }) {
+  const items = floaters.map((f, i) => ({ ...f, i })).filter((f) => (layer === "front") === !!f.front);
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${layer === "front" ? "z-20" : "z-0"}`}>
       {items.map((f) => (
@@ -710,13 +713,96 @@ export function ContactSection() {
 
 /* --------------------------------- FOOTER -------------------------------- */
 
-export function Footer() {
+/* Rodapé: mesmos elementos flutuantes do topo, longe do texto (nada cobre título ou links). */
+const FOOTER_FLOATERS: Floater[] = [
+  { kind: "asterisk", pos: { left: "38%", top: "8%" }, size: "clamp(140px, 20vw, 300px)", blur: 18, opacity: 0.14, spin: 44, bob: 9, depth: 0.15, mobile: true },
+  { kind: "asterisk", pos: { left: "53%", top: "52%" }, size: "clamp(34px, 4vw, 60px)", blur: 0, opacity: 0.95, spin: -14, bob: 6, depth: 0.9 },
+  { kind: "bolt", pos: { left: "34%", top: "66%" }, size: "clamp(30px, 3.2vw, 46px)", blur: 1.5, opacity: 0.7, spin: 22, bob: 7, depth: 0.55 },
+  { kind: "asterisk", pos: { left: "-2%", bottom: "6%" }, size: "clamp(70px, 9vw, 130px)", blur: 8, opacity: 0.2, spin: -30, bob: 8, depth: 0.3, tone: "foreground" },
+  { kind: "asterisk", pos: { right: "5%", top: "4%" }, size: "34px", blur: 0, opacity: 1, spin: 12, bob: 5.5, depth: 0, mobileOnly: true },
+  { kind: "bolt", pos: { right: "8%", top: "34%" }, size: "40px", blur: 4, opacity: 0.45, spin: -20, bob: 7, depth: 0, mobileOnly: true },
+];
+
+/** Ícone do X (antigo Twitter), desenhado à mão porque o pacote de ícones não tem a marca. */
+function XLogo({ className }: { className?: string }) {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-center sm:flex-row sm:px-6 sm:text-left">
-        <img src={logoAsset.url} alt="Nicioso" className="h-8 w-auto" />
-        <p className="max-w-md text-xs leading-relaxed text-muted-foreground"> <T text="Todas as peças apresentadas foram produzidas manualmente, sem o uso de IA generativa." /> </p>
-        <p className="text-xs text-muted-foreground">© 2026 Vinicios “Nicioso”</p>
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
+      <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z" />
+    </svg>
+  );
+}
+
+/** Ícone do Behance, desenhado à mão. */
+function BehanceLogo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
+      <path d="M8.1 5.7c.65 0 1.29.06 1.92.18.54.11 1.05.33 1.51.64.43.29.77.69.99 1.16.24.55.36 1.16.34 1.76a3.3 3.3 0 0 1-.51 1.89 3.8 3.8 0 0 1-1.52 1.25 3.6 3.6 0 0 1 2.06 1.39c.47.71.71 1.55.68 2.4a4.15 4.15 0 0 1-.44 1.96 3.8 3.8 0 0 1-1.18 1.37 5.2 5.2 0 0 1-1.7.78 7.6 7.6 0 0 1-1.95.25H0V5.7h8.1Zm-.43 5.64c.53.02 1.05-.14 1.47-.45.39-.34.59-.85.54-1.37a1.76 1.76 0 0 0-.17-.86 1.37 1.37 0 0 0-.48-.52 1.9 1.9 0 0 0-.7-.26 4.4 4.4 0 0 0-.82-.07H3.07v3.53h4.6Zm.21 5.94c.3 0 .6-.03.9-.1.27-.06.53-.17.76-.33.23-.16.41-.37.53-.61.14-.31.21-.64.2-.98a1.96 1.96 0 0 0-.66-1.66 2.73 2.73 0 0 0-1.74-.5H3.07v4.18h4.81ZM15.36 5.71h5.95v1.45h-5.95V5.71Zm1.6 11.22c.5.47 1.2.71 1.9.68.55.02 1.09-.15 1.54-.48.36-.23.63-.58.78-.99h2.58a5.1 5.1 0 0 1-1.9 2.9 5.3 5.3 0 0 1-3.09.88 5.8 5.8 0 0 1-2.29-.43 4.9 4.9 0 0 1-1.72-1.21 5.7 5.7 0 0 1-1.08-1.88 7 7 0 0 1-.38-2.39c0-.8.13-1.6.4-2.35a5.3 5.3 0 0 1 5.08-3.6 4.9 4.9 0 0 1 2.38.56c.66.36 1.23.87 1.67 1.49.44.64.76 1.37.94 2.13.2.82.26 1.67.2 2.51h-7.7c-.06.79.19 1.57.69 2.19Zm3.13-5.43a2.07 2.07 0 0 0-1.64-.58c-.37-.01-.75.07-1.08.23a2.3 2.3 0 0 0-.7.57c-.17.21-.3.44-.37.7-.07.22-.11.44-.12.67h4.78a3.17 3.17 0 0 0-.87-1.59Z" />
+    </svg>
+  );
+}
+
+const SOCIALS = [
+  { label: "Instagram", href: "https://www.instagram.com/nicioso_/", Icon: Instagram },
+  { label: "X", href: "https://x.com/nicioso", Icon: XLogo },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/viniciosalexander/", Icon: Linkedin },
+  { label: "Behance", href: "https://www.behance.net/nicioso", Icon: BehanceLogo },
+];
+
+const FOOTER_LINKS: { label: import("react").ReactNode; key: string; to?: "/" | "/thumbnails" | "/projetos" | "/jornalismo"; href?: string }[] = [
+  { key: "inicio", to: "/", label: <T text="Início" /> },
+  { key: "thumbnails", to: "/thumbnails", label: "Thumbnails" },
+  { key: "projetos", to: "/projetos", label: <T text="Projetos" /> },
+  { key: "jornalismo", to: "/jornalismo", label: <JournalismName /> },
+  { key: "contato", href: "/#contato", label: <T text="Contato" /> },
+];
+
+export function Footer() {
+  const ref = useRef<HTMLElement>(null);
+  useHeroParallax(ref);
+  const label = "text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground";
+  const navLink = "text-sm font-bold uppercase tracking-wide transition-colors hover:text-primary";
+  return (
+    <footer ref={ref} className="relative overflow-hidden border-t border-border">
+      <HeroFloaters layer="back" floaters={FOOTER_FLOATERS} />
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-14 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+        <div className="min-w-0">
+          <h2 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
+            <span className="block"><WeightText text="Por que parar aqui?" /></span>
+            <em className="block text-primary"><T text="Vamos mais longe!" /></em>
+          </h2>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group mt-10 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-wide hover:text-primary">
+            <T text="Vamos conversar" />
+            <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+          </a>
+        </div>
+        <div className="flex flex-col gap-8 lg:items-end lg:text-right">
+          <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6 gap-y-3 lg:justify-end">
+            {FOOTER_LINKS.map((l) =>
+              l.to ? <Link key={l.key} to={l.to} className={navLink}>{l.label}</Link> : <a key={l.key} href={l.href} className={navLink}>{l.label}</a>,
+            )}
+          </nav>
+          <div>
+            <p className={label}><T text="Diga oi!" /></p>
+            <a href={`mailto:${EMAIL}`} className="mt-2 block font-display text-lg font-bold hover:text-primary">{EMAIL}</a>
+          </div>
+          <div>
+            <p className={label}><T text="Onde estou" /></p>
+            <p className="mt-2 font-display text-lg font-bold">Brasília, DF · <T text="Brasil" /></p>
+          </div>
+          <ul className="flex gap-3" aria-label="Redes sociais">
+            {SOCIALS.map(({ label: name, href, Icon }) => (
+              <li key={name}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name} className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">
+                  <Icon className="h-[18px] w-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-2 border-t border-border px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p><T text="Todas as peças apresentadas foram produzidas manualmente, sem o uso de IA generativa." /></p>
+        <p>© 2026 Vinicios “Nicioso”</p>
       </div>
     </footer>
   );
