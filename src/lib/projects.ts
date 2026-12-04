@@ -31,6 +31,8 @@ export type Project = {
   client?: string;
   year?: string;
   role?: string;
+  /** Prêmio ligado ao projeto, mostrado na ficha. */
+  award?: string;
   paragraphs?: string[];
   blocks?: ProjectBlock[];
   /** Link de saída no fim do texto (ex.: ler as reportagens). */
@@ -60,8 +62,9 @@ export const projects: Project[] = [
     client: "Goiás Esporte Clube",
     year: "2025–2026",
     role: "Designer gráfico",
+    award: "Brand Bola Awards 2025: Melhor Social Media de Clube",
     paragraphs: [
-      "De fevereiro de 2025 a fevereiro de 2026, fui designer gráfico do Goiás Esporte Clube, o Maior do Centro-Oeste.",
+      "De fevereiro de 2025 a fevereiro de 2026, fui designer gráfico do Goiás Esporte Clube, o Maior do Centro-Oeste. A equipe de marketing da qual fiz parte venceu o Brand Bola Awards 2025 como Melhor Social Media de Clube.",
       "Aqui está uma seleção das artes que criei para o perfil oficial do clube: dias de jogo, vitórias, chegadas de reforços, ativações de patrocinadores e datas especiais. Muitas delas trazem referências da cultura pop, de GTA a Minecraft.",
     ],
     blocks: [

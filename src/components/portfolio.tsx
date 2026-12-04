@@ -11,6 +11,7 @@ import {
   Menu,
   MessageCircle,
   Send,
+  Trophy,
   X,
 } from "lucide-react";
 
@@ -510,10 +511,10 @@ export function ThumbnailsSection() {
 
 /* -------------------------------- SOBRE -------------------------------- */
 
-const CAREER = [
+const CAREER: { period: string; company: string; role: string; location: string; award?: string }[] = [
   { period: "jan/2026 — hoje", company: "442fx", role: "Diretor criativo e jornalista", location: "Remoto" },
   { period: "jan/2026 — hoje", company: "Dia a Dia Atacadista", role: "Designer gráfico", location: "Brasília" },
-  { period: "fev/2025 — fev/2026", company: "Goiás Esporte Clube", role: "Designer gráfico", location: "Goiânia" },
+  { period: "fev/2025 — fev/2026", company: "Goiás Esporte Clube", role: "Designer gráfico", location: "Goiânia", award: "Melhor Social Media de Clube · Brand Bola Awards 2025" },
   { period: "abr/2024 — fev/2025", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto" },
 ];
 
@@ -540,6 +541,11 @@ export function AboutSection() {
                 <p className="text-sm text-primary"><T text={entry.period} /></p>
                 <h4 className="mt-2 font-display text-2xl font-bold">{entry.company}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><T text={entry.role} /><span className="block mt-1"><T text={entry.location} /></span></p>
+                {entry.award && (
+                  <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
+                    <Trophy aria-hidden className="h-3.5 w-3.5 shrink-0" /><T text={entry.award} />
+                  </p>
+                )}
               </li>
             ))}
           </ol>

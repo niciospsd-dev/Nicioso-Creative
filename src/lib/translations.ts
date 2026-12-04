@@ -1,6 +1,9 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Melhor Social Media de Clube · Brand Bola Awards 2025": "Best Club Social Media · Brand Bola Awards 2025",
+  "Brand Bola Awards 2025: Melhor Social Media de Clube": "Brand Bola Awards 2025: Best Club Social Media",
+  "Prêmio": "Award",
   "Chamar no WhatsApp": "Message me on WhatsApp",
   "Currículo em PDF": "Résumé (PDF)",
   "Planos mensais para canais que publicam com frequência. Sem fidelidade.": "Monthly plans for channels that post often. No lock-in.",
@@ -76,7 +79,7 @@ export const ENGLISH: Record<string, string> = {
   "Artes para Pedro Reis, a Voz Celeste: mercado da bola, números e rankings da história do Cruzeiro e especiais.": "Artwork for Pedro Reis, “A Voz Celeste”: the transfer market, stats and rankings from Cruzeiro's history, and specials.",
   "Goiás Esporte Clube": "Goiás Esporte Clube",
   "Artes para o perfil oficial do Goiás Esporte Clube, o Maior do Centro-Oeste.": "Artwork for the official profile of Goiás Esporte Clube, the biggest club in Brazil's Center-West.",
-  "De fevereiro de 2025 a fevereiro de 2026, fui designer gráfico do Goiás Esporte Clube, o Maior do Centro-Oeste.": "From February 2025 to February 2026, I was a graphic designer at Goiás Esporte Clube, the biggest club in Brazil's Center-West.",
+  "De fevereiro de 2025 a fevereiro de 2026, fui designer gráfico do Goiás Esporte Clube, o Maior do Centro-Oeste. A equipe de marketing da qual fiz parte venceu o Brand Bola Awards 2025 como Melhor Social Media de Clube.": "From February 2025 to February 2026, I was a graphic designer at Goiás Esporte Clube, the biggest club in Brazil's Center-West. The marketing team I was part of won Best Club Social Media at the Brand Bola Awards 2025.",
   "Aqui está uma seleção das artes que criei para o perfil oficial do clube: dias de jogo, vitórias, chegadas de reforços, ativações de patrocinadores e datas especiais. Muitas delas trazem referências da cultura pop, de GTA a Minecraft.": "Here is a selection of the artwork I created for the club's official profile: match days, wins, new signings, sponsor activations and special dates. Many of them draw on pop culture, from GTA to Minecraft.",
   "Hoje tem Verdão: dias de jogo": "“Hoje tem Verdão”: match days",
   "Vitórias e conquistas": "Wins and titles",

@@ -54,6 +54,7 @@ function ProjectPage() {
     { label: "Ano", value: project.year },
     { label: "Categoria", value: project.category },
     { label: "Função", value: project.role },
+    { label: "Prêmio", value: project.award },
   ].filter((f): f is { label: string; value: string } => !!f.value);
 
   return (
