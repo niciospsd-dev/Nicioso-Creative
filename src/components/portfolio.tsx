@@ -30,7 +30,8 @@ import { portfolioClients, portfolioInfluencers } from "@/lib/clients";
 import { THUMBNAIL_PROJECTS } from "@/lib/thumbnail-projects";
 
 export const WHATSAPP_URL = "https://wa.me/5562992178210";
-const EMAIL = "nicios.psd@gmail.com";
+const EMAIL = "contato@nicioso.com";
+const RESUME_URL = "/media/vinicios-alexander-curriculo.pdf";
 const PORTRAIT_URL = "/media/nicioso-retrato.webp";
 
 /* ---------------------------------- NAV ---------------------------------- */
@@ -567,7 +568,9 @@ export function AboutSection() {
               <Button asChild size="lg" className="h-auto whitespace-normal px-5 py-3 font-bold">
                 <a href={portfolioPdf.url} target="_blank" rel="noopener noreferrer"><FileText /><T text="Portfólio completo em PDF" /><ArrowUpRight /></a>
               </Button>
-              <Button size="lg" variant="outline" disabled className="h-auto whitespace-normal px-5 py-3 font-bold"><FileText /><T text="Currículo · em breve" /></Button>
+              <Button asChild size="lg" variant="outline" className="h-auto whitespace-normal px-5 py-3 font-bold hover:border-primary">
+                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer"><FileText /><T text="Currículo em PDF" /><ArrowUpRight /></a>
+              </Button>
             </div>
           </div>
     </section>
@@ -654,14 +657,12 @@ export function ContactSection() {
               className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-3 font-bold text-foreground transition-transform hover:scale-105"
             >
               <MessageCircle className="h-5 w-5 text-primary" />
-              (62) 99217-8210
+              <T text="Chamar no WhatsApp" />
+              <ArrowUpRight className="h-4 w-4" />
             </a>
             <div className="flex flex-col gap-2 pt-2 text-sm font-medium">
               <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
                 <Mail className="h-4 w-4" /> {EMAIL}
-              </a>
-              <a href="mailto:nicioso@442fx.com.br" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
-                <Mail className="h-4 w-4" /> nicioso@442fx.com.br
               </a>
             </div>
           </div>

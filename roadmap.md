@@ -16,7 +16,7 @@
 - [x] Corrigir e verificar a animação dos clientes durante a rolagem.
 - [x] Incluir os cinco influenciadores na ordem enviada.
 - [x] Destacar acesso para recrutadores ao PDF e preparar acesso ao currículo.
-- [ ] Publicar o currículo — aguardando o PDF do usuário.
+- [x] Currículo em PDF publicado (botão "Currículo em PDF" na seção Sobre).
 - [x] Remover títulos numerados e substituir a capa por imagem provisória.
 
 - [x] Adaptar animação enviada à seção de clientes, mantendo a ordem dos nove nomes fornecidos e a rolagem natural.
@@ -69,3 +69,4 @@
 - [ ] Ano, função e contexto dos cases Blog da Raposa e Pedro Reis — aguardando o usuário.
 - [x] Cases AfroParty (identidade visual, texto do usuário, sem divisão por tema) e 442FX (27 posts em 4 grupos). Home com 6 projetos; Logo Design fica em /projetos.
 - [x] Projeto Coluna 442 removido; Maracayá (identidade visual, 26 peças) entrou no lugar.
+- [x] Contato: botão "Chamar no WhatsApp" no lugar do número; e-mail único contato@nicioso.com em todo o site.

@@ -1,6 +1,8 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Chamar no WhatsApp": "Message me on WhatsApp",
+  "Currículo em PDF": "Résumé (PDF)",
   "Planos mensais para canais que publicam com frequência. Sem fidelidade.": "Monthly plans for channels that post often. No lock-in.",
   "/mês": "/month",
   "Quero este plano": "I want this plan",
