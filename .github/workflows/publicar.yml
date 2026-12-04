@@ -1,0 +1,49 @@
+# Publica o site na HostGator a cada envio para a branch main.
+# Requer os segredos do repositório: FTP_SERVER, FTP_USERNAME e FTP_PASSWORD
+# (GitHub → Settings → Secrets and variables → Actions). Sem eles, só gera e testa o site.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+
+      - name: Testes
+        run: bun run test
+
+      - name: Gerar site estático
+        run: bun run build:static
+
+      - name: Enviar para a HostGator (FTP)
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./.output/public/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}

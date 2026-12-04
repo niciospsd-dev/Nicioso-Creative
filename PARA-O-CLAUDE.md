@@ -1,0 +1,23 @@
+Quero continuar este portfólio existente, sem redesenhar nem remover funcionalidades.
+
+Leia primeiro LEIA-ME.md e AGENTS.md; examine package.json, src/styles.css e as páginas em src/routes.
+O projeto utiliza React 19, TanStack Start, Tailwind CSS v4 e TypeScript.
+A cópia já usa mídia local em public/media e execução Node.js; não precisa de conta Lovable.
+Preserve verde/preto, Bricolage Grotesque nos títulos, Archivo complementar e Instrument Serif nos itálicos.
+Mantenha as animações existentes: letras que mudam de peso com o cursor, a faixa verde contínua, título Noticioso/Nicioso com digitação, cabeçalho recolhível,
+entrada suave das seções e contador de visualizações e curtidas (números em src/lib/thumbnail-stats.ts) com movimento reduzido respeitado.
+Os clientes permanecem numa grade estática: não adicionar carrossel à seção de clientes.
+Por decisão do dono, a home não tem carrossel de projetos: as thumbnails ficam numa grade de
+destaque e os demais trabalhos na seção "Outros projetos" (capas quadradas em P&B que ganham
+cor e mostram nome e ano no hover; 3 colunas, no máximo 6), com página própria em /projetos/$slug (dados em src/lib/projects.ts)
+e lista completa em /projetos. Só material real do dono; fotos de terceiros ficam de fora.
+Em projetos de identidade visual, não separar as peças por tema (sem títulos de grupo).
+Mantenha os textos e as traduções PT/EN (as reportagens têm versão em inglês em src/lib/articles-en,
+sempre com o aviso de tradução automática marcado com *), as reportagens hospedadas, o PDF e os links reais de contato.
+Não invente projetos, números, preços, depoimentos, currículo ou retrato.
+A página /thumbnails mantém abertura, galeria (12 por vez, "Ver mais", filtro por criador; dados em
+src/lib/thumbnail-gallery.ts), faixa "Como aparece no feed" com thumbs se revezando,
+faixa verde do vídeo pendente, números de views e curtidas e fechamento com 3 planos
+(src/lib/thumbnail-plans.ts — preços e detalhes só com dados do dono; sem preço, "Sob consulta").
+Não altere src/routeTree.gen.ts manualmente: a ferramenta o regenera.
+Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imagens e versão mobile.

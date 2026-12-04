@@ -1,0 +1,30 @@
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { nitro } from "nitro/vite";
+
+// STATIC=1 gera o site como arquivos HTML prontos (pasta .output/public), para hospedagens
+// sem Node.js, como a HostGator. Sem STATIC, continua o servidor Node (bun run start).
+const isStatic = process.env.STATIC === "1";
+
+export default defineConfig({
+  plugins: [
+    tsconfigPaths(),
+    tanstackStart({
+      server: { entry: "server" },
+      ...(isStatic ? { prerender: {
+              enabled: true,
+              crawlLinks: true,
+              failOnError: true,
+              // Só páginas: sem ?filtros (mesmo HTML da página), âncoras ou arquivos de mídia.
+              filter: ({ path }: { path: string }) => !/[?#]/.test(path) && !path.startsWith("/media/"),
+            } } : {}),
+    }),
+    nitro({ preset: "node-server" }),
+    react(),
+    tailwindcss(),
+  ],
+  server: { port: 3000 },
+});

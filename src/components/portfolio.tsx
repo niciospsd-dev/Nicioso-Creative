@@ -1,0 +1,716 @@
+import { LanguageToggle } from "@/components/language-toggle";
+import { T, useLanguage } from "@/components/language-provider";
+import { useCursorWeight } from "@/hooks/use-cursor-weight";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { z } from "zod";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  FileText,
+  Mail,
+  Menu,
+  MessageCircle,
+  Send,
+  X,
+} from "lucide-react";
+
+import logoAsset from "@/assets/nicioso-logo.png.asset.json";
+import portfolioPdf from "@/assets/nicioso-portfolio-completo.pdf.asset.json";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { ProjectGrid } from "@/components/project-gallery";
+import { ThumbnailBento } from "@/components/thumbnail-bento";
+import { ProjectCardGrid } from "@/components/project-cards";
+import { projects } from "@/lib/projects";
+import { LogoCarousel } from "@/components/logo-carousel";
+import ClientShowcase from "@/components/client-showcase";
+import { NiciosoBolt } from "@/components/nicioso-bolt";
+import { Asterisk } from "@/components/asterisk";
+import { portfolioClients, portfolioInfluencers } from "@/lib/clients";
+import { THUMBNAIL_PROJECTS } from "@/lib/thumbnail-projects";
+
+export const WHATSAPP_URL = "https://wa.me/5562992178210";
+const EMAIL = "nicios.psd@gmail.com";
+const PORTRAIT_URL = "/media/nicioso-retrato.webp";
+
+/* ---------------------------------- NAV ---------------------------------- */
+
+export function JournalismName() {
+  return <>N.<em>ot</em>.icioso</>;
+}
+
+const NAV_LINKS: { href?: string; to?: "/jornalismo" | "/thumbnails" | "/projetos"; label: import("react").ReactNode; key: string }[] = [
+  { key: "sobre", href: "/#sobre", label: <T text="Sobre" /> },
+  { key: "thumbnails", to: "/thumbnails", label: "Thumbnails" },
+  { key: "projetos", to: "/projetos", label: <T text="Projetos" /> },
+  { key: "jornalismo", to: "/jornalismo", label: <JournalismName /> },
+  { key: "clientes", href: "/#clientes", label: <T text="Clientes" /> },
+  { key: "contato", href: "/#contato", label: <T text="Contato" /> },
+];
+
+export function Navbar() {
+  const { t } = useLanguage();
+  const [compact, setCompact] = useState(false);
+  const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  // Fecha o menu com Esc ou tocando fora dele.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onDown = (e: PointerEvent) => { if (!headerRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [open]);
+  const link = "text-muted-foreground transition-colors hover:text-primary";
+  const close = () => setOpen(false);
+  return (
+    <header
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${compact ? "pt-3" : "border-b border-border bg-background/80 backdrop-blur-md"}`}
+    >
+      <div
+        className={`relative mx-auto flex items-center transition-all duration-500 ease-out ${compact ? "h-14 w-max gap-3 rounded-full border border-border bg-background/85 px-3 sm:px-5 shadow-lg backdrop-blur-md" : "h-16 w-full max-w-6xl justify-between gap-3 px-4 sm:px-6"}`}
+      >
+        <a href="/#topo" aria-label="Nicioso, início" onClick={close}>
+          <img src={logoAsset.url} alt="Nicioso" className={`w-auto transition-all duration-500 ${compact ? "h-6" : "h-6 sm:h-8"}`} />
+        </a>
+        <nav
+          aria-hidden={compact}
+          className={`hidden items-center gap-8 overflow-hidden text-sm font-medium transition-all duration-500 md:flex ${compact ? "pointer-events-none max-w-0 opacity-0" : "max-w-xl opacity-100"}`}
+        >
+          <a href="/#sobre" className={link}><T text="Sobre" /></a>
+          <Link to="/thumbnails" className={link}>Thumbnails</Link>
+          <Link to="/projetos" className={link}><T text="Projetos" /></Link>
+          <Link to="/jornalismo" className={link}><JournalismName /></Link>
+        </nav>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <LanguageToggle />
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={t("Falar no WhatsApp")}
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-sm font-bold text-primary-foreground transition-transform hover:scale-105 sm:px-4"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span className={compact ? "hidden" : "hidden sm:inline"}><T text="Falar no WhatsApp" /></span>
+          <span className={compact ? "hidden lg:inline" : "hidden"}>WhatsApp</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="menu-site"
+          aria-label={open ? t("Fechar menu") : t("Abrir menu")}
+          className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${compact ? "" : "md:hidden"}`}
+        >
+          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
+        </div>
+        {open && (
+          <nav
+            id="menu-site"
+            aria-label={t("Menu")}
+            className="menu-in absolute left-1/2 top-full mt-2 w-[min(calc(100vw-2rem),340px)] -translate-x-1/2 rounded-2xl border border-border bg-background p-2 shadow-2xl shadow-black/60"
+          >
+            <ul className="flex flex-col">
+              {NAV_LINKS.map((l) => (
+                <li key={l.key}>
+                  {l.to ? (
+                    <Link to={l.to} onClick={close} className="flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg font-bold transition-colors hover:bg-primary/10 hover:text-primary">
+                      <span>{l.label}</span><ArrowUpRight className="h-4 w-4 text-primary" />
+                    </Link>
+                  ) : (
+                    <a href={l.href} onClick={close} className="flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg font-bold transition-colors hover:bg-primary/10 hover:text-primary">
+                      <span>{l.label}</span><ArrowDown className="h-4 w-4 text-primary" />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={close}
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 font-bold text-primary-foreground"
+            >
+              <MessageCircle className="h-4 w-4" /><T text="Falar no WhatsApp" />
+            </a>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
+
+/* Fades sections in softly as they enter the screen. */
+export function useRevealOnScroll() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = document.querySelectorAll<HTMLElement>("main section:not(#topo)");
+    els.forEach((el) => el.classList.add("reveal"));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("reveal-in"); io.unobserve(e.target); }
+    }, { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/* ---------------------------------- HERO --------------------------------- */
+
+export function WeightText({ text }: { text: string }) {
+  const { t } = useLanguage();
+  const translated = t(text);
+  const ref = useRef<HTMLSpanElement>(null);
+  useCursorWeight(ref);
+  return (
+    <span ref={ref} aria-label={translated}>
+      {translated.split(" ").map((word, wi) => (
+        <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
+          {Array.from(word).map((ch, i) => (
+            <span key={i} data-c className="hero-char inline-block">{ch}</span>
+          ))}
+          {wi < translated.split(" ").length - 1 ? "\u00a0" : null}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/* ------------------------------ HERO FLOATERS ----------------------------- */
+
+type Floater = {
+  kind: "asterisk" | "bolt";
+  pos: import("react").CSSProperties;
+  size: string;
+  blur: number;
+  opacity: number;
+  spin: number; // segundos por volta; negativo gira ao contrário
+  bob: number; // segundos por ciclo de flutuação
+  depth: number; // quanto acompanha o cursor (paralaxe)
+  front?: boolean; // passa à frente do retrato
+  mobile?: boolean; // também aparece no celular
+  mobileOnly?: boolean; // só no celular (posições pensadas para a coluna única)
+  tone?: "primary" | "foreground";
+};
+
+/* Elementos desfocados e menores ficam "longe"; nítidos e com mais paralaxe ficam "perto". */
+const FLOATERS: Floater[] = [
+  { kind: "asterisk", pos: { right: "20%", top: "6%" }, size: "clamp(150px, 24vw, 340px)", blur: 18, opacity: 0.16, spin: 46, bob: 9, depth: 0.15, mobile: true },
+  { kind: "asterisk", pos: { left: "-3%", top: "4%" }, size: "clamp(80px, 10vw, 150px)", blur: 7, opacity: 0.22, spin: -30, bob: 8, depth: 0.3, mobile: true, tone: "foreground" },
+  { kind: "asterisk", pos: { left: "45%", top: "13%" }, size: "clamp(36px, 4.6vw, 70px)", blur: 0, opacity: 0.95, spin: -14, bob: 6, depth: 0.8 },
+  { kind: "bolt", pos: { left: "50%", top: "80%" }, size: "clamp(28px, 3.2vw, 46px)", blur: 1.5, opacity: 0.75, spin: 22, bob: 7, depth: 0.55 },
+  { kind: "asterisk", pos: { right: "11%", top: "17%" }, size: "clamp(26px, 3vw, 46px)", blur: 0, opacity: 1, spin: 11, bob: 5, depth: 1.2, front: true, mobile: true },
+  { kind: "bolt", pos: { left: "2%", bottom: "12%" }, size: "clamp(60px, 8vw, 120px)", blur: 10, opacity: 0.22, spin: -34, bob: 10, depth: 0.25 },
+  { kind: "asterisk", pos: { left: "53%", bottom: "5%" }, size: "clamp(30px, 3.6vw, 54px)", blur: 4, opacity: 0.5, spin: -17, bob: 7.5, depth: 0.65 },
+  // Celular: nos espaços livres ao lado do título, acima e ao redor do retrato.
+  { kind: "bolt", pos: { right: "17%", top: "24%" }, size: "30px", blur: 0, opacity: 0.9, spin: 18, bob: 6, depth: 0, mobileOnly: true },
+  { kind: "asterisk", pos: { right: "-7%", top: "55%" }, size: "76px", blur: 6, opacity: 0.3, spin: -26, bob: 8, depth: 0, mobileOnly: true },
+  { kind: "asterisk", pos: { left: "5%", top: "62%" }, size: "26px", blur: 0, opacity: 1, spin: 12, bob: 5.5, depth: 0, front: true, mobileOnly: true },
+  { kind: "bolt", pos: { right: "3%", bottom: "16%" }, size: "44px", blur: 5, opacity: 0.4, spin: -20, bob: 7, depth: 0, mobileOnly: true },
+];
+
+/** Asteriscos e o símbolo da logo flutuando e girando no topo, com desfoque para profundidade
+    e uma leve paralaxe com o cursor. Decorativo: parado para quem reduz movimento. */
+function HeroFloaters({ layer }: { layer: "back" | "front" }) {
+  const items = FLOATERS.map((f, i) => ({ ...f, i })).filter((f) => (layer === "front") === !!f.front);
+  return (
+    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${layer === "front" ? "z-20" : "z-0"}`}>
+      {items.map((f) => (
+        <div
+          key={f.i}
+          className={`hero-floater absolute ${f.mobileOnly ? "md:hidden" : f.mobile ? "" : "hidden md:block"}`}
+          style={{ ...f.pos, width: f.size, height: f.size, "--depth": f.depth } as import("react").CSSProperties}
+        >
+          <div className="floater-bob h-full w-full" style={{ animationDuration: `${f.bob}s`, animationDelay: `${-f.i * 1.3}s` }}>
+            <div
+              className={`floater-spin h-full w-full ${f.tone === "foreground" ? "text-foreground" : "text-primary"}`}
+              style={{
+                animationDuration: `${Math.abs(f.spin)}s`,
+                animationDirection: f.spin < 0 ? "reverse" : "normal",
+                opacity: f.opacity,
+                filter: f.blur ? `blur(${f.blur}px)` : undefined,
+              }}
+            >
+              {f.kind === "asterisk" ? <Asterisk className="h-full w-full" /> : <NiciosoBolt className="h-full w-full" />}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Repassa a posição do cursor (−1 a 1) para a paralaxe dos elementos flutuantes. */
+function useHeroParallax(ref: import("react").RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const r = el.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const my = ((e.clientY - r.top) / r.height) * 2 - 1;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", mx.toFixed(3));
+        el.style.setProperty("--my", my.toFixed(3));
+      });
+    };
+    const onLeave = () => { el.style.setProperty("--mx", "0"); el.style.setProperty("--my", "0"); };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => { cancelAnimationFrame(frame); el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerleave", onLeave); };
+  }, [ref]);
+}
+
+export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  useHeroParallax(heroRef);
+  return (
+    <section ref={heroRef} id="topo" className="grain relative overflow-hidden pt-16">
+      <HeroFloaters layer="back" />
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16">
+        <div className="relative z-10">
+          <p className="mb-6 text-xs font-bold uppercase text-primary"> <T text="Trabalhos selecionados · 2026" /> </p>
+          <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            <span className="block"><WeightText text="Design" /></span>
+            <span className="block"><WeightText text="que conta" /></span>
+            <em className="block text-primary"><T text="histórias." /></em>
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <T text="Sou formado em Jornalismo e trabalho como designer. No fim, faço a mesma coisa:" />{" "}
+            <strong className="font-semibold text-foreground"><T text="conto histórias." /></strong>
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button asChild className="h-auto rounded-full px-6 py-3 font-bold">
+              <Link to="/thumbnails"><T text="Ver thumbnails" /><ArrowUpRight className="h-4 w-4" /></Link>
+            </Button>
+            <Button asChild variant="outline" className="h-auto rounded-full px-6 py-3 font-bold hover:border-primary">
+              <Link to="/jornalismo"><T text="Ler reportagens" /><FileText className="h-4 w-4" /></Link>
+            </Button>
+            <a href="/#sobre" className="group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
+              <T text="Minha trajetória" /><ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+        <figure className="relative mx-auto aspect-square w-full max-w-sm md:max-w-none">
+          <div className="absolute inset-x-8 bottom-0 top-12 overflow-hidden rounded-t-full border border-primary/30 bg-primary/[0.04]" aria-hidden="true">
+            <div className="absolute left-1/2 top-1/3 h-2/3 w-2/3 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+          </div>
+          <img
+            src={PORTRAIT_URL}
+            alt="Retrato de Vinicios “Nicioso”"
+            width={900}
+            height={848}
+            fetchPriority="high"
+            decoding="async"
+            className="portrait-in absolute inset-x-0 bottom-0 w-full select-none"
+            draggable={false}
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent" aria-hidden="true" />
+          <figcaption className="absolute bottom-6 left-2 right-2 border-b border-primary/40 pb-4">
+            <p className="font-display text-xl font-bold">Vinicios <span className="font-serif italic text-primary">“Nicioso”</span></p>
+            <p className="mt-1 text-xs text-muted-foreground"><T text="Design & Jornalismo · Brasília, DF" /></p>
+          </figcaption>
+        </figure>
+      </div>
+      <HeroFloaters layer="front" />
+    </section>
+  );
+}
+
+/* -------------------------------- MARQUEE -------------------------------- */
+
+const STATS = [
+  "Direção de Arte",
+  "Jornalismo",
+  "Esportes & e-sports",
+  "Edição de vídeo",
+];
+
+/* Cada metade repete a lista o bastante para ser mais larga que qualquer tela (até ~3000px);
+   a faixa anda exatamente uma metade por ciclo, então o laço é contínuo e nunca fica vazio. */
+const MARQUEE_REPEAT = 6;
+const MARQUEE_SECONDS_PER_SET = 28;
+
+export function StatsMarquee() {
+  const half = Array.from({ length: MARQUEE_REPEAT }, () => STATS).flat();
+  return (
+    <div className="overflow-hidden border-y border-border bg-primary py-4">
+      <div
+        className="marquee-track flex w-max whitespace-nowrap"
+        style={{ animationDuration: `${MARQUEE_SECONDS_PER_SET * MARQUEE_REPEAT}s` }}
+      >
+        {[0, 1].map((copy) => (
+          <div key={copy} aria-hidden={copy > 0 || undefined} className="flex shrink-0 items-center gap-8 pr-8">
+            {half.map((stat, i) => (
+              <span
+                key={i}
+                className="flex items-center gap-8 text-sm font-bold uppercase tracking-wider text-primary-foreground"
+              >
+                <T text={stat} />
+                <span aria-hidden className="text-primary-foreground/60">✦</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------- SECTION HEADER ----------------------------- */
+
+function SectionHeader({
+  title,
+  description,
+}: {
+  title: import("react").ReactNode;
+  description: string;
+}) {
+  return (
+    <div className="mb-10 max-w-2xl">
+      <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">{title}</h2>
+      <p className="mt-4 leading-relaxed text-muted-foreground"><T text={description} /></p>
+    </div>
+  );
+}
+
+/* ------------------------------ PROJECTS ------------------------------ */
+
+const PLACEHOLDER_PROJECTS = [
+  { name: "Projeto 01" },
+  { name: "Projeto 02" },
+  { name: "Projeto 03" },
+];
+
+/** Até 6 projetos na home (2 linhas de 3); o restante fica em /projetos. Thumbnails já têm seção própria logo acima. */
+const HOME_PROJECTS = projects.filter((p) => p.slug !== "thumbnails").slice(0, 6);
+
+export function ProjectsSection() {
+  return (
+    <section id="trabalhos" className="scroll-mt-20 border-t border-border">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl"><T text="Outros" /> <em><T text="projetos" /></em></h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground"><T text="Direção de arte, identidade visual e design para o esporte." /></p>
+          </div>
+          <Link to="/projetos" className="group inline-flex items-center gap-2 font-bold text-primary">
+            <T text="Ver todos os projetos" /><ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        <ProjectCardGrid projects={HOME_PROJECTS} />
+      </div>
+    </section>
+  );
+}
+
+export function LogosSection() {
+  return (
+    <section id="trabalhos" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
+      <SectionHeader title={<><T text="Logo" /> <em><T text="Design" /></em></>} description="Toda história começa com um sinal. Identidades que traduzem a essência de uma marca." />
+      <LogoCarousel />
+    </section>
+  );
+}
+
+const MORE_WORK_TABS = [
+  {
+    id: "branding",
+    label: "Branding",
+    title: <><T text="Marcas com" /> <em><T text="personalidade" /></em></>,
+    description: "Do primeiro conceito ao universo visual: marcas com voz própria e uma história para contar.",
+  },
+  {
+    id: "social",
+    label: "Social Media",
+    title: <><T text="Design no ritmo" /> <em><T text="das redes" /></em></>,
+    description: "A identidade encontra o dia a dia. Conteúdo visual para conectar marcas, torcidas e comunidades.",
+  },
+] as const;
+
+/** Branding e Social Media numa só seção, com abas e grade fixa no lugar de dois carrosséis. */
+export function MoreWorkSection() {
+  const { t } = useLanguage();
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tab = MORE_WORK_TABS[active]!;
+  const onKeyDown = (event: import("react").KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const next = (active + (event.key === "ArrowRight" ? 1 : -1) + MORE_WORK_TABS.length) % MORE_WORK_TABS.length;
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
+  return (
+    <section className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div role="tablist" aria-label={t("Outros trabalhos")} className="mb-10 inline-flex rounded-full border border-border bg-card/60 p-1">
+          {MORE_WORK_TABS.map((item, i) => (
+            <button
+              key={item.id}
+              ref={(el) => { tabRefs.current[i] = el; }}
+              type="button"
+              role="tab"
+              id={`tab-${item.id}`}
+              aria-selected={i === active}
+              aria-controls={`painel-${item.id}`}
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => setActive(i)}
+              onKeyDown={onKeyDown}
+              className={`rounded-full px-5 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${i === active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div key={tab.id} role="tabpanel" id={`painel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} className="tab-panel-in">
+          <SectionHeader title={tab.title} description={tab.description} />
+          <ProjectGrid projects={PLACEHOLDER_PROJECTS} category={tab.label} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Selo de produção manual: argumento de venda, visível junto aos trabalhos. */
+export function HandmadeBadge({ className = "" }: { className?: string }) {
+  return (
+    <p className={`inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-primary ${className}`}>
+      <NiciosoBolt className="h-3.5 w-3.5" />
+      <T text="Feito à mão · sem IA generativa" />
+    </p>
+  );
+}
+
+export function ThumbnailsSection() {
+  return (
+    <section id="thumbnails" className="scroll-mt-20 border-y border-border bg-card/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <HandmadeBadge className="mb-6" />
+        <SectionHeader title={<><T text="Histórias" /> <em><T text="à primeira vista" /></em></>} description="Uma imagem, um convite. Thumbnails para criadores de conteúdo de games e eSports." />
+        <ThumbnailBento projects={THUMBNAIL_PROJECTS} />
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------- SOBRE -------------------------------- */
+
+const CAREER = [
+  { period: "jan/2025 — hoje", company: "442fx", role: "Diretor criativo e jornalista", location: "Remoto" },
+  { period: "fev/2026 — hoje", company: "Dia a Dia Atacadista", role: "Designer gráfico", location: "Brasília" },
+  { period: "fev/2025 — fev/2026", company: "Goiás Esporte Clube", role: "Designer gráfico", location: "Goiânia" },
+  { period: "abr/2024 — fev/2025", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto" },
+];
+
+export function AboutSection() {
+  return (
+    <section id="sobre" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
+      <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+        <div>
+          <p className="mb-4 text-xs font-bold uppercase text-primary"><T text="Sobre mim" /></p>
+          <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl"><T text="Minha" /> <em className="text-primary"><T text="trajetória." /></em></h2>
+        </div>
+        <div className="max-w-xl">
+          <p className="text-lg leading-relaxed"><T text="Sou designer gráfico e formado em Jornalismo pela UnB. Entre palavras e imagens, encontrei meu jeito de contar histórias." /></p>
+          <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Meu trabalho passa por identidades visuais, redes sociais e thumbnails — conectando marcas e criadores às pessoas que fazem parte de suas histórias." /></p>
+        </div>
+      </div>
+      <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+        <div>
+          <h3 className="mb-6 font-display text-2xl font-bold"><T text="Experiência" /></h3>
+          <ol>
+            {CAREER.map((entry) => (
+              <li key={entry.company} className="relative border-l border-primary/30 pb-8 pl-7 last:pb-0">
+                <span className="absolute -left-1 top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                <p className="text-sm text-primary"><T text={entry.period} /></p>
+                <h4 className="mt-2 font-display text-2xl font-bold">{entry.company}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><T text={entry.role} /><span className="block mt-1"><T text={entry.location} /></span></p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="space-y-8">
+          <div>
+            <h3 className="mb-4 font-display text-2xl font-bold"><T text="Formação" /></h3>
+            <p className="font-bold"><T text="Universidade de Brasília" /></p>
+            <p className="mt-2 text-sm text-muted-foreground"><T text="Jornalismo · 2021–2025" /></p>
+          </div>
+          <div className="border-t border-border pt-6">
+            <h3 className="mb-4 font-display text-2xl font-bold"><T text="Ferramentas" /></h3>
+            <p className="text-sm leading-7 text-muted-foreground">Photoshop · Illustrator · After Effects<br />Premiere · CapCut · Blender</p>
+          </div>
+          <div className="border-t border-border pt-6">
+            <h3 className="mb-4 font-display text-2xl font-bold"><T text="Idiomas" /></h3>
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between gap-4"><dt><T text="Português" /></dt><dd className="text-muted-foreground"><T text="Nativo" /></dd></div>
+              <div className="flex justify-between gap-4"><dt><T text="Inglês" /></dt><dd className="text-muted-foreground"><T text="Fluente" /></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+          <div className="mt-12 border-t border-border pt-8">
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-auto whitespace-normal px-5 py-3 font-bold">
+                <a href={portfolioPdf.url} target="_blank" rel="noopener noreferrer"><FileText /><T text="Portfólio completo em PDF" /><ArrowUpRight /></a>
+              </Button>
+              <Button size="lg" variant="outline" disabled className="h-auto whitespace-normal px-5 py-3 font-bold"><FileText /><T text="Currículo · em breve" /></Button>
+            </div>
+          </div>
+    </section>
+  );
+}
+
+/* ------------------------------- CLIENTES ------------------------------- */
+
+export function ClientsSection() {
+  return (
+    <section id="clientes" className="scroll-mt-20 border-y border-border bg-card/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <SectionHeader title={<><T text="Quem confia" /> <em><T text="no meu trabalho" /></em></>} description="Marcas e criadores que fazem parte dessa história." />
+        <h3 className="font-display text-2xl font-bold text-primary"><T text="Empresas" /></h3>
+        <ClientShowcase clients={portfolioClients} label="Empresas" />
+        <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Influenciadores" /></h3>
+        <ClientShowcase clients={portfolioInfluencers} label="Influenciadores" people />
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------- CONTATO -------------------------------- */
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Digite seu nome").max(100, "Nome muito longo"),
+  email: z.string().trim().email("Digite um e-mail válido").max(255, "E-mail muito longo"),
+  message: z.string().trim().min(1, "Escreva sua mensagem").max(1000, "Mensagem muito longa (máx. 1000 caracteres)"),
+});
+
+type ContactErrors = Partial<Record<"name" | "email" | "message", string>>;
+
+export function ContactSection() {
+  const { t, language } = useLanguage();
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = {
+      name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    };
+
+    const result = contactSchema.safeParse(data);
+    if (!result.success) {
+      const fieldErrors: ContactErrors = {};
+      for (const issue of result.error.issues) {
+        const field = issue.path[0] as keyof ContactErrors;
+        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+      }
+      setErrors(fieldErrors);
+      return;
+    }
+
+    setErrors({});
+    const text = encodeURIComponent(
+      language === "en"
+        ? `Hi, Nicioso! My name is ${result.data.name} (${result.data.email}).\n\n${result.data.message}`
+        : `Olá, Nicioso! Meu nome é ${result.data.name} (${result.data.email}).\n\n${result.data.message}`,
+    );
+    window.open(`${WHATSAPP_URL}?text=${text}`, "_blank", "noopener,noreferrer");
+    setSent(true);
+    form.reset();
+  }
+
+  const inputClass =
+    "w-full rounded-lg border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring";
+
+  return (
+    <section id="contato" className="grain relative scroll-mt-20 border-t border-border bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+        <div>
+          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl"> <T text="Seu próximo projeto" /> <em><T text="começa aqui!" /></em>
+          </h2>
+          <p className="mt-4 max-w-md leading-relaxed opacity-90"> <T text="Me conte sua ideia: respondo pelo WhatsApp ou por e-mail. Orçamentos sem compromisso." /> </p>
+          <div className="mt-8 space-y-3">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-3 font-bold text-foreground transition-transform hover:scale-105"
+            >
+              <MessageCircle className="h-5 w-5 text-primary" />
+              (62) 99217-8210
+            </a>
+            <div className="flex flex-col gap-2 pt-2 text-sm font-medium">
+              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
+                <Mail className="h-4 w-4" /> {EMAIL}
+              </a>
+              <a href="mailto:nicioso@442fx.com.br" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
+                <Mail className="h-4 w-4" /> nicioso@442fx.com.br
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="rounded-2xl bg-background p-6 text-foreground shadow-2xl sm:p-8">
+          <h3 className="font-display text-2xl font-black"><T text="Envie uma mensagem" /></h3>
+          <p className="mt-1 text-sm text-muted-foreground"> <T text="Preencha e a mensagem chega direto no meu WhatsApp." /> </p>
+          <div className="mt-6 space-y-4">
+            <div>
+              <label htmlFor="name" className="mb-1.5 block text-sm font-semibold"><T text="Nome" /></label>
+              <input id="name" name="name" type="text" placeholder={t("Seu nome")} className={inputClass} maxLength={100} />
+              {errors.name && <p className="mt-1 text-xs font-medium text-destructive"><T text={errors.name} /></p>}
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-1.5 block text-sm font-semibold"><T text="E-mail" /></label>
+              <input id="email" name="email" type="email" placeholder={t("voce@email.com")} className={inputClass} maxLength={255} />
+              {errors.email && <p className="mt-1 text-xs font-medium text-destructive"><T text={errors.email} /></p>}
+            </div>
+            <div>
+              <label htmlFor="message" className="mb-1.5 block text-sm font-semibold"><T text="Mensagem" /></label>
+              <textarea id="message" name="message" rows={4} placeholder={t("Conte sobre seu projeto…")} className={inputClass} maxLength={1000} />
+              {errors.message && <p className="mt-1 text-xs font-medium text-destructive"><T text={errors.message} /></p>}
+            </div>
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
+            >
+              <Send className="h-4 w-4" /> <T text="Enviar pelo WhatsApp" /> </button>
+            {sent && (
+              <p className="text-center text-sm font-medium text-primary"> <T text="Mensagem pronta! Se o WhatsApp não abriu, me chame direto no número acima." /> </p>
+            )}
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------- FOOTER -------------------------------- */
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-center sm:flex-row sm:px-6 sm:text-left">
+        <img src={logoAsset.url} alt="Nicioso" className="h-8 w-auto" />
+        <p className="max-w-md text-xs leading-relaxed text-muted-foreground"> <T text="Todas as peças apresentadas foram produzidas manualmente, sem o uso de IA generativa." /> </p>
+        <p className="text-xs text-muted-foreground">© 2026 Vinicios “Nicioso”</p>
+      </div>
+    </footer>
+  );
+}
