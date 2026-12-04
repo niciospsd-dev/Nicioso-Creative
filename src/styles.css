@@ -155,6 +155,7 @@
 @media (max-width: 640px) { .art-stats { grid-template-columns: 1fr; padding: 22px; } }
 
 .hero-char { font-variation-settings: "wght" 320; will-change: font-variation-settings; }
+.hero-char-heavy { font-variation-settings: "wght" 600; }
 
 .noticioso-title.font-display { letter-spacing: 0; }
 .noticioso-title [data-c] { font-variation-settings: "wght" 650; }

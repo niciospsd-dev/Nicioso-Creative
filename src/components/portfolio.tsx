@@ -172,17 +172,18 @@ export function useRevealOnScroll() {
 
 /* ---------------------------------- HERO --------------------------------- */
 
-export function WeightText({ text }: { text: string }) {
+export function WeightText({ text, heavy = false }: { text: string; heavy?: boolean }) {
   const { t } = useLanguage();
   const translated = t(text);
   const ref = useRef<HTMLSpanElement>(null);
-  useCursorWeight(ref);
+  // heavy: só pesos fortes (repouso ~600, perto do cursor até 800), para textos em negrito.
+  useCursorWeight(ref, heavy ? 700 : 200, 800);
   return (
     <span ref={ref} aria-label={translated}>
       {translated.split(" ").map((word, wi) => (
         <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
           {Array.from(word).map((ch, i) => (
-            <span key={i} data-c className="hero-char inline-block">{ch}</span>
+            <span key={i} data-c className={`hero-char inline-block ${heavy ? "hero-char-heavy" : ""}`}>{ch}</span>
           ))}
           {wi < translated.split(" ").length - 1 ? "\u00a0" : null}
         </span>
@@ -756,6 +757,43 @@ const FOOTER_LINKS: { label: import("react").ReactNode; key: string; to?: "/" | 
   { key: "contato", href: "/#contato", label: <T text="Contato" /> },
 ];
 
+/* Slogan: palavras em negrito (Bricolage, peso seguindo o cursor) intercaladas com itálico (Instrument Serif). */
+const SLOGAN: Record<"pt" | "en", [string, "b" | "i"][][]> = {
+  pt: [
+    [["Se eu não", "b"], ["for além,", "i"]],
+    [["não vou", "i"], ["ser melhor", "b"]],
+    [["do que", "b"], ["sou hoje.", "i"]],
+  ],
+  en: [
+    [["If I don't", "b"], ["go further,", "i"]],
+    [["I won't", "i"], ["be better", "b"]],
+    [["than", "b"], ["I am today.", "i"]],
+  ],
+};
+
+function FooterSlogan() {
+  const { language } = useLanguage();
+  const lines = SLOGAN[language];
+  return (
+    <h2 className="font-display text-[clamp(2rem,10.4vw,3rem)] leading-[1] tracking-tight sm:text-7xl" aria-label={lines.map((l) => l.map(([w]) => w).join(" ")).join(" ")}>
+      {lines.map((line, li) => (
+        <span key={li} aria-hidden className="block">
+          {line.map(([words, style], wi) => (
+            <span key={wi}>
+              {wi > 0 && " "}
+              {style === "b" ? (
+                <WeightText text={words} heavy />
+              ) : (
+                <em className="font-serif font-normal italic tracking-normal text-primary">{words}</em>
+              )}
+            </span>
+          ))}
+        </span>
+      ))}
+    </h2>
+  );
+}
+
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
   useHeroParallax(ref);
@@ -766,10 +804,7 @@ export function Footer() {
       <HeroFloaters layer="back" floaters={FOOTER_FLOATERS} />
       <div className="relative z-10 mx-auto grid max-w-6xl gap-14 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
         <div className="min-w-0">
-          <h2 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
-            <span className="block"><WeightText text="Por que parar aqui?" /></span>
-            <em className="block text-primary"><T text="Vamos mais longe!" /></em>
-          </h2>
+          <FooterSlogan />
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group mt-10 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-wide hover:text-primary">
             <T text="Vamos conversar" />
             <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
@@ -782,7 +817,7 @@ export function Footer() {
             )}
           </nav>
           <div>
-            <p className={label}><T text="Diga oi!" /></p>
+            <p className={label}><T text="Mande um salve!" /></p>
             <a href={`mailto:${EMAIL}`} className="mt-2 block font-display text-lg font-bold hover:text-primary">{EMAIL}</a>
           </div>
           <div>

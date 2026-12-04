@@ -73,3 +73,4 @@
 - [x] Datas alinhadas ao currículo: 442fx e Dia a Dia Atacadista desde jan/2026.
 - [x] Prêmio Brand Bola Awards 2025 (Melhor Social Media de Clube, equipe do Goiás): ficha e texto do case Goiás + selo na linha do Goiás em Sobre.
 - [x] Rodapé novo: "Por que parar aqui? Vamos mais longe!", elementos flutuantes do topo, navegação, contato, localização e redes (Instagram, X, LinkedIn, Behance).
+- [x] Rodapé: slogan "Se eu não for além, não vou ser melhor do que sou hoje." (Bricolage + Instrument Serif) e "Mande um salve!".

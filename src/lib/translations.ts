@@ -1,6 +1,7 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Mande um salve!": "Send a shout-out!",
   "Início": "Home",
   "Brasil": "Brazil",
   "Onde estou": "Where I am",
