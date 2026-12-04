@@ -307,10 +307,10 @@ export const projects: Project[] = [
     coverAlt: "Mosaico de posts da 442FX",
     summary: "Posts da 442FX sobre futebol, Copa do Mundo, eSports e as reportagens da Coluna 442.",
     client: "442FX",
-    year: "2025–hoje",
+    year: "2026–hoje",
     role: "Diretor criativo e jornalista",
     paragraphs: [
-      "Na 442FX, onde sou diretor criativo e jornalista desde 2025, crio os posts do perfil: Copa do Mundo e Seleção, futebol, eSports e as peças das reportagens da Coluna 442.",
+      "Na 442FX, onde sou diretor criativo e jornalista desde 2026, crio os posts do perfil: Copa do Mundo e Seleção, futebol, eSports e as peças das reportagens da Coluna 442.",
     ],
     blocks: [
       {

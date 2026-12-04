@@ -511,8 +511,8 @@ export function ThumbnailsSection() {
 /* -------------------------------- SOBRE -------------------------------- */
 
 const CAREER = [
-  { period: "jan/2025 — hoje", company: "442fx", role: "Diretor criativo e jornalista", location: "Remoto" },
-  { period: "fev/2026 — hoje", company: "Dia a Dia Atacadista", role: "Designer gráfico", location: "Brasília" },
+  { period: "jan/2026 — hoje", company: "442fx", role: "Diretor criativo e jornalista", location: "Remoto" },
+  { period: "jan/2026 — hoje", company: "Dia a Dia Atacadista", role: "Designer gráfico", location: "Brasília" },
   { period: "fev/2025 — fev/2026", company: "Goiás Esporte Clube", role: "Designer gráfico", location: "Goiânia" },
   { period: "abr/2024 — fev/2025", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto" },
 ];

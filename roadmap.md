@@ -70,3 +70,4 @@
 - [x] Cases AfroParty (identidade visual, texto do usuário, sem divisão por tema) e 442FX (27 posts em 4 grupos). Home com 6 projetos; Logo Design fica em /projetos.
 - [x] Projeto Coluna 442 removido; Maracayá (identidade visual, 26 peças) entrou no lugar.
 - [x] Contato: botão "Chamar no WhatsApp" no lugar do número; e-mail único contato@nicioso.com em todo o site.
+- [x] Datas alinhadas ao currículo: 442fx e Dia a Dia Atacadista desde jan/2026.
