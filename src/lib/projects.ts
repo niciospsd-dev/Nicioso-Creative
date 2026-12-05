@@ -26,6 +26,8 @@ export type Project = {
   summary: string;
   /** Página própria fora de /projetos (ex.: a página de thumbnails). */
   href?: "/thumbnails";
+  /** Oculto do site por enquanto (não aparece na home, em /projetos nem tem página). */
+  hidden?: boolean;
   /** Ainda sem material: aparece como "Em produção", sem link. */
   inProduction?: boolean;
   client?: string;
@@ -42,7 +44,7 @@ export type Project = {
 const media = (file: string) => `/media/${file}`;
 
 // Só material real do Nicioso. Fotos de terceiros publicadas nas reportagens ficam de fora.
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "thumbnails",
     title: "Thumbnails para YouTube",
@@ -434,6 +436,7 @@ export const projects: Project[] = [
   },
   {
     slug: "logos",
+    hidden: true,
     title: "Logo Design",
     category: "Logo",
     cover: media("projetos/capa-logos.webp"),
@@ -452,6 +455,9 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Projetos visíveis no site (ocultos ficam fora da home, de /projetos e das páginas). */
+export const projects = allProjects.filter((p) => !p.hidden);
 
 export const PROJECT_CATEGORIES = [...new Set(projects.map((p) => p.category))];
 

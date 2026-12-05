@@ -531,8 +531,8 @@ export function AboutSection() {
           <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl"><T text="Minha" /> <em className="text-primary"><T text="trajetória." /></em></h2>
         </div>
         <div className="max-w-xl">
-          <p className="text-lg leading-relaxed"><T text="Sou designer gráfico e formado em Jornalismo pela UnB. Entre palavras e imagens, encontrei meu jeito de contar histórias." /></p>
-          <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Meu trabalho passa por identidades visuais, redes sociais e thumbnails — conectando marcas e criadores às pessoas que fazem parte de suas histórias." /></p>
+          <p className="text-lg leading-relaxed"><T text="Entre o design e o jornalismo, encontrei minha forma de contar histórias. Sou designer gráfico, formado em Jornalismo pela UnB, e acredito que boas ideias merecem mais do que uma boa execução: merecem personalidade." /></p>
+          <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Crio identidades, campanhas, peças digitais e experiências visuais que conectam marcas, pessoas e histórias. Do detalhe ao conceito, da tela ao estádio, gosto de transformar ideias em algo impossível de ignorar." /></p>
         </div>
       </div>
       <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">

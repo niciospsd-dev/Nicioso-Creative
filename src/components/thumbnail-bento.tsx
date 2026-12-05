@@ -12,7 +12,7 @@ import type { ThumbnailProject } from "@/lib/thumbnail-projects";
 export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState<ThumbnailProject | null>(null);
-  const items = projects.filter((p) => p.imageUrl).slice(0, 4);
+  const items = projects.filter((p) => p.imageUrl).slice(0, 4).map((p) => ({ ...p, imageUrl: (p.homeImageUrl ?? p.imageUrl)! }));
   return (
     <>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">

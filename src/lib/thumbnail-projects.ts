@@ -8,6 +8,8 @@ export type ThumbnailProject = {
   behanceUrl: string;
   segment?: string;
   imageUrl?: string;
+  /** Thumb usada na grade de destaque da home (se diferente da capa). */
+  homeImageUrl?: string;
 };
 
 // Ordem definida pelo usuário: Jovirone, Nicole Diretora, Sofia Espanha, Abelha.
@@ -15,12 +17,14 @@ export const THUMBNAIL_PROJECTS: ThumbnailProject[] = [
   {
     name: "Jovirone",
     imageUrl: c1.url,
+    homeImageUrl: "/media/thumbs/home-jovirone.webp",
     behanceUrl: "https://www.behance.net/gallery/216922877/Youtube-Thumbnail-Jovirone",
   },
   {
     name: "Nicole Diretora",
     segment: "LoL",
     imageUrl: c2.url,
+    homeImageUrl: "/media/thumbs/home-nicole-diretora.webp",
     behanceUrl: "https://www.behance.net/gallery/220234697/Youtube-Thumbnail-Nicole-Diretora",
   },
   {
