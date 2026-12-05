@@ -34,7 +34,8 @@ export type Project = {
   year?: string;
   role?: string;
   /** Depoimento do cliente (texto real, enviado pelo dono). */
-  testimonial?: { quote: string; author: string; role: string };
+  /** Print do feedback do cliente (nomes censurados), com o texto em alt. */
+  testimonial?: { image: string; w: number; h: number; alt: string };
   /** Prêmio ligado ao projeto, mostrado na ficha. */
   award?: string;
   paragraphs?: string[];
@@ -146,9 +147,10 @@ const allProjects: Project[] = [
     client: "AfroParty",
     role: "Identidade visual",
     testimonial: {
-      quote: "Caramba Vini, estou emocionada em ver essa arte! É realmente da maneira que sonhamos. […] A maneira como você expressou a Afroparty foi incrível, de uma maneira elegante, sexy e trazendo a negritude!",
-      author: "Thauany",
-      role: "AfroParty",
+      image: media("afroparty/feedback.webp"),
+      w: 1080,
+      h: 1080,
+      alt: "Mensagem da cliente: Caramba Vini, estou emocionada em ver essa arte! É realmente da maneira que sonhamos. A maneira como você expressou a Afroparty foi incrível, de uma maneira elegante, sexy e trazendo a negritude!",
     },
     paragraphs: [
       "Desenvolvi a identidade visual da AfroParty, uma marca que celebra a cultura, a beleza e a resistência do povo negro. Mais do que uma marca, a AfroParty é um espaço de expressão, onde identidade, representatividade e diversidade se encontram.",

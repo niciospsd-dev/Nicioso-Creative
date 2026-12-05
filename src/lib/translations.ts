@@ -1,6 +1,7 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "O que a cliente disse ao ver o projeto": "What the client said when she saw the project",
   "Feedback do cliente": "Client feedback",
   "Combinados simples, para a gente focar no que importa: a sua thumb.": "Simple ground rules, so we can focus on what matters: your thumbnail.",
   "vem o texto.": "come the words.",

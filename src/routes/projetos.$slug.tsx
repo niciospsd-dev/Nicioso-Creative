@@ -89,16 +89,20 @@ function ProjectPage() {
         </header>
 
         {project.testimonial && (
-          <figure className="relative mt-12 overflow-hidden rounded-2xl border border-primary/40 bg-primary/[0.07] p-7 sm:p-10">
-            <span aria-hidden className="pointer-events-none absolute right-6 top-4 font-serif text-[9rem] leading-[0.75] text-primary/20 sm:right-10 sm:top-6">“</span>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary"><T text="Feedback do cliente" /></p>
-            <blockquote className="relative mt-4 max-w-3xl font-serif text-2xl italic leading-snug sm:text-3xl" lang="pt-BR">
-              “{project.testimonial.quote}”
-            </blockquote>
-            <figcaption className="relative mt-6 text-sm">
-              <span className="font-bold">{project.testimonial.author}</span>
-              <span className="text-muted-foreground"> · {project.testimonial.role}</span>
+          <figure className="mt-12 grid items-center gap-8 rounded-2xl border border-primary/40 bg-primary/[0.07] p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+            <figcaption>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary"><T text="Feedback do cliente" /></p>
+              <p className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl"><T text="O que a cliente disse ao ver o projeto" /></p>
             </figcaption>
+            <img
+              src={project.testimonial.image}
+              alt={project.testimonial.alt}
+              width={project.testimonial.w}
+              height={project.testimonial.h}
+              loading="lazy"
+              decoding="async"
+              className="w-full max-w-sm justify-self-center rounded-xl shadow-2xl shadow-black/40 md:max-w-none md:rotate-1"
+            />
           </figure>
         )}
 
