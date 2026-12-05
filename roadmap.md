@@ -77,3 +77,4 @@
 - [x] Home: novas thumbs de Jovirone e Nicole no destaque; novo texto de trajetória; Logo Design oculto por enquanto (hidden em src/lib/projects.ts).
 - [x] "Como funciona" em cartões com ícone (sem "Thumbs não usadas"); N.ot.icioso sem "Jornalismo por Vinicios", subtítulo "Antes da imagem, vem o texto." e sem o botão "Ler reportagens".
 - [x] Feedback da cliente no case AfroParty como print, com os nomes censurados.
+- [x] Projetos Dueto Podcast (manual de marca, 21 páginas) e Queimada dos Publicitários (identidade 2026: 9 slides, 5 fotos, 15 fotos verticais do evento).

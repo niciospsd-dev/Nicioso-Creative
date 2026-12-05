@@ -1,6 +1,14 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Dueto Podcast": "Dueto Podcast",
+  "Queimada dos Publicitários": "Queimada dos Publicitários",
+  "Identidade visual e manual de marca do Dueto Podcast, sobre comunicação e publicidade.": "Visual identity and brand manual for Dueto Podcast, about communication and advertising.",
+  "Identidade visual e manual de marca do Dueto Podcast, apresentado por Lívio Andaló e Márcio Dattoli, que reúne convidados referência em publicidade, marketing e comunicação.": "Visual identity and brand manual for Dueto Podcast, hosted by Lívio Andaló and Márcio Dattoli, which brings together leading guests from advertising, marketing and communication.",
+  "O símbolo une o balão de conversa, que representa o encontro de ideias, às ondas sonoras, que remetem à voz e às histórias de cada episódio. O manual reúne logo, cores, tipografia, grafismo, regras de uso e aplicações.": "The symbol joins a speech bubble, representing the meeting of ideas, with sound waves, which evoke the voice and the stories of each episode. The manual covers the logo, colors, typography, graphic elements, usage rules and applications.",
+  "Identidade visual 2026 da Queimada dos Publicitários, construída a partir da brasilidade.": "2026 visual identity for Queimada dos Publicitários, built on Brazilianness.",
+  "Identidade visual da 4ª edição da Queimada dos Publicitários, construída a partir da brasilidade: o Brasil com S, o suco do Brasil.": "Visual identity for the 4th edition of Queimada dos Publicitários, a dodgeball tournament for the advertising community, built on Brazilianness: Brazil with an S, the very essence of Brazil.",
+  "A identidade ganhou tipografia, cores, padrões e elementos próprios e foi aplicada em todo o evento: arena, pórtico, bandeiras, tendas, camisetas, troféu, medalhas e brindes.": "The identity got its own typography, colors, patterns and elements, and was applied across the whole event: arena, entrance arch, flags, tents, T-shirts, trophy, medals and giveaways.",
   "O que a cliente disse ao ver o projeto": "What the client said when she saw the project",
   "Feedback do cliente": "Client feedback",
   "Combinados simples, para a gente focar no que importa: a sua thumb.": "Simple ground rules, so we can focus on what matters: your thumbnail.",

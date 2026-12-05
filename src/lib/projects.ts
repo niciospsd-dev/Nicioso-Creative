@@ -194,6 +194,119 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "dueto-podcast",
+    title: "Dueto Podcast",
+    category: "Identidade visual",
+    cover: media("projetos/capa-dueto.webp"),
+    coverAlt: "Logo do Dueto Podcast sobre fundo azul",
+    summary: "Identidade visual e manual de marca do Dueto Podcast, sobre comunicação e publicidade.",
+    client: "Dueto Podcast",
+    role: "Identidade visual",
+    paragraphs: [
+      "Identidade visual e manual de marca do Dueto Podcast, apresentado por Lívio Andaló e Márcio Dattoli, que reúne convidados referência em publicidade, marketing e comunicação.",
+      "O símbolo une o balão de conversa, que representa o encontro de ideias, às ondas sonoras, que remetem à voz e às histórias de cada episódio. O manual reúne logo, cores, tipografia, grafismo, regras de uso e aplicações.",
+    ],
+    blocks: [
+      {
+        layout: "full",
+        images: [
+          { src: media("dueto/pagina-01.webp"), w: 1920, h: 1080, alt: "Capa do manual de marca" }
+        ],
+      },
+      {
+        layout: "grid2",
+        images: [
+          { src: media("dueto/pagina-03.webp"), w: 1920, h: 1080, alt: "Introdução" },
+          { src: media("dueto/pagina-04.webp"), w: 1920, h: 1080, alt: "Quem somos: Lívio Andaló e Márcio Dattoli" },
+          { src: media("dueto/pagina-05.webp"), w: 1920, h: 1080, alt: "Missão, visão e valores" },
+          { src: media("dueto/pagina-06.webp"), w: 1920, h: 1080, alt: "Personalidade e promessa" },
+          { src: media("dueto/pagina-07.webp"), w: 1920, h: 1080, alt: "Conceito da marca" },
+          { src: media("dueto/pagina-08.webp"), w: 1920, h: 1080, alt: "Logo do Dueto Podcast" },
+          { src: media("dueto/pagina-09.webp"), w: 1920, h: 1080, alt: "Área de proteção e versões do logo" },
+          { src: media("dueto/pagina-10.webp"), w: 1920, h: 1080, alt: "Paleta de cores" },
+          { src: media("dueto/pagina-11.webp"), w: 1920, h: 1080, alt: "Tipografia: Cookie Resans e Archivo" },
+          { src: media("dueto/pagina-12.webp"), w: 1920, h: 1080, alt: "Grafismo" },
+          { src: media("dueto/pagina-13.webp"), w: 1920, h: 1080, alt: "Sistema de usos" },
+          { src: media("dueto/pagina-14.webp"), w: 1920, h: 1080, alt: "Usos incorretos" },
+          { src: media("dueto/pagina-15.webp"), w: 1920, h: 1080, alt: "Aplicação em redes sociais" },
+          { src: media("dueto/pagina-16.webp"), w: 1920, h: 1080, alt: "Aplicação em canecas" },
+          { src: media("dueto/pagina-17.webp"), w: 1920, h: 1080, alt: "Aplicação em microfone" },
+          { src: media("dueto/pagina-18.webp"), w: 1920, h: 1080, alt: "Aplicação no YouTube" },
+          { src: media("dueto/pagina-19.webp"), w: 1920, h: 1080, alt: "Aplicação em capa de episódio" },
+          { src: media("dueto/pagina-20.webp"), w: 1920, h: 1080, alt: "Aplicação em relógio inteligente" },
+          { src: media("dueto/pagina-21.webp"), w: 1920, h: 1080, alt: "Ícone do aplicativo" },
+          { src: media("dueto/pagina-22.webp"), w: 1920, h: 1080, alt: "Aplicação em caderno" }
+        ],
+      },
+    ],
+  },
+  {
+    slug: "queimada-dos-publicitarios",
+    title: "Queimada dos Publicitários",
+    category: "Identidade visual",
+    cover: media("projetos/capa-queimada.webp"),
+    coverAlt: "Identidade visual 2026 da Queimada dos Publicitários",
+    summary: "Identidade visual 2026 da Queimada dos Publicitários, construída a partir da brasilidade.",
+    client: "Queimada dos Publicitários",
+    year: "2026",
+    role: "Identidade visual",
+    paragraphs: [
+      "Identidade visual da 4ª edição da Queimada dos Publicitários, construída a partir da brasilidade: o Brasil com S, o suco do Brasil.",
+      "A identidade ganhou tipografia, cores, padrões e elementos próprios e foi aplicada em todo o evento: arena, pórtico, bandeiras, tendas, camisetas, troféu, medalhas e brindes.",
+    ],
+    blocks: [
+      {
+        layout: "grid3",
+        images: [
+          { src: media("queimada/slide-1.webp"), w: 1080, h: 1440, alt: "Identidade visual 2026 da Queimada dos Publicitários" },
+          { src: media("queimada/slide-2.webp"), w: 1080, h: 1440, alt: "Tipografia Squid Boy e cores" },
+          { src: media("queimada/slide-3.webp"), w: 1080, h: 1440, alt: "Padrões e elementos" }
+        ],
+      },
+      {
+        layout: "grid3",
+        images: [
+          { src: media("queimada/slide-4.webp"), w: 1080, h: 1440, alt: "Aplicações no evento: arena, pórtico e bandeiras" },
+          { src: media("queimada/slide-5.webp"), w: 1080, h: 1440, alt: "Camisetas e bonés do evento" },
+          { src: media("queimada/slide-6.webp"), w: 1080, h: 1440, alt: "Troféu de campeão e medalha" },
+          { src: media("queimada/slide-7.webp"), w: 1080, h: 1440, alt: "Placas e tendas do evento" },
+          { src: media("queimada/slide-8.webp"), w: 1080, h: 1440, alt: "Recovery e brindes" },
+          { src: media("queimada/slide-9.webp"), w: 1080, h: 1440, alt: "Obrigado" }
+        ],
+      },
+      {
+        layout: "grid2",
+        images: [
+          { src: media("queimada/foto-1.webp"), w: 1920, h: 1080, alt: "Foto do evento com a identidade aplicada" },
+          { src: media("queimada/foto-2.webp"), w: 1920, h: 1081, alt: "Foto do evento com a identidade aplicada" },
+          { src: media("queimada/foto-3.webp"), w: 1920, h: 1081, alt: "Foto do evento com a identidade aplicada" },
+          { src: media("queimada/foto-4.webp"), w: 1920, h: 1081, alt: "Foto do evento com a identidade aplicada" },
+          { src: media("queimada/foto-5.webp"), w: 1920, h: 1081, alt: "Foto do evento com a identidade aplicada" }
+        ],
+      },
+      {
+        layout: "grid4",
+        images: [
+          { src: media("queimada/evento-01.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-02.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-03.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-04.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-05.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-06.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-07.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-08.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-09.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-10.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-11.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-12.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-13.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-14.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
+          { src: media("queimada/evento-15.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" }
+        ],
+      },
+    ],
+  },
+  {
     slug: "blog-da-raposa",
     title: "Blog da Raposa",
     category: "Social media",
