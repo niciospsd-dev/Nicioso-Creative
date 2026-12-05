@@ -1,6 +1,8 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Combinados simples, para a gente focar no que importa: a sua thumb.": "Simple ground rules, so we can focus on what matters: your thumbnail.",
+  "vem o texto.": "come the words.",
   "Crio identidades, campanhas, peças digitais e experiências visuais que conectam marcas, pessoas e histórias. Do detalhe ao conceito, da tela ao estádio, gosto de transformar ideias em algo impossível de ignorar.": "I create identities, campaigns, digital pieces and visual experiences that connect brands, people and stories. From detail to concept, from the screen to the stadium, I like turning ideas into something impossible to ignore.",
   "Entre o design e o jornalismo, encontrei minha forma de contar histórias. Sou designer gráfico, formado em Jornalismo pela UnB, e acredito que boas ideias merecem mais do que uma boa execução: merecem personalidade.": "Between design and journalism, I found my way of telling stories. I'm a graphic designer with a degree in Journalism from UnB, and I believe good ideas deserve more than good execution: they deserve personality.",
   "Mande um salve!": "Send a shout-out!",

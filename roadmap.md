@@ -75,3 +75,4 @@
 - [x] Rodapé novo: "Por que parar aqui? Vamos mais longe!", elementos flutuantes do topo, navegação, contato, localização e redes (Instagram, X, LinkedIn, Behance).
 - [x] Rodapé: slogan "Se eu não for além, não vou ser melhor do que sou hoje." (Bricolage + Instrument Serif) e "Mande um salve!".
 - [x] Home: novas thumbs de Jovirone e Nicole no destaque; novo texto de trajetória; Logo Design oculto por enquanto (hidden em src/lib/projects.ts).
+- [x] "Como funciona" em cartões com ícone (sem "Thumbs não usadas"); N.ot.icioso sem "Jornalismo por Vinicios", subtítulo "Antes da imagem, vem o texto." e sem o botão "Ler reportagens".

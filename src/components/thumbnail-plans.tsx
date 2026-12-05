@@ -1,7 +1,10 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Clock, FlaskConical, HeartHandshake, PencilRuler } from "lucide-react";
+import { Asterisk } from "@/components/asterisk";
 import { T, useLanguage } from "@/components/language-provider";
 import { WeightText, WHATSAPP_URL } from "@/components/portfolio";
 import { PLAN_TERMS, SINGLE_THUMBNAIL, THUMBNAIL_PLANS } from "@/lib/thumbnail-plans";
+
+const TERM_ICONS = { ajuste: PencilRuler, prazo: Clock, fidelidade: HeartHandshake, ab: FlaskConical } as const;
 
 const whatsapp = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 
@@ -70,16 +73,28 @@ export function ThumbnailPlans() {
           </a>
         </div>
 
-        <div className="mt-16">
-          <h3 className="font-display text-2xl font-bold sm:text-3xl"><T text="Como funciona" /></h3>
-          <dl className="mt-6 grid gap-x-10 gap-y-6 border-t border-border pt-6 sm:grid-cols-2">
-            {PLAN_TERMS.map((term) => (
-              <div key={term.title}>
-                <dt className="font-bold"><T text={term.title} /></dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground"><T text={term.text} /></dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h3 className="font-display text-4xl leading-none tracking-tight sm:text-5xl"><WeightText text="Como funciona" /></h3>
+            <p className="max-w-sm text-sm text-muted-foreground"><T text="Combinados simples, para a gente focar no que importa: a sua thumb." /></p>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PLAN_TERMS.map((term) => {
+              const Icon = TERM_ICONS[term.icon];
+              return (
+                <li key={term.title} className="group relative overflow-hidden rounded-2xl border border-border bg-card/50 p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 text-primary/[0.07] transition-transform duration-700 group-hover:rotate-45 motion-reduce:transition-none">
+                    <Asterisk className="h-full w-full" />
+                  </span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
+                    <Icon className="h-6 w-6" strokeWidth={2.2} />
+                  </span>
+                  <p className="mt-5 font-display text-xl font-bold"><T text={term.title} /></p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><T text={term.text} /></p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

@@ -70,10 +70,9 @@ export const SINGLE_THUMBNAIL = {
 };
 
 /** "Como funciona": termos que valem para todos os planos. */
-export const PLAN_TERMS: { title: string; text: string }[] = [
-  { title: "Ajuste", text: "Mudanças pontuais de texto, cor, posição ou troca de imagem. Mudar o conceito inteiro conta como uma nova thumbnail." },
-  { title: "Prazos", text: "Contados a partir do envio do briefing e do material (título, prints ou frames do vídeo)." },
-  { title: "Thumbs não usadas", text: "Passam para o mês seguinte, por no máximo 1 mês." },
-  { title: "Fidelidade", text: "Nenhuma. Dá pra cancelar a qualquer momento, avisando antes da próxima cobrança." },
-  { title: "Testes A/B", text: "Eu crio as variações e analiso os resultados. O teste roda no próprio YouTube, pela ferramenta “Testar e comparar”, no canal do cliente." },
+export const PLAN_TERMS: { title: string; text: string; icon: "ajuste" | "prazo" | "fidelidade" | "ab" }[] = [
+  { icon: "ajuste", title: "Ajuste", text: "Mudanças pontuais de texto, cor, posição ou troca de imagem. Mudar o conceito inteiro conta como uma nova thumbnail." },
+  { icon: "prazo", title: "Prazos", text: "Contados a partir do envio do briefing e do material (título, prints ou frames do vídeo)." },
+  { icon: "fidelidade", title: "Fidelidade", text: "Nenhuma. Dá pra cancelar a qualquer momento, avisando antes da próxima cobrança." },
+  { icon: "ab", title: "Testes A/B", text: "Eu crio as variações e analiso os resultados. O teste roda no próprio YouTube, pela ferramenta “Testar e comparar”, no canal do cliente." },
 ];

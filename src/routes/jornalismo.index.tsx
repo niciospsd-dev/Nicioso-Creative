@@ -1,10 +1,9 @@
 import { T, useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Newspaper } from "lucide-react";
+import { ArrowUpRight, Newspaper } from "lucide-react";
 
 import { Footer, Navbar } from "@/components/portfolio";
 import { NoticiosoTitle } from "@/components/noticioso-title";
-import { Button } from "@/components/ui/button";
 import { articles } from "@/lib/articles";
 import { ARTICLES_EN } from "@/lib/articles-en";
 
@@ -30,18 +29,12 @@ function JournalismPage() {
       <main className="pb-20 pt-16">
         <section className="noticioso-intro grain relative overflow-hidden border-b border-border px-4 sm:px-6">
           <div className="mx-auto flex max-w-6xl flex-col items-center py-16 text-center sm:py-20 lg:py-24">
-            <p className="noticioso-enter mb-6 flex items-center gap-3 text-xs font-bold uppercase text-primary">
-              <span className="h-px w-8 bg-primary/50" aria-hidden="true" /> <T text="Jornalismo por Vinicios" /> <span className="h-px w-8 bg-primary/50" aria-hidden="true" />
-            </p>
             <div className="noticioso-enter noticioso-enter-title w-full">
         <NoticiosoTitle />
             </div>
-            <p className="noticioso-enter noticioso-enter-copy mt-6 font-serif text-3xl italic sm:text-4xl"> <T text="Antes da imagem," /> <span className="text-primary"><T text="o texto." /></span>
+            <p className="noticioso-enter noticioso-enter-copy mt-6 font-serif text-3xl italic sm:text-4xl"> <T text="Antes da imagem," /> <span className="text-primary"><T text="vem o texto." /></span>
             </p>
         <p className="noticioso-enter noticioso-enter-copy mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg"> <T text="Reportagens e textos que escrevi como jornalista." /> </p>
-            <Button asChild variant="ghost" className="noticioso-enter noticioso-enter-copy mt-8 gap-3 text-muted-foreground hover:bg-primary/10 hover:text-primary">
-              <a href="#reportagens"><T text="Ler reportagens" /><ArrowDown className="noticioso-scroll-arrow h-4 w-4" /></a>
-            </Button>
           </div>
         </section>
         <section id="reportagens" className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-10 sm:px-6 sm:pt-14">
