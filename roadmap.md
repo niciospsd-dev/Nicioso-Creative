@@ -78,3 +78,4 @@
 - [x] "Como funciona" em cartões com ícone (sem "Thumbs não usadas"); N.ot.icioso sem "Jornalismo por Vinicios", subtítulo "Antes da imagem, vem o texto." e sem o botão "Ler reportagens".
 - [x] Feedback da cliente no case AfroParty como print, com os nomes censurados.
 - [x] Projetos Dueto Podcast (manual de marca, 21 páginas) e Queimada dos Publicitários (identidade 2026: 9 slides, 5 fotos, 15 fotos verticais do evento).
+- [x] Dueto Podcast: ano 2026.

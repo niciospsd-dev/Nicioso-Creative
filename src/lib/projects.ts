@@ -201,6 +201,7 @@ const allProjects: Project[] = [
     coverAlt: "Logo do Dueto Podcast sobre fundo azul",
     summary: "Identidade visual e manual de marca do Dueto Podcast, sobre comunicação e publicidade.",
     client: "Dueto Podcast",
+    year: "2026",
     role: "Identidade visual",
     paragraphs: [
       "Identidade visual e manual de marca do Dueto Podcast, apresentado por Lívio Andaló e Márcio Dattoli, que reúne convidados referência em publicidade, marketing e comunicação.",
