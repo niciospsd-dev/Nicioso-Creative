@@ -33,6 +33,8 @@ export type Project = {
   client?: string;
   year?: string;
   role?: string;
+  /** Depoimento do cliente (texto real, enviado pelo dono). */
+  testimonial?: { quote: string; author: string; role: string };
   /** Prêmio ligado ao projeto, mostrado na ficha. */
   award?: string;
   paragraphs?: string[];
@@ -143,6 +145,11 @@ const allProjects: Project[] = [
     summary: "Identidade visual de uma marca que celebra a cultura, a beleza e a resistência do povo negro.",
     client: "AfroParty",
     role: "Identidade visual",
+    testimonial: {
+      quote: "Caramba Vini, estou emocionada em ver essa arte! É realmente da maneira que sonhamos. […] A maneira como você expressou a Afroparty foi incrível, de uma maneira elegante, sexy e trazendo a negritude!",
+      author: "Thauany",
+      role: "AfroParty",
+    },
     paragraphs: [
       "Desenvolvi a identidade visual da AfroParty, uma marca que celebra a cultura, a beleza e a resistência do povo negro. Mais do que uma marca, a AfroParty é um espaço de expressão, onde identidade, representatividade e diversidade se encontram.",
       "O conceito visual nasceu da analogia entre o cabelo afro e a bola de disco: assim como os pequenos espelhos refletem luz e fazem tudo ao redor brilhar, cada fio de cabelo representa força, beleza e protagonismo. Uma celebração das raízes, das conquistas e do orgulho de ser quem somos.",

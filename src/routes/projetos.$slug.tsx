@@ -88,6 +88,20 @@ function ProjectPage() {
           )}
         </header>
 
+        {project.testimonial && (
+          <figure className="relative mt-12 overflow-hidden rounded-2xl border border-primary/40 bg-primary/[0.07] p-7 sm:p-10">
+            <span aria-hidden className="pointer-events-none absolute right-6 top-4 font-serif text-[9rem] leading-[0.75] text-primary/20 sm:right-10 sm:top-6">“</span>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary"><T text="Feedback do cliente" /></p>
+            <blockquote className="relative mt-4 max-w-3xl font-serif text-2xl italic leading-snug sm:text-3xl" lang="pt-BR">
+              “{project.testimonial.quote}”
+            </blockquote>
+            <figcaption className="relative mt-6 text-sm">
+              <span className="font-bold">{project.testimonial.author}</span>
+              <span className="text-muted-foreground"> · {project.testimonial.role}</span>
+            </figcaption>
+          </figure>
+        )}
+
         <div className="mt-12 space-y-5">
           {(project.blocks ?? []).map((block, bi) => {
             const offset = (project.blocks ?? []).slice(0, bi).reduce((n, b) => n + b.images.length, 0);
