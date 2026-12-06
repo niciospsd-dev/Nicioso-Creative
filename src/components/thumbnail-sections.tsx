@@ -72,7 +72,7 @@ function TextSkeleton({ channel, compact = false }: { channel: string; compact?:
 type FeedItem = { name: string; imageUrl: string };
 const HOME_SLOTS = 4;
 const LIST_SLOTS = 4;
-const SWAP_MS = 2400;
+const SWAP_MS = 1100;
 
 /** Mantém N espaços preenchidos com itens do acervo, trocando um espaço por vez. */
 function useRotatingSlots(pool: FeedItem[], slots: number, paused: boolean) {

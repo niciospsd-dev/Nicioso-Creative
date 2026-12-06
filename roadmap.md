@@ -79,3 +79,4 @@
 - [x] Feedback da cliente no case AfroParty como print, com os nomes censurados.
 - [x] Projetos Dueto Podcast (manual de marca, 21 páginas) e Queimada dos Publicitários (identidade 2026: 9 slides, 5 fotos, 15 fotos verticais do evento).
 - [x] Dueto Podcast: ano 2026.
+- [x] "Como aparece no feed": troca de thumbs mais rápida (a cada 1,1 s).
