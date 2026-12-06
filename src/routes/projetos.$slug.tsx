@@ -65,8 +65,7 @@ function ProjectPage() {
 
         <header className="mt-10 grid gap-10 border-b border-border pb-12 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary"><T text={project.category} /></p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text={project.title} /></h1>
+            <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text={project.title} /></h1>
             <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
               {(project.paragraphs ?? [project.summary]).map((p) => <p key={p}><T text={p} /></p>)}
             </div>

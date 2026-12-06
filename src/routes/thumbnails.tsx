@@ -1,7 +1,7 @@
 import { T, useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { Footer, HandmadeBadge, Navbar } from "@/components/portfolio";
+import { Footer, Navbar } from "@/components/portfolio";
 import { ThumbnailGrid } from "@/components/thumbnail-grid";
 import { publishedThumbs } from "@/lib/thumbnail-gallery";
 import { ThumbnailPlans } from "@/components/thumbnail-plans";
@@ -33,8 +33,7 @@ function ThumbnailsPage() {
         <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><T text="Portfólio" /></Link>
         <header className="reveal reveal-in mt-10 max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Thumbnails</p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.02] sm:text-6xl lg:text-7xl">
+          <h1 className="font-display text-4xl leading-[1.02] sm:text-6xl lg:text-7xl">
             {language === "en" ? <>The video hasn't even started. <em className="text-primary">The first impression has.</em></> : <>O vídeo ainda nem começou. <em className="text-primary">A primeira impressão, sim.</em></>}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"><T text="Thumbnails com personalidade para streamers e criadores que levam seu conteúdo a sério." /></p>
@@ -44,7 +43,6 @@ function ThumbnailsPage() {
               <Stat value={compactLikes(THUMBNAIL_STATS.likes)} label="Curtidas" size="text-5xl sm:text-6xl" />
               <Stat value={String(THUMBNAIL_STATS.videos)} label="Vídeos" size="text-5xl sm:text-6xl" />
             </div>
-            <HandmadeBadge />
           </div>
         </header>
         <section id="galeria" aria-label="Galeria" className="mt-14 scroll-mt-24">

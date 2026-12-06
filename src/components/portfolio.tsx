@@ -288,7 +288,6 @@ export function Hero() {
       <HeroFloaters layer="back" />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16">
         <div className="relative z-10">
-          <p className="mb-6 text-xs font-bold uppercase text-primary"> <T text="Trabalhos selecionados · 2026" /> </p>
           <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
             <span className="block"><WeightText text="Design" /></span>
             <span className="block"><WeightText text="que conta" /></span>
@@ -505,7 +504,6 @@ export function ThumbnailsSection() {
   return (
     <section id="thumbnails" className="scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <HandmadeBadge className="mb-6" />
         <SectionHeader title={<><T text="Histórias" /> <em><T text="à primeira vista" /></em></>} description="Uma imagem, um convite. Thumbnails para criadores de conteúdo de games e eSports." />
         <ThumbnailBento projects={THUMBNAIL_PROJECTS} />
       </div>
@@ -527,7 +525,6 @@ export function AboutSection() {
     <section id="sobre" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
       <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase text-primary"><T text="Sobre mim" /></p>
           <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl"><T text="Minha" /> <em className="text-primary"><T text="trajetória." /></em></h2>
         </div>
         <div className="max-w-xl">

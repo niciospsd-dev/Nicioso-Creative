@@ -72,28 +72,29 @@ function TextSkeleton({ channel, compact = false }: { channel: string; compact?:
 type FeedItem = { name: string; imageUrl: string };
 const HOME_SLOTS = 4;
 const LIST_SLOTS = 4;
-const SWAP_MS = 1100;
+const SWAP_MIN_MS = 500;
+const SWAP_MAX_MS = 1600;
 
-/** Mantém N espaços preenchidos com itens do acervo, trocando um espaço por vez. */
+/** Mantém N espaços preenchidos com itens do acervo e troca um espaço aleatório,
+    em intervalos aleatórios, por uma thumb que não está à vista. */
 function useRotatingSlots(pool: FeedItem[], slots: number, paused: boolean) {
   const [shown, setShown] = useState(() => pool.slice(0, slots).map((_, i) => i));
-  const next = useRef(slots);
-  const turn = useRef(0);
   useEffect(() => {
     if (paused || pool.length <= slots || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      setShown((cur) => {
-        const copy = [...cur];
-        let candidate = next.current % pool.length;
-        while (copy.includes(candidate)) candidate = (candidate + 1) % pool.length;
-        copy[turn.current % slots] = candidate;
-        next.current = candidate + 1;
-        turn.current += 1;
-        return copy;
-      });
-    }, SWAP_MS);
-    return () => window.clearInterval(id);
+    let id = 0;
+    const tick = () => {
+      if (!document.hidden) {
+        setShown((cur) => {
+          const free = pool.map((_, i) => i).filter((i) => !cur.includes(i));
+          const copy = [...cur];
+          copy[Math.floor(Math.random() * slots)] = free[Math.floor(Math.random() * free.length)]!;
+          return copy;
+        });
+      }
+      id = window.setTimeout(tick, SWAP_MIN_MS + Math.random() * (SWAP_MAX_MS - SWAP_MIN_MS));
+    };
+    id = window.setTimeout(tick, Math.random() * SWAP_MAX_MS);
+    return () => window.clearTimeout(id);
   }, [paused, pool.length, slots]);
   return shown.map((i) => pool[i]!).filter(Boolean);
 }

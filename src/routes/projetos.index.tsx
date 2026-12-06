@@ -30,8 +30,7 @@ function ProjectsPage() {
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><T text="Portfólio" /></Link>
         <header className="mt-10 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary"><T text="Projetos" /></p>
-          <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Todos os projetos" /></h1>
+          <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Todos os projetos" /></h1>
         </header>
         <div role="group" aria-label={t("Filtrar por categoria")} className="mb-10 mt-10 flex flex-wrap gap-2">
           <button type="button" aria-pressed={filter === ALL} onClick={() => setFilter(ALL)} className={chip(filter === ALL)}><T text="Todos" /></button>

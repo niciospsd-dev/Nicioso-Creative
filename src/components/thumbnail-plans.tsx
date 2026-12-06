@@ -14,8 +14,7 @@ export function ThumbnailPlans() {
   return (
     <section className="border-t border-border" aria-labelledby="planos-title">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary"><T text="Planos" /></p>
-        <h2 id="planos-title" className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Escolha sua thumb" /></h2>
+        <h2 id="planos-title" className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Escolha sua thumb" /></h2>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground"><T text="Planos mensais para canais que publicam com frequência. Sem fidelidade." /></p>
 
         <ul className="mt-14 grid gap-5 lg:grid-cols-3">
