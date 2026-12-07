@@ -21,3 +21,5 @@ faixa verde do vídeo pendente, números de views e curtidas e fechamento com 3 
 (src/lib/thumbnail-plans.ts — Ouro, Diamante e Desafiante em 3 colunas, avulsa menor embaixo).
 Não altere src/routeTree.gen.ts manualmente: a ferramenta o regenera.
 Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imagens e versão mobile.
+
+- ZIP manual para a HostGator: antes de zipar, normalize permissões em `.output/public` (`find . -type f -exec chmod 644 {} +; find . -type d -exec chmod 755 {} +`). Se as imagens sumirem do ar, mande o site completo (com `media/`) em vez da atualização parcial.
