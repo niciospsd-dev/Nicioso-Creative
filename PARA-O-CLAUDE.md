@@ -23,3 +23,5 @@ Não altere src/routeTree.gen.ts manualmente: a ferramenta o regenera.
 Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imagens e versão mobile.
 
 - ZIP manual para a HostGator: antes de zipar, normalize permissões em `.output/public` (`find . -type f -exec chmod 644 {} +; find . -type d -exec chmod 755 {} +`). Se as imagens sumirem do ar, mande o site completo (com `media/`) em vez da atualização parcial.
+
+- Deploy automático FUNCIONANDO (dez/2026): conta FTP `deploy@nicioso.com` com diretório `public_html`, segredos FTP_SERVER/FTP_USERNAME/FTP_PASSWORD/FTP_DIR=./. Cada push na main publica sozinho; não mande mais ZIP, a não ser que o deploy falhe.
