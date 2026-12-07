@@ -1,6 +1,7 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Ver mais projetos": "See more projects",
   "Dia a Dia Atacadista": "Dia a Dia Atacadista",
   "Ogef": "Ogef",
   "Copa do Mundo": "World Cup",

@@ -402,6 +402,8 @@ const PLACEHOLDER_PROJECTS = [
 
 /** Até 6 projetos na home (2 linhas de 3); o restante fica em /projetos. Thumbnails já têm seção própria logo acima. */
 const HOME_PROJECTS = projects.filter((p) => p.slug !== "thumbnails").slice(0, 6);
+/** Projetos que só aparecem em /projetos: as capas deles abrem em leque no botão "Ver mais projetos". */
+const MORE_PROJECTS = projects.filter((p) => p.slug !== "thumbnails" && !HOME_PROJECTS.includes(p));
 
 export function ProjectsSection() {
   return (
@@ -412,11 +414,33 @@ export function ProjectsSection() {
             <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl"><T text="Outros" /> <em><T text="projetos" /></em></h2>
             <p className="mt-4 leading-relaxed text-muted-foreground"><T text="Direção de arte, identidade visual e design para o esporte." /></p>
           </div>
-          <Link to="/projetos" className="group inline-flex items-center gap-2 font-bold text-primary">
-            <T text="Ver todos os projetos" /><ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
         </div>
         <ProjectCardGrid projects={HOME_PROJECTS} />
+        <div className="mt-14 flex justify-center">
+          <Link
+            to="/projetos"
+            className="group relative inline-flex items-center gap-5 overflow-hidden rounded-full border border-primary/50 py-3 pl-4 pr-7 font-bold text-foreground transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
+            <span aria-hidden className="relative block h-10 w-[5.25rem]">
+              {MORE_PROJECTS.slice(0, 3).map((p, k) => (
+                <img
+                  key={p.slug}
+                  src={p.cover}
+                  alt=""
+                  loading="lazy"
+                  className="more-stack absolute left-0 top-0 h-10 w-10 rounded-md object-cover shadow-lg shadow-black/40 ring-1 ring-black/20"
+                  style={{ "--i": k, zIndex: 3 - k } as import("react").CSSProperties}
+                />
+              ))}
+            </span>
+            <span className="relative flex items-baseline gap-2 transition-colors duration-300 group-hover:text-primary-foreground">
+              <T text="Ver mais projetos" />
+              {MORE_PROJECTS.length > 0 && <span className="text-sm font-medium opacity-70 tabular-nums">+{MORE_PROJECTS.length}</span>}
+            </span>
+            <ArrowUpRight aria-hidden className="relative h-5 w-5 text-primary transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-none" />
+          </Link>
+        </div>
       </div>
     </section>
   );
