@@ -138,6 +138,69 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "dia-a-dia-atacadista",
+    title: "Dia a Dia Atacadista",
+    category: "Social media",
+    cover: media("projetos/capa-dia-a-dia.webp"),
+    coverAlt: "Mascote do Dia a Dia Atacadista sobre a fachada da loja",
+    summary: "Campanhas sazonais e ações comerciais do Dia a Dia Atacadista nas redes sociais.",
+    client: "Dia a Dia Atacadista",
+    year: "2026–hoje",
+    role: "Designer gráfico",
+    paragraphs: [
+      "Desde janeiro de 2026, sou designer gráfico do Dia a Dia Atacadista. Crio as campanhas sazonais e as ações comerciais da rede: key visuals, peças para redes sociais e desdobramentos em diferentes formatos.",
+    ],
+    blocks: [
+      {
+        layout: "feed",
+        caption: "Copa do Mundo",
+        images: [
+          { src: media("dia-a-dia/convocacao.webp"), w: 1080, h: 1350, alt: "Convocação oficial para a Copa" },
+          { src: media("dia-a-dia/camisa-10.webp"), w: 1080, h: 1350, alt: "O camisa 10 na remoção de manchas" },
+          { src: media("dia-a-dia/xerife.webp"), w: 1080, h: 1350, alt: "O xerife e capitão na blindagem" },
+          { src: media("dia-a-dia/muralha.webp"), w: 1080, h: 1350, alt: "A muralha: camisa 1 de confiança" },
+          { src: media("dia-a-dia/dez-a-zero.webp"), w: 1080, h: 1350, alt: "O hexa da limpeza: 10 x 0" },
+          { src: media("dia-a-dia/brasilia.webp"), w: 1080, h: 1350, alt: "Brasília no nosso dia a dia" },
+          { src: media("dia-a-dia/cara-de-brasilia.webp"), w: 1080, h: 1350, alt: "A cara de Brasília" },
+          { src: media("dia-a-dia/regulamento.webp"), w: 1080, h: 1350, alt: "Entenda o regulamento" },
+          { src: media("dia-a-dia/cerveja-gratis.webp"), w: 1080, h: 1440, alt: "Domingo é dia de cerveja grátis" }
+        ],
+      },
+      {
+        layout: "feed",
+        caption: "Minha linguagem do amor",
+        images: [
+          { src: media("dia-a-dia/linguagem-do-amor-1.webp"), w: 1080, h: 1350, alt: "Minha linguagem do amor" },
+          { src: media("dia-a-dia/linguagem-do-amor-2.webp"), w: 1080, h: 1350, alt: "Minha linguagem do amor" },
+          { src: media("dia-a-dia/linguagem-do-amor-3.webp"), w: 1080, h: 1350, alt: "Minha linguagem do amor" },
+          { src: media("dia-a-dia/linguagem-do-amor-4.webp"), w: 1080, h: 1350, alt: "Minha linguagem do amor" },
+          { src: media("dia-a-dia/linguagem-do-amor-5.webp"), w: 1080, h: 1350, alt: "Minha linguagem do amor" },
+          { src: media("dia-a-dia/linguagem-do-amor-6.webp"), w: 1080, h: 1350, alt: "Minha linguagem do amor" }
+        ],
+      },
+      {
+        layout: "feed",
+        caption: "Campanhas e ofertas",
+        images: [
+          { src: media("dia-a-dia/acai.webp"), w: 1080, h: 1440, alt: "O que não pode faltar no seu açaí" },
+          { src: media("dia-a-dia/pizza-oficial.webp"), w: 1080, h: 1440, alt: "É oficial: pizza no DD Express" },
+          { src: media("dia-a-dia/pizza-1999.webp"), w: 1080, h: 1440, alt: "Pizza de calabresa por R$ 19,99" },
+          { src: media("dia-a-dia/ressaca.webp"), w: 1080, h: 1350, alt: "3 dicas para aliviar a ressaca" },
+          { src: media("dia-a-dia/margaritas.webp"), w: 1080, h: 1350, alt: "3 margaritas para fazer em casa" },
+          { src: media("dia-a-dia/pescados.webp"), w: 1080, h: 1350, alt: "Qual peixe combina com a sua semana?" },
+          { src: media("dia-a-dia/novidade.webp"), w: 1080, h: 1350, alt: "Tem novidade nas lojas do Dia a Dia" },
+          { src: media("dia-a-dia/fanta.webp"), w: 1080, h: 1350, alt: "Novidade Fanta: de arrepiar" },
+          { src: media("dia-a-dia/menos-preparo.webp"), w: 1080, h: 1350, alt: "Menos preparo, mais tempo" },
+          { src: media("dia-a-dia/proxima-loja.webp"), w: 1080, h: 1350, alt: "Onde será a nossa próxima loja?" },
+          { src: media("dia-a-dia/funcionamento-feriado.webp"), w: 1080, h: 1350, alt: "Comunicado de funcionamento no feriado" },
+          { src: media("dia-a-dia/novo-horario.webp"), w: 1080, h: 1350, alt: "Novo horário de funcionamento em Goianésia" },
+          { src: media("dia-a-dia/dia-do-nordestino.webp"), w: 1080, h: 1350, alt: "Dia do Nordestino: adivinhe o prato" },
+          { src: media("dia-a-dia/anuidade-zero.webp"), w: 1080, h: 2025, alt: "Anuidade zero no cartão" }
+        ],
+      },
+    ],
+  },
+  {
     slug: "afroparty",
     title: "AfroParty",
     category: "Identidade visual",
@@ -303,6 +366,43 @@ const allProjects: Project[] = [
           { src: media("queimada/evento-13.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
           { src: media("queimada/evento-14.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" },
           { src: media("queimada/evento-15.webp"), w: 1080, h: 1919, alt: "Identidade aplicada no evento" }
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ogef",
+    title: "Ogef",
+    category: "Direção de arte",
+    cover: media("projetos/capa-ogef.webp"),
+    coverAlt: "Camiseta Ogef sobre grama de Minecraft",
+    summary: "Campanha da camiseta Ogef que leva as fotos do mundo real para dentro do Minecraft.",
+    client: "Ogef",
+    role: "Direção de arte",
+    paragraphs: [
+      "Campanha da camiseta “Trabalhando porque não fiz um canal de Minecraft em 2012.”, da Ogef.",
+      "As fotos feitas na rua viraram cenas do Minecraft: o cenário é trocado pelo jogo e o modelo continua o mesmo. Abaixo, cada foto original ao lado da montagem final.",
+    ],
+    blocks: [
+      {
+        layout: "feed",
+        caption: "Da foto ao Minecraft",
+        images: [
+          { src: media("ogef/hero-original.webp"), w: 1080, h: 1350, alt: "Retrato: foto original" },
+          { src: media("ogef/hero-minecraft.webp"), w: 1080, h: 1350, alt: "Retrato: montagem com Minecraft" },
+          { src: media("ogef/camara-original.webp"), w: 1080, h: 1350, alt: "Câmara: foto original" },
+          { src: media("ogef/camara-minecraft.webp"), w: 1080, h: 1350, alt: "Câmara: montagem com Minecraft" },
+          { src: media("ogef/warden-original.webp"), w: 1080, h: 1350, alt: "Warden: foto original" },
+          { src: media("ogef/warden-minecraft.webp"), w: 1080, h: 1350, alt: "Warden: montagem com Minecraft" },
+          { src: media("ogef/casa-original.webp"), w: 1080, h: 1350, alt: "Casa automática: foto original" },
+          { src: media("ogef/casa-minecraft.webp"), w: 1080, h: 1350, alt: "Casa automática: montagem com Minecraft" },
+          { src: media("ogef/fogo-original.webp"), w: 1080, h: 1350, alt: "Fogo: foto original" },
+          { src: media("ogef/fogo-minecraft.webp"), w: 1080, h: 1350, alt: "Fogo: montagem com Minecraft" },
+          { src: media("ogef/machado-original.webp"), w: 1080, h: 1350, alt: "Machado: foto original" },
+          { src: media("ogef/machado-minecraft.webp"), w: 1080, h: 1350, alt: "Machado: montagem com Minecraft" },
+          { src: media("ogef/por-do-sol-original.webp"), w: 1080, h: 1350, alt: "Pôr do sol: foto original" },
+          { src: media("ogef/por-do-sol-minecraft.webp"), w: 1080, h: 1350, alt: "Pôr do sol: montagem com Minecraft" },
+          { src: media("ogef/camisa.webp"), w: 1080, h: 1350, alt: "Camiseta Ogef sobre grama de Minecraft" }
         ],
       },
     ],

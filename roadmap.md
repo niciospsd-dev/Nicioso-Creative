@@ -81,3 +81,5 @@
 - [x] Dueto Podcast: ano 2026.
 - [x] "Como aparece no feed": troca de thumbs mais rápida (a cada 1,1 s).
 - [x] Feed: trocas em espaços e intervalos aleatórios; nova capa da Queimada; sem textos acima dos títulos das seções (hero, thumbnails, selo "feito à mão", Sobre mim, Planos, Projetos e categoria nos cases).
+
+- Projetos Dia a Dia Atacadista (social media, 29 peças em 3 grupos) e Ogef (direção de arte, foto original × montagem Minecraft). Textos provisórios: pedir os definitivos e o ano da Ogef. Vídeo do Dia a Dia ficou de fora (mp4).

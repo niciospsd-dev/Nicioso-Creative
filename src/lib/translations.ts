@@ -1,6 +1,17 @@
 export type Language = "pt" | "en";
 
 export const ENGLISH: Record<string, string> = {
+  "Dia a Dia Atacadista": "Dia a Dia Atacadista",
+  "Ogef": "Ogef",
+  "Copa do Mundo": "World Cup",
+  "Minha linguagem do amor": "My love language",
+  "Campanhas e ofertas": "Campaigns and deals",
+  "Da foto ao Minecraft": "From photo to Minecraft",
+  "Campanhas sazonais e ações comerciais do Dia a Dia Atacadista nas redes sociais.": "Seasonal campaigns and promotions for Dia a Dia Atacadista on social media.",
+  "Desde janeiro de 2026, sou designer gráfico do Dia a Dia Atacadista. Crio as campanhas sazonais e as ações comerciais da rede: key visuals, peças para redes sociais e desdobramentos em diferentes formatos.": "Since January 2026, I've been a graphic designer at Dia a Dia Atacadista, a wholesale chain. I create its seasonal campaigns and promotions: key visuals, social media pieces and adaptations across different formats.",
+  "Campanha da camiseta Ogef que leva as fotos do mundo real para dentro do Minecraft.": "Campaign for an Ogef T-shirt that takes real-world photos into Minecraft.",
+  "Campanha da camiseta “Trabalhando porque não fiz um canal de Minecraft em 2012.”, da Ogef.": "Campaign for Ogef's T-shirt “Working because I didn't start a Minecraft channel in 2012.”",
+  "As fotos feitas na rua viraram cenas do Minecraft: o cenário é trocado pelo jogo e o modelo continua o mesmo. Abaixo, cada foto original ao lado da montagem final.": "Photos taken on the street became Minecraft scenes: the setting is swapped for the game while the model stays the same. Below, each original photo sits next to the final composite.",
   "Dueto Podcast": "Dueto Podcast",
   "Queimada dos Publicitários": "Queimada dos Publicitários",
   "Identidade visual e manual de marca do Dueto Podcast, sobre comunicação e publicidade.": "Visual identity and brand manual for Dueto Podcast, about communication and advertising.",
