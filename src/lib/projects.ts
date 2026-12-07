@@ -308,7 +308,7 @@ const allProjects: Project[] = [
     slug: "queimada-dos-publicitarios",
     title: "Queimada dos Publicitários",
     category: "Identidade visual",
-    cover: media("projetos/capa-queimada.webp"),
+    cover: media("projetos/capa-queimada-2.webp"),
     coverAlt: "Identidade visual 2026 da Queimada dos Publicitários",
     summary: "Identidade visual 2026 da Queimada dos Publicitários, construída a partir da brasilidade.",
     client: "Queimada dos Publicitários",
