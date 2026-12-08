@@ -5,7 +5,7 @@ import { Footer, Navbar } from "@/components/portfolio";
 import { ThumbnailGrid } from "@/components/thumbnail-grid";
 import { publishedThumbs } from "@/lib/thumbnail-gallery";
 import { ThumbnailPlans } from "@/components/thumbnail-plans";
-import { FeaturedVideo, FeedPreview, ViewsHighlight } from "@/components/thumbnail-sections";
+import { FeedPreview, ViewsHighlight } from "@/components/thumbnail-sections";
 import { Stat, statsLabel } from "@/components/views-counter";
 import { compactLikes, compactViews, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
 
@@ -50,7 +50,8 @@ function ThumbnailsPage() {
         </section>
         </div>
         <FeedPreview pool={publishedThumbs().map((t) => ({ name: t.creator, imageUrl: t.imageUrl }))} />
-        <FeaturedVideo />
+        {/* Vídeo em destaque oculto até o vídeo ficar pronto: para voltar, descomente. */}
+        {/* <FeaturedVideo /> */}
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <ViewsHighlight />
         </div>
