@@ -10,6 +10,7 @@
 export type Plano = {
   /** Nome sem o "Plano", que é acrescentado na página (ex.: "Save Room"). */
   nome: string;
+  /** Ícone opcional (PNG com fundo transparente). */
   icone?: string;
   /** Linha antes dos itens (ex.: "Tudo do Save Room, e mais:"). */
   inclui?: string;
@@ -51,7 +52,6 @@ export const CONTATO = {
 export const PLANOS_PADRAO: Plano[] = [
   {
     nome: "Save Room",
-    icone: "/media/propostas/icone-save-room.webp",
     itens: [
       "5 thumbnails por mês",
       "1 rodada de ajustes por peça",
@@ -64,7 +64,6 @@ export const PLANOS_PADRAO: Plano[] = [
   },
   {
     nome: "S.T.A.R.S.",
-    icone: "/media/propostas/icone-stars.webp",
     inclui: "Tudo do Save Room, e mais:",
     itens: [
       "10 thumbnails por mês",
@@ -76,7 +75,6 @@ export const PLANOS_PADRAO: Plano[] = [
   },
   {
     nome: "Umbrella",
-    icone: "/media/propostas/icone-umbrella.webp",
     itens: [
       "15 thumbnails por mês",
       "2 rodadas de ajustes por peça",

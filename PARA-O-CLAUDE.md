@@ -28,7 +28,7 @@ Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imag
 
 ## Propostas comerciais (/p/<slug>) — dez/2026
 - Dados: `propostas/<slug>.md` (frontmatter + texto). `scripts/propostas.mjs` gera `public/p-dados/<slug>.json` (gitignored) antes de dev/build; com `senha`, grava cifrado (AES-GCM/PBKDF2); vencida, grava sem conteúdo.
-- Página: `src/routes/p.$slug.tsx` (ssr: false), conteúdo fixo em `src/lib/propostas.ts`, estilos `.pp-*` no fim de `src/styles.css` (lâminas 16:9 com cqw em tela larga e impressão).
+- Página: `src/routes/p.$slug.tsx` (ssr: false), conteúdo fixo em `src/lib/propostas.ts`, visual igual ao do site (pedido do dono: NÃO seguir o visual do PDF); estilos `.pp-*` no fim de `src/styles.css`. Impressão: o Chrome avalia media queries com a largura do papel padrão, então o layout de PDF usa variantes `print:` explícitas.
 - Estático: `spa` do TanStack gera `/_shell.html` (maskPath `/p/_shell`); o `.htaccess` reescreve `/p/<slug>` para ele e manda `X-Robots-Tag: noindex`.
 - Nova proposta: `bun run nova-proposta "Nome"`. Nunca linkar /p/ no site nem bloquear /p/ no robots.txt.
-- Imagens em `public/media/propostas/` ainda são recortes provisórios do PDF.
+- Retrato: /media/nicioso-retrato.webp. Foto da Duda em public/media/propostas/duda.webp (recorte provisório do PDF).
