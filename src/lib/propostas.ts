@@ -23,6 +23,9 @@ export type Plano = {
   descontoAVista?: number;
 };
 
+/** Grupo de thumbs da seção "Cases". `thumbs`: nomes dos arquivos em public/media/thumbs, sem o .webp. */
+export type Case = { titulo: string; legenda?: string; thumbs: string[] };
+
 export type DadosProposta = {
   /** Nome do canal ou da marca, como aparece na proposta (ex.: "DUDAHRI"). */
   nomeCliente: string;
@@ -31,6 +34,7 @@ export type DadosProposta = {
   /** Parágrafos separados por linha em branco; aceita **negrito** e *itálico*. */
   texto: string;
   planos?: Plano[];
+  cases?: Case[];
 };
 
 /** Formato de /p-dados/<slug>.json, gerado por scripts/propostas.mjs. */
@@ -118,6 +122,15 @@ export const ETAPAS = [
   { titulo: "Gestão de marca", itens: ["Padronização por série", "Adaptação para Shorts e redes", "Suporte contínuo"] },
   { titulo: "Crescimento", itens: ["Análise de CTR e retenção", "Testes A/B recorrentes", "Otimização orientada a dados", "Evolução do visual do canal"] },
 ];
+
+/** Cases padrão (canais de League of Legends primeiro). A primeira thumb de cada grupo sai em destaque. */
+export const CASES_PADRAO: Case[] = [
+  { titulo: "Jovirone", legenda: "League of Legends", thumbs: ["jovirone-01", "jovirone-07", "jovirone-08", "jovirone-10", "jovirone-05"] },
+  { titulo: "Nicole Diretora", legenda: "League of Legends", thumbs: ["nicole-diretora-08", "nicole-diretora-01", "nicole-diretora-06", "nicole-diretora-02", "nicole-diretora-04"] },
+  { titulo: "Sofia Espanha", legenda: "Valorant", thumbs: ["sofia-espanha-01", "sofia-espanha-06"] },
+];
+
+export const thumbUrl = (arquivo: string) => `/media/thumbs/${arquivo.replace(/\.webp$/, "")}.webp`;
 
 export const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

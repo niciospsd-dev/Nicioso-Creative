@@ -30,12 +30,17 @@ export function lerProposta(arquivo) {
     if (!Array.isArray(meta.planos) || meta.planos.some((p) => !p?.nome || !Array.isArray(p.itens) || typeof p.preco !== "number"))
       throw erro(`"planos" precisa ser uma lista com nome, itens e preco (número).`);
   }
+  if (meta.cases != null) {
+    if (!Array.isArray(meta.cases) || meta.cases.some((c) => !c?.titulo || !Array.isArray(c.thumbs) || !c.thumbs.length))
+      throw erro(`"cases" precisa ser uma lista com titulo e thumbs (nomes dos arquivos em public/media/thumbs).`);
+  }
   const dados = {
     nomeCliente: String(meta.nomeCliente),
     apelido: String(meta.apelido),
     ...(meta.fotoCliente ? { fotoCliente: String(meta.fotoCliente) } : {}),
     texto,
     ...(meta.planos ? { planos: meta.planos } : {}),
+    ...(meta.cases ? { cases: meta.cases } : {}),
   };
   return { slug: String(meta.slug), senha: meta.senha ? String(meta.senha) : "", validade, dados };
 }

@@ -4,15 +4,16 @@ import { ArrowDown, ArrowUpRight, Check, Compass, Download, Instagram, Layers, L
 import logoAsset from "@/assets/nicioso-logo.png.asset.json";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
-import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, ThumbnailsSection, useRevealOnScroll, WeightText } from "@/components/portfolio";
+import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, useRevealOnScroll, WeightText } from "@/components/portfolio";
+import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
+import { ViewsCounter } from "@/components/views-counter";
 import { PlanCards, PlanTerms } from "@/components/thumbnail-plans";
-import { FeedPreview } from "@/components/thumbnail-sections";
 import { Button } from "@/components/ui/button";
-import { publishedThumbs } from "@/lib/thumbnail-gallery";
 import type { ThumbnailPlan } from "@/lib/thumbnail-plans";
 import {
   abrirComSenha,
   brl,
+  CASES_PADRAO,
   CITACAO,
   CONTATO,
   ETAPAS,
@@ -21,9 +22,11 @@ import {
   paragrafos,
   PLANOS_PADRAO,
   SLUG_VALIDO,
+  thumbUrl,
   trechos,
   VANTAGENS,
   type ArquivoProposta,
+  type Case,
   type DadosProposta,
   type Plano,
 } from "@/lib/propostas";
@@ -189,10 +192,10 @@ function paraCards(planos: Plano[]): ThumbnailPlan[] {
 }
 
 const LINKS = [
-  { key: "sobre", href: "#sobre", label: "Sobre" },
   { key: "proposta", href: "#proposta", label: "Proposta" },
   { key: "cases", href: "#cases", label: "Cases" },
   { key: "planos", href: "#planos", label: "Planos" },
+  { key: "sobre", href: "#sobre", label: "Sobre mim" },
 ];
 
 const FAIXA = ["Thumbnails", "Identidade visual", "Taxa de cliques", "Games & eSports"];
@@ -237,8 +240,8 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
                 <Button variant="outline" onClick={imprimir} className="pp-noprint h-auto rounded-full px-6 py-3 font-bold hover:border-primary">
                   Baixar PDF<Download className="h-4 w-4" />
                 </Button>
-                <a href="#sobre" className="pp-noprint group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
-                  Minha trajetória<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                <a href="#cases" className="pp-noprint group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
+                  Ver thumbs<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                 </a>
               </>
             }
@@ -254,11 +257,12 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
           />
         </div>
         <div className="pp-noprint"><StatsMarquee items={FAIXA} /></div>
-        <div className="pp-secao pp-compacto"><AboutSection /></div>
+        {/* Ordem: o cliente primeiro (diagnóstico e plano), depois a prova (thumbs), o preço e só então quem sou eu. */}
         <PorQue dados={dados} />
         <Etapas />
-        <div id="cases" className="pp-secao pp-compacto scroll-mt-20"><ThumbnailsSection /></div>
+        <Cases cases={dados.cases?.length ? dados.cases : CASES_PADRAO} />
         <Planos planos={planos} />
+        <div className="pp-secao pp-compacto border-t border-border"><AboutSection /></div>
         <Contato dados={dados} planos={planos} validade={validade} />
       </main>
       <Footer />
@@ -346,6 +350,70 @@ function Etapas() {
           })}
         </ol>
       </div>
+    </section>
+  );
+}
+
+/** Thumbs escolhidas para o cliente, por canal: a primeira em destaque e as outras ao lado, como o bento da home. */
+function Cases({ cases }: { cases: Case[] }) {
+  const todas = cases.flatMap((c) => c.thumbs.map((t) => ({ name: c.titulo, imageUrl: thumbUrl(t) })));
+  const [aberta, setAberta] = useState<number | null>(null);
+  const atual = aberta === null ? null : todas[aberta] ?? null;
+  let n = 0;
+  return (
+    <section id="cases" className="pp-secao pp-compacto scroll-mt-20 border-y border-border bg-card/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="mb-10 max-w-2xl">
+          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">Histórias <em>à primeira vista</em></h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Uma seleção de thumbs feitas para canais de games, começando pelos de League of Legends.</p>
+        </div>
+        <div className="space-y-12">
+          {cases.map((c) => (
+            <div key={c.titulo} className="pp-case">
+              <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-display text-2xl font-bold text-primary">{c.titulo}</h3>
+                {c.legenda && <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{c.legenda}</p>}
+              </div>
+              <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4 print:grid-cols-4">
+                {c.thumbs.map((t, i) => {
+                  const indice = n++;
+                  const grande = i === 0 && c.thumbs.length >= 5;
+                  return (
+                    <li key={t} className={grande ? "col-span-2 lg:row-span-2 print:row-span-2" : ""}>
+                      <button
+                        type="button"
+                        onClick={() => setAberta(indice)}
+                        aria-label={`Ampliar thumbnail de ${c.titulo}`}
+                        className="group relative block h-full w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card transition-colors duration-500 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <img
+                          src={thumbUrl(t)}
+                          alt={`Thumbnail — ${c.titulo}`}
+                          loading={indice < 5 ? "eager" : "lazy"}
+                          decoding="async"
+                          width={1280}
+                          height={720}
+                          className="aspect-video h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="pp-noprint mt-12 flex items-center rounded-xl border border-border bg-background/60 p-6 sm:p-7">
+          <ViewsCounter />
+        </div>
+      </div>
+      <ThumbnailLightbox
+        project={atual}
+        position={aberta === null ? undefined : `${aberta + 1} / ${todas.length}`}
+        onClose={() => setAberta(null)}
+        onPrev={() => setAberta((o) => (o === null ? o : (o - 1 + todas.length) % todas.length))}
+        onNext={() => setAberta((o) => (o === null ? o : (o + 1) % todas.length))}
+      />
     </section>
   );
 }

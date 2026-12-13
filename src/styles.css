@@ -339,6 +339,6 @@
   .pp-secao li { break-inside: avoid; }
   /* Seções mais altas que uma página (trajetória e thumbs) são reduzidas para caber inteiras. */
   .pp-compacto { zoom: 0.74; }
-  /* Thumbs: no PDF ficam o destaque e as duas ao lado (a última linha da grade não cabe na página). */
-  #cases ul > li:nth-child(n + 4) { display: none; }
+  /* Cases: o primeiro canal sozinho; os seguintes dividem a próxima página. */
+  .pp-case:nth-child(2) { break-before: page; padding-top: 3rem; }
 }
