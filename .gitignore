@@ -30,3 +30,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Gerado por scripts/propostas.mjs a partir de /propostas
+public/p-dados

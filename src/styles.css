@@ -319,3 +319,235 @@
   .project-cover img, .project-info { transition: none; }
   .group:hover .project-cover img { transform: none; }
 }
+
+/* ================================================================
+   Propostas comerciais (/p/<slug>) — visual da proposta em PDF.
+   Celular: seções empilhadas. Tela larga e impressão: cada seção vira uma lâmina 16:9,
+   com medidas em cqw (relativas à largura da lâmina), como uma página do PDF.
+   ================================================================ */
+.pp {
+  --pp-bg: #0aa82a;
+  --pp-dark: #063d0d;
+  --pp-deep: #042a09;
+  --pp-card: #1fb543;
+  --pp-mint: #c4fbc6;
+  --pp-mint-claro: #dcffde;
+  --pp-ink: #0b120c;
+  --pp-outline: #45d867;
+  --pp-contorno: 0.3rem;
+  position: relative;
+  min-height: 100vh;
+  background: var(--pp-bg);
+  color: var(--pp-ink);
+  font-family: "Archivo", "Helvetica Neue", sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Textura granulada por cima de tudo. */
+.pp::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.pp-titulo { font-family: "Bricolage Grotesque", "Archivo", sans-serif; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+.pp-serif { font-family: "DM Serif Display", "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.025em; }
+.pp-serif-reta { font-family: "DM Serif Display", "Instrument Serif", Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: -0.03em; }
+.pp-logo-preto { filter: brightness(0); }
+.pp-logo-cab { height: 1.25rem; width: auto; }
+
+.pp-t-xxs { font-size: 0.75rem; }
+.pp-t-xs { font-size: 0.85rem; }
+.pp-t-s { font-size: 1rem; }
+.pp-t-m { font-size: 1.1rem; }
+.pp-t-l { font-size: 1.6rem; }
+.pp-t-xl { font-size: 2.25rem; }
+
+.pp-slide { position: relative; overflow: hidden; padding: 1.25rem 1rem 3rem; background: var(--pp-bg); }
+.pp-cabecalho { margin-bottom: 1.5rem; }
+.pp-painel {
+  position: relative;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  background-color: var(--pp-dark);
+  background-image:
+    radial-gradient(120% 90% at 70% 35%, rgba(24, 140, 40, 0.35), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 5rem, transparent 5rem 10rem),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0 5rem, transparent 5rem 10rem);
+}
+.pp-recorte {
+  filter: drop-shadow(var(--pp-contorno) 0 0 var(--pp-outline)) drop-shadow(calc(var(--pp-contorno) * -1) 0 0 var(--pp-outline))
+    drop-shadow(0 var(--pp-contorno) 0 var(--pp-outline)) drop-shadow(0 calc(var(--pp-contorno) * -1) 0 var(--pp-outline));
+}
+.pp-chip { background: var(--pp-card); color: #fff; font-weight: 700; letter-spacing: -0.03em; border-radius: 0.35em; padding: 0.22em 0.7em; }
+.pp-card { position: relative; background: var(--pp-card); border-radius: 0.9rem; padding: 0.9em 1.1em; }
+.pp-item { position: relative; }
+.pp-item::before { content: ""; position: absolute; left: -1em; top: 0.55em; width: 0.32em; height: 0.32em; background: currentColor; }
+.pp-slogan-card { position: absolute; right: 6%; bottom: 14%; color: #0a6a1c; }
+.pp-citacao { position: relative; padding-left: 0.4em; color: #fff; }
+.pp-aspas { position: absolute; left: -0.55em; top: -0.2em; font-family: "DM Serif Display", Georgia, serif; font-size: 3.4em; line-height: 1; color: var(--pp-card); }
+.pp-software {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.6rem;
+  background: #0d2410; color: var(--pp-bg); font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.04em;
+}
+.pp-preco { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: 2.4rem; line-height: 1; color: var(--pp-mint-claro); }
+.pp-botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0.8rem 1.4rem;
+  background: var(--pp-card); color: #fff; font-weight: 700; transition: transform 0.2s, background 0.2s;
+}
+.pp-botao:hover { transform: translateY(-2px); background: #27c94f; }
+.pp-botao-vazado { background: transparent; border: 2px solid var(--pp-mint); color: var(--pp-mint); }
+.pp-botao-vazado:hover { background: rgba(196, 251, 198, 0.12); }
+.pp-baixar {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: inline-flex; align-items: center; gap: 0.45rem;
+  border-radius: 999px; border: 1px solid rgba(196, 251, 198, 0.35); background: rgba(4, 42, 9, 0.82); color: var(--pp-mint);
+  padding: 0.55rem 0.95rem; font-size: 0.85rem; font-weight: 700; backdrop-filter: blur(6px); transition: background 0.2s;
+}
+.pp-baixar:hover { background: rgba(4, 42, 9, 0.95); }
+
+/* Teclas de máquina de escrever. */
+.pp-teclas {
+  --k: min(3.4rem, calc((100cqw - 2.5rem) / var(--n)));
+  display: flex; flex-direction: column; align-items: center; width: fit-content;
+  filter: drop-shadow(var(--pp-contorno) 0 0 var(--pp-outline)) drop-shadow(calc(var(--pp-contorno) * -1) 0 0 var(--pp-outline))
+    drop-shadow(0 var(--pp-contorno) 0 var(--pp-outline)) drop-shadow(0 calc(var(--pp-contorno) * -1) 0 var(--pp-outline));
+}
+.pp-teclas-linha { display: flex; }
+.pp-teclas-linha + .pp-teclas-linha { margin-top: calc(var(--k) * -0.1); }
+.pp-tecla {
+  display: grid; place-items: center; width: var(--k); height: var(--k); margin-inline: calc(var(--k) * -0.03); border-radius: 50%;
+  font-family: "DM Serif Display", Georgia, serif; font-size: calc(var(--k) * 0.5); line-height: 1; color: #ededed;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle closest-side, #2a2a2a 0 52%, #151515 68%, #0b0b0b 71%, #d9d9d9 75%, #8a8a8a 82%, #f2f2f2 89%, #6a6a6a 96%, #262626 100%);
+  box-shadow: 0 calc(var(--k) * 0.05) calc(var(--k) * 0.08) rgba(0, 0, 0, 0.45);
+}
+.pp-tecla:nth-child(even) { transform: translateY(calc(var(--k) * 0.06)) rotate(2deg); }
+.pp-tecla:nth-child(odd) { transform: rotate(-2deg); }
+.pp-teclas-obrigado { --k: min(4.4rem, calc((100cqw - 2.5rem) / 4.4)); }
+.pp-teclas-obrigado .pp-teclas-linha:nth-child(2) { transform: translateX(calc(var(--k) * 0.3)); }
+
+/* Celular: composições empilhadas. */
+.pp-capa-painel { display: flex; flex-direction: column-reverse; align-items: center; gap: 1.5rem; overflow: hidden; padding-bottom: 0; }
+.pp-capa-foto { width: min(80%, 20rem); height: auto; margin-bottom: -0.2rem; }
+.pp-capa-titulo { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-top: 1rem; }
+.pp-capa-h1 { display: flex; flex-direction: column; align-items: center; line-height: 0.78; }
+.pp-capa-proposta { font-size: 2.6rem; transform: translateX(10%); }
+.pp-capa-comercial { font-size: 4.2rem; }
+.pp-capa-cta {
+  display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; overflow: hidden; border-radius: 1.2rem; background: #2fd34f; padding-right: 0.9rem;
+}
+.pp-capa-cliente { width: 5.5rem; height: 5rem; object-fit: cover; flex-shrink: 0; }
+.pp-capa-seta { margin-left: auto; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 50%; background: var(--pp-ink); color: #fff; }
+.pp-sobre { display: flex; flex-direction: column; gap: 1.5rem; }
+.pp-sobre-foto { width: 100%; height: auto; border-radius: 0.2rem; }
+.pp-sobre-maquina { position: absolute; left: -0.5rem; bottom: -1.2rem; width: 36%; height: auto; }
+.pp-sobre-info { display: grid; gap: 1.75rem; }
+.pp-dois { display: flex; flex-direction: column; gap: 1.75rem; }
+.pp-case { padding-top: 2rem; }
+.pp-case-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-top: 1rem; }
+.pp-case-grade > img { aspect-ratio: 16 / 9; }
+.pp-case-cinco > img:first-child { grid-column: span 2; }
+.pp-planos-painel { padding-top: 3rem; }
+.pp-plano { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 0.9rem; background: rgba(38, 190, 72, 0.5); padding: 3.2rem 1.2rem 1.6rem; }
+.pp-plano + .pp-plano { margin-top: 2.2rem; }
+.pp-plano-icone { position: absolute; top: -2.2rem; left: 50%; transform: translateX(-50%); height: 4.6rem; width: auto; }
+.pp-obrigado-painel { display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 0; overflow: hidden; }
+.pp-obrigado-esq { display: flex; flex-direction: column; gap: 1.75rem; }
+.pp-teclas-obrigado { align-self: center; margin-top: 0.5rem; }
+.pp-obrigado-rodape { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
+.pp-obrigado-logo { height: 2.2rem; width: auto; }
+.pp-contato { border-radius: 1.2rem; background: #2fd34f; padding: 1rem 1.3rem; }
+.pp-obrigado-foto { width: min(85%, 22rem); height: auto; align-self: center; margin-bottom: -0.2rem; }
+
+@container slide (min-width: 40rem) {
+  .pp-planos > .pp-plano + .pp-plano { margin-top: 0; }
+}
+
+/* Tela larga e impressão: lâminas 16:9. */
+@media (min-width: 1024px), print {
+  .pp-slide { aspect-ratio: 16 / 9; padding: 0; }
+  .pp-cabecalho { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: 2.6cqw 3.9cqw 0; }
+  .pp-case { display: flex; flex-direction: column; justify-content: center; padding: 0 7.5vw; }
+}
+@media print {
+  .pp-case { padding: 0 25mm; }
+}
+@container slide (min-width: 1000px) {
+  .pp { --pp-contorno: 0.32cqw; }
+  .pp-t-xxs { font-size: 0.85cqw; }
+  .pp-t-xs { font-size: 1.05cqw; }
+  .pp-t-s { font-size: 1.28cqw; }
+  .pp-t-m { font-size: 1.45cqw; }
+  .pp-t-l { font-size: 2.2cqw; }
+  .pp-t-xl { font-size: 3.5cqw; }
+  .pp-logo-cab { height: 2.1cqw; }
+  .pp-recorte, .pp-teclas {
+    filter: drop-shadow(0.32cqw 0 0 var(--pp-outline)) drop-shadow(-0.32cqw 0 0 var(--pp-outline)) drop-shadow(0 0.32cqw 0 var(--pp-outline)) drop-shadow(0 -0.32cqw 0 var(--pp-outline));
+  }
+  .pp-painel { padding: 0; border-radius: 0; }
+  .pp-card { border-radius: 0.55cqw; }
+  .pp-software { width: 3.9cqw; height: 3.9cqw; border-radius: 0.6cqw; font-size: 1.9cqw; }
+  .pp-preco { font-size: 3.1cqw; }
+
+  /* Capa */
+  .pp-capa-painel { position: absolute; inset: 8.4cqw 0 0 0; display: block; border-top-left-radius: 9cqw; }
+  .pp-capa-foto { position: absolute; left: 2cqw; bottom: 0; width: auto; height: 46cqw; margin: 0; }
+  .pp-capa-titulo { position: absolute; left: 35cqw; right: 3cqw; top: 8.5cqw; gap: 1.2cqw; padding: 0; }
+  .pp-capa-proposta { font-size: 6.4cqw; transform: translateX(6%); }
+  .pp-capa-comercial { font-size: 13cqw; }
+  .pp-teclas-capa { --k: min(5cqw, calc(46cqw / var(--n))); }
+  .pp-capa-cta { position: absolute; right: 0; bottom: 0; width: 43cqw; height: 8.4cqw; margin: 0; gap: 2cqw; border-radius: 2.6cqw 0 0 0; padding-right: 3.8cqw; background: #2fd34f; }
+  .pp-capa-cliente { width: 11.5cqw; height: 100%; }
+  .pp-capa-seta { width: 3.4cqw; height: 3.4cqw; }
+
+  /* Sobre mim */
+  .pp-sobre { display: block; }
+  .pp-sobre-painel { position: absolute; left: 0; top: 4cqw; bottom: 0; width: 40cqw; padding: 3.5cqw 3cqw 0 8.4cqw !important; border-top-right-radius: 5.5cqw; }
+  .pp-sobre-foto { width: 28.5cqw; }
+  .pp-sobre-maquina { left: -4.5cqw; bottom: -1.2cqw; width: 10.5cqw; }
+  .pp-sobre-info { position: absolute; left: 42.2cqw; right: 3.5cqw; top: 6cqw; bottom: 3cqw; grid-template-columns: 1.85fr 1fr; gap: 2.4cqw; }
+
+  /* Duas colunas com painel escuro à direita */
+  .pp-dois { position: absolute; inset: 8.8cqw 0 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .pp-dois-etapas { grid-template-columns: 40fr 60fr; }
+  .pp-coluna { padding: 1.5cqw 4cqw 0 7.6cqw; }
+  .pp-dois-etapas .pp-coluna { padding: 0 3cqw 6cqw 5cqw; }
+  .pp-painel-dir { border-top-left-radius: 8cqw; padding: 5.5cqw 6cqw 3cqw 8cqw !important; }
+  .pp-dois-etapas .pp-painel-dir { padding: 5.2cqw 3.5cqw 3cqw 5cqw !important; }
+  .pp-citacao { margin-left: 4cqw; margin-right: 3cqw; }
+
+  /* Cases */
+  .pp-case-grade { margin-top: 2.6cqw; gap: 0.35cqw; }
+  .pp-case-cinco { grid-template-columns: repeat(4, 1fr); }
+  .pp-case-cinco > img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .pp-case-seis { grid-template-columns: repeat(3, 1fr); }
+  .pp-case-grade > img { border-radius: 0.5cqw; }
+
+  /* Planos */
+  .pp-planos-painel { position: absolute; inset: 7.6cqw 0 0 0; padding: 5cqw 7.5cqw 0 !important; border-radius: 6cqw 6cqw 0 0; }
+  .pp-planos { gap: 3.4cqw; }
+  .pp-plano { padding: 3.8cqw 1.6cqw 2cqw; border-radius: 0.5cqw; }
+  .pp-plano-icone { top: -4.2cqw; height: 6.6cqw; }
+
+  /* Obrigado */
+  .pp-obrigado-painel { position: absolute; inset: 5.6cqw 0 0 0; display: block; }
+  .pp-obrigado-esq { position: absolute; left: 0; top: 0; bottom: 0; width: 50cqw; display: block; }
+  .pp-teclas-obrigado { --k: 8.4cqw; position: absolute; left: 6cqw; top: 3.6cqw; margin: 0; }
+  .pp-obrigado-rodape { position: absolute; z-index: 2; left: 6cqw; bottom: 0; flex-wrap: nowrap; gap: 3.8cqw; }
+  .pp-obrigado-logo { height: 7cqw; margin-bottom: 2.2cqw; }
+  .pp-contato { border-radius: 2.6cqw 2.6cqw 0 0; padding: 2.4cqw 4cqw 3cqw 3.4cqw; }
+  .pp-obrigado-foto { position: absolute; right: 0; bottom: 0; width: auto; height: 49cqw; margin: 0; }
+}
+
+@media print {
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  html, body { background: #0aa82a !important; }
+  .pp-noprint { display: none !important; }
+  .pp::after { position: absolute; }
+  .pp-slide { width: 338.67mm; height: 190.5mm; aspect-ratio: auto; break-after: page; break-inside: avoid; }
+  .pp-slide:last-of-type { break-after: auto; }
+}

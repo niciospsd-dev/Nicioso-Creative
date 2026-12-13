@@ -20,7 +20,11 @@ export default defineConfig({
               failOnError: true,
               // Só páginas: sem ?filtros (mesmo HTML da página), âncoras ou arquivos de mídia.
               filter: ({ path }: { path: string }) => !/[?#]/.test(path) && !path.startsWith("/media/"),
-            } } : {}),
+            },
+            // Página "casca" (/_shell.html), sem conteúdo de rota: o .htaccess a serve nas
+            // propostas (/p/...), que carregam os próprios dados no navegador.
+            spa: { enabled: true, maskPath: "/p/_shell" },
+          } : {}),
     }),
     nitro({ preset: "node-server" }),
     react(),

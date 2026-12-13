@@ -84,3 +84,4 @@
 
 - Projetos Dia a Dia Atacadista (social media, 29 peças em 3 grupos) e Ogef (direção de arte, foto original × montagem Minecraft). Textos provisórios: pedir os definitivos e o ano da Ogef. Vídeo do Dia a Dia ficou de fora (mp4).
 - Vídeo em destaque da /thumbnails oculto (dez/2026) até o vídeo ser editado; componente FeaturedVideo continua em thumbnail-sections.tsx.
+- Sistema de propostas comerciais em /p/<slug> (dez/2026). Pendente: fotos recortadas, foto da Duda, ícones dos planos e imagens dos cases definitivas.

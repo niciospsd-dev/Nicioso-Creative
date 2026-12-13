@@ -10,6 +10,20 @@ ErrorDocument 404 /index.html
   RewriteEngine On
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Propostas comerciais (/p/<slug>): abrem a "casca" do site, que busca /p-dados/<slug>.json.
+  # Slug inexistente mostra a página 404 do próprio site.
+  RewriteRule ^p/[a-z0-9-]+/?$ /_shell.html [L,E=PROPOSTA:1]
+</IfModule>
+
+# Propostas nunca vão para buscadores (além do <meta name="robots"> da página).
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=PROPOSTA
+  Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_PROPOSTA
+  <Files "_shell.html">
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set Cache-Control "no-cache"
+  </Files>
 </IfModule>
 
 # Cache longo para arquivos com nome versionado e mídias; HTML sempre atualizado.

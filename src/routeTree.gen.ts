@@ -14,6 +14,7 @@ import { Route as ThumbnailsRouteImport } from './routes/thumbnails'
 import { Route as JornalismoIndexRouteImport } from './routes/jornalismo.index'
 import { Route as JornalismoSlugRouteImport } from './routes/jornalismo.$slug'
 import { Route as LogosSlugRouteImport } from './routes/logos.$slug'
+import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as ProjetosIndexRouteImport } from './routes/projetos.index'
 import { Route as ProjetosSlugRouteImport } from './routes/projetos.$slug'
 
@@ -42,6 +43,11 @@ const LogosSlugRoute = LogosSlugRouteImport.update({
   path: '/logos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PSlugRoute = PSlugRouteImport.update({
+  id: '/p/$slug',
+  path: '/p/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjetosIndexRoute = ProjetosIndexRouteImport.update({
   id: '/projetos/',
   path: '/projetos/',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
+  '/p/$slug': typeof PSlugRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
   '/jornalismo/': typeof JornalismoIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
+  '/p/$slug': typeof PSlugRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
   '/jornalismo': typeof JornalismoIndexRoute
   '/projetos': typeof ProjetosIndexRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
+  '/p/$slug': typeof PSlugRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
   '/jornalismo/': typeof JornalismoIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
+    | '/p/$slug'
     | '/projetos/$slug'
     | '/jornalismo/'
     | '/projetos/'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
+    | '/p/$slug'
     | '/projetos/$slug'
     | '/jornalismo'
     | '/projetos'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
+    | '/p/$slug'
     | '/projetos/$slug'
     | '/jornalismo/'
     | '/projetos/'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   ThumbnailsRoute: typeof ThumbnailsRoute
   JornalismoSlugRoute: typeof JornalismoSlugRoute
   LogosSlugRoute: typeof LogosSlugRoute
+  PSlugRoute: typeof PSlugRoute
   ProjetosSlugRoute: typeof ProjetosSlugRoute
   JornalismoIndexRoute: typeof JornalismoIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/p/$slug': {
+      id: '/p/$slug'
+      path: '/p/$slug'
+      fullPath: '/p/$slug'
+      preLoaderRoute: typeof PSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projetos/': {
       id: '/projetos/'
       path: '/projetos'
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThumbnailsRoute: ThumbnailsRoute,
   JornalismoSlugRoute: JornalismoSlugRoute,
   LogosSlugRoute: LogosSlugRoute,
+  PSlugRoute: PSlugRoute,
   ProjetosSlugRoute: ProjetosSlugRoute,
   JornalismoIndexRoute: JornalismoIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,

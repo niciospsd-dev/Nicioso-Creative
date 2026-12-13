@@ -25,3 +25,10 @@ Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imag
 - ZIP manual para a HostGator: antes de zipar, normalize permissões em `.output/public` (`find . -type f -exec chmod 644 {} +; find . -type d -exec chmod 755 {} +`). Se as imagens sumirem do ar, mande o site completo (com `media/`) em vez da atualização parcial.
 
 - Deploy automático FUNCIONANDO (dez/2026): conta FTP `deploy@nicioso.com` com diretório `public_html`, segredos FTP_SERVER/FTP_USERNAME/FTP_PASSWORD/FTP_DIR=./. Cada push na main publica sozinho; não mande mais ZIP, a não ser que o deploy falhe.
+
+## Propostas comerciais (/p/<slug>) — dez/2026
+- Dados: `propostas/<slug>.md` (frontmatter + texto). `scripts/propostas.mjs` gera `public/p-dados/<slug>.json` (gitignored) antes de dev/build; com `senha`, grava cifrado (AES-GCM/PBKDF2); vencida, grava sem conteúdo.
+- Página: `src/routes/p.$slug.tsx` (ssr: false), conteúdo fixo em `src/lib/propostas.ts`, estilos `.pp-*` no fim de `src/styles.css` (lâminas 16:9 com cqw em tela larga e impressão).
+- Estático: `spa` do TanStack gera `/_shell.html` (maskPath `/p/_shell`); o `.htaccess` reescreve `/p/<slug>` para ele e manda `X-Robots-Tag: noindex`.
+- Nova proposta: `bun run nova-proposta "Nome"`. Nunca linkar /p/ no site nem bloquear /p/ no robots.txt.
+- Imagens em `public/media/propostas/` ainda são recortes provisórios do PDF.

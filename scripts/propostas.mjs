@@ -1,0 +1,91 @@
+// Gera public/p-dados/<slug>.json a partir de propostas/<slug>.md (roda antes do build e do dev).
+// Proposta com "senha" é gravada cifrada (AES-GCM + PBKDF2); proposta vencida é gravada sem o conteúdo.
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { webcrypto as crypto } from "node:crypto";
+import { load as lerYaml } from "js-yaml";
+
+const ORIGEM = "propostas";
+const DESTINO = "public/p-dados";
+const ITERACOES = 250_000;
+const SLUG = /^[a-z0-9-]{3,80}$/;
+
+export function lerProposta(arquivo) {
+  const bruto = readFileSync(arquivo, "utf8").replace(/^﻿/, "");
+  const m = bruto.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${arquivo}: falta o cabeçalho entre linhas "---".`);
+  const meta = lerYaml(m[1]) ?? {};
+  const texto = m[2].trim();
+  const erro = (msg) => new Error(`${arquivo}: ${msg}`);
+  if (!SLUG.test(String(meta.slug ?? ""))) throw erro(`"slug" inválido (use só letras minúsculas, números e hífen).`);
+  if (!meta.nomeCliente) throw erro(`falta "nomeCliente".`);
+  if (!meta.apelido) throw erro(`falta "apelido".`);
+  if (!texto) throw erro(`falta o texto personalizado (abaixo do cabeçalho).`);
+  let validade;
+  if (meta.validade) {
+    validade = meta.validade instanceof Date ? meta.validade.toISOString().slice(0, 10) : String(meta.validade);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(validade)) throw erro(`"validade" deve estar no formato AAAA-MM-DD.`);
+  }
+  if (meta.planos != null) {
+    if (!Array.isArray(meta.planos) || meta.planos.some((p) => !p?.nome || !Array.isArray(p.itens) || typeof p.preco !== "number"))
+      throw erro(`"planos" precisa ser uma lista com nome, itens e preco (número).`);
+  }
+  const dados = {
+    nomeCliente: String(meta.nomeCliente),
+    apelido: String(meta.apelido),
+    ...(meta.fotoCliente ? { fotoCliente: String(meta.fotoCliente) } : {}),
+    texto,
+    ...(meta.planos ? { planos: meta.planos } : {}),
+  };
+  return { slug: String(meta.slug), senha: meta.senha ? String(meta.senha) : "", validade, dados };
+}
+
+const b64 = (bytes) => Buffer.from(bytes).toString("base64");
+
+export async function cifrar(dados, senha) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  const chave = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: ITERACOES, hash: "SHA-256" },
+    base,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt"],
+  );
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, chave, new TextEncoder().encode(JSON.stringify(dados)));
+  return { salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(data)), iteracoes: ITERACOES };
+}
+
+const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+export async function gerar() {
+  rmSync(DESTINO, { recursive: true, force: true });
+  mkdirSync(DESTINO, { recursive: true });
+  // Nada desta pasta deve ir para buscadores, e alterações precisam aparecer na hora.
+  writeFileSync(
+    join(DESTINO, ".htaccess"),
+    `<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n  Header set Cache-Control "no-cache"\n</IfModule>\n`,
+  );
+  const arquivos = readdirSync(ORIGEM).filter((f) => f.endsWith(".md") && !f.startsWith("_") && f.toUpperCase() !== "LEIA-ME.MD");
+  const vistos = new Set();
+  for (const f of arquivos) {
+    const p = lerProposta(join(ORIGEM, f));
+    if (vistos.has(p.slug)) throw new Error(`Slug repetido: ${p.slug}`);
+    vistos.add(p.slug);
+    const expirada = !!p.validade && hoje > p.validade;
+    const saida = { v: 1, slug: p.slug, ...(p.validade ? { validade: p.validade } : {}), protegida: !!p.senha };
+    if (expirada) saida.expirada = true;
+    else if (p.senha) saida.cifra = await cifrar(p.dados, p.senha);
+    else saida.dados = p.dados;
+    writeFileSync(join(DESTINO, `${p.slug}.json`), JSON.stringify(saida));
+  }
+  console.log(`[propostas] ${vistos.size} proposta(s) gerada(s) em ${DESTINO}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  gerar().catch((e) => {
+    console.error(`[propostas] ${e.message}`);
+    process.exit(1);
+  });
+}
