@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error -- script Node em JavaScript, sem tipos
 import { cifrar, lerProposta } from "../../scripts/propostas.mjs";
-import { abrirComSenha, expirou, paragrafos, teclas, trechos } from "./propostas";
+import { abrirComSenha, expirou, paragrafos, trechos } from "./propostas";
 
 describe("propostas", () => {
   it("interpreta negrito, itálico e os dois", () => {
@@ -18,11 +18,6 @@ describe("propostas", () => {
 
   it("separa parágrafos por linha em branco", () => {
     expect(paragrafos("um\ncontinua\n\ndois\n")).toEqual(["um continua", "dois"]);
-  });
-
-  it("gera uma tecla por letra", () => {
-    expect(teclas("Dudahri")).toEqual(["D", "U", "D", "A", "H", "R", "I"]);
-    expect(teclas("João S.")).toEqual(["J", "O", "Ã", "O", "S"]);
   });
 
   it("vale até o fim do dia da validade", () => {

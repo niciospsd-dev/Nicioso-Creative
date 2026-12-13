@@ -28,7 +28,8 @@ Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imag
 
 ## Propostas comerciais (/p/<slug>) — dez/2026
 - Dados: `propostas/<slug>.md` (frontmatter + texto). `scripts/propostas.mjs` gera `public/p-dados/<slug>.json` (gitignored) antes de dev/build; com `senha`, grava cifrado (AES-GCM/PBKDF2); vencida, grava sem conteúdo.
-- Página: `src/routes/p.$slug.tsx` (ssr: false), conteúdo fixo em `src/lib/propostas.ts`, visual igual ao do site (pedido do dono: NÃO seguir o visual do PDF); estilos `.pp-*` no fim de `src/styles.css`. Impressão: o Chrome avalia media queries com a largura do papel padrão, então o layout de PDF usa variantes `print:` explícitas.
+- Página: `src/routes/p.$slug.tsx` (ssr: false). Monta a proposta com as PEÇAS REAIS do site (Navbar, Hero, StatsMarquee, AboutSection, ThumbnailsSection, PlanCards/PlanTerms, Footer), que aceitam props para o conteúdo da proposta. O dono recusou duas versões que só imitavam o site ("ficou num limbo"): não criar visual próprio para a proposta; seções novas seguem os padrões existentes (título font-black + itálico, cards do "Como funciona", área de contato verde). Conteúdo fixo em `src/lib/propostas.ts`; sempre em português (`FixedLanguage`).
+- Impressão ("Baixar PDF"): o Chrome avalia media queries com a largura do papel padrão, então o layout de PDF usa variantes `print:` explícitas (inclusive nos componentes compartilhados) e o bloco `@media print` no fim de `src/styles.css` (`.pp-secao` = uma página, `.pp-compacto` = zoom para caber).
 - Estático: `spa` do TanStack gera `/_shell.html` (maskPath `/p/_shell`); o `.htaccess` reescreve `/p/<slug>` para ele e manda `X-Robots-Tag: noindex`.
 - Nova proposta: `bun run nova-proposta "Nome"`. Nunca linkar /p/ no site nem bloquear /p/ no robots.txt.
-- Retrato: /media/nicioso-retrato.webp. Foto da Duda em public/media/propostas/duda.webp (recorte provisório do PDF).
+- Foto da Duda em public/media/propostas/duda.webp (recorte provisório do PDF).

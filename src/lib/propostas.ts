@@ -10,8 +10,10 @@
 export type Plano = {
   /** Nome sem o "Plano", que é acrescentado na página (ex.: "Save Room"). */
   nome: string;
-  /** Ícone opcional (PNG com fundo transparente). */
-  icone?: string;
+  /** Linha curta abaixo do nome (ex.: "Para começar"). No plano em destaque vira a etiqueta. */
+  tagline?: string;
+  /** Plano em destaque (borda verde). Sem nenhum marcado, destaca o do meio quando são três. */
+  destaque?: boolean;
   /** Linha antes dos itens (ex.: "Tudo do Save Room, e mais:"). */
   inclui?: string;
   itens: string[];
@@ -22,6 +24,7 @@ export type Plano = {
 };
 
 export type DadosProposta = {
+  /** Nome do canal ou da marca, como aparece na proposta (ex.: "DUDAHRI"). */
   nomeCliente: string;
   apelido: string;
   fotoCliente?: string;
@@ -52,6 +55,7 @@ export const CONTATO = {
 export const PLANOS_PADRAO: Plano[] = [
   {
     nome: "Save Room",
+    tagline: "Para começar",
     itens: [
       "5 thumbnails por mês",
       "1 rodada de ajustes por peça",
@@ -64,6 +68,8 @@ export const PLANOS_PADRAO: Plano[] = [
   },
   {
     nome: "S.T.A.R.S.",
+    tagline: "Mais popular",
+    destaque: true,
     inclui: "Tudo do Save Room, e mais:",
     itens: [
       "10 thumbnails por mês",
@@ -75,6 +81,7 @@ export const PLANOS_PADRAO: Plano[] = [
   },
   {
     nome: "Umbrella",
+    tagline: "Estratégia e performance",
     itens: [
       "15 thumbnails por mês",
       "2 rodadas de ajustes por peça",
@@ -86,36 +93,6 @@ export const PLANOS_PADRAO: Plano[] = [
     descontoAVista: 25,
   },
 ];
-
-/** "Sobre mim": conteúdo fixo, igual ao da proposta em PDF. */
-export const SOBRE = {
-  intro:
-    "Gosto de trabalhar numa fronteira entre o **Design** e o **Jornalismo**. No geral, eu gosto de *contar histórias*. Às vezes é por meio de uma arte, às vezes por meio de uma reportagem.",
-  educacao: [{ periodo: "2021-2025", titulo: "Universidade de Brasília, UnB", detalhe: "Jornalismo - Bacharelado" }],
-  experiencia: [
-    { periodo: ["Jan. 2025", "Presente"], empresa: "442fx", cargo: "Diretor Criativo e Jornalista", local: "Brasília, Distrito Federal - Brasil | Remoto" },
-    { periodo: ["Fev. 2026", "Presente"], empresa: "Dia a Dia Atacadista", cargo: "Designer Gráfico", local: "Brasília, Distrito Federal - Brasil | Presencial" },
-    { periodo: ["Fev. 2025", "Fev. 2026"], empresa: "Goiás Esporte Clube", cargo: "Designer Gráfico", local: "Goiânia, Goiás - Brasil | Presencial" },
-    { periodo: ["Abr. 2024", "Fev. 2025"], empresa: "Floori.io", cargo: "Designer Gráfico", local: "Dover, Delaware - USA | Remoto" },
-  ],
-  idiomas: [
-    { lingua: "Português", nivel: "nativo" },
-    { lingua: "Inglês", nivel: "fluente" },
-  ],
-  softwares: [
-    { sigla: "Ps", nome: "Photoshop" },
-    { sigla: "Ai", nome: "Illustrator" },
-    { sigla: "Ae", nome: "After Effects" },
-    { sigla: "Pr", nome: "Premiere" },
-    { sigla: "Cc", nome: "CapCut" },
-    { sigla: "Bl", nome: "Blender" },
-  ],
-  interesses: ["Esportes", "eSports", "Jogos", "Marcenaria", "Animes", "Resident Evil"],
-  premiacao: {
-    titulo: "Brand Bola Awards 2025: Social Media",
-    texto: "Integrante da equipe de marketing do Goiás E.C., premiada como “Melhor Social Media de Clube”",
-  },
-};
 
 export const VANTAGENS = [
   "Design com posicionamento estratégico",
@@ -140,27 +117,6 @@ export const ETAPAS = [
   { titulo: "Criação", itens: ["Briefing por vídeo", "Composição e tratamento", "Texto de impacto", "Variações para teste A/B"] },
   { titulo: "Gestão de marca", itens: ["Padronização por série", "Adaptação para Shorts e redes", "Suporte contínuo"] },
   { titulo: "Crescimento", itens: ["Análise de CTR e retenção", "Testes A/B recorrentes", "Otimização orientada a dados", "Evolução do visual do canal"] },
-];
-
-const thumb = (f: string) => `/media/thumbs/${f}.webp`;
-
-/** Cases selecionados. Imagens provisórias tiradas da galeria do site até chegarem as definitivas. */
-export const CASES = [
-  {
-    titulo: "Jovirone",
-    legenda: "Thumbnails criadas para o streamer **Jovirone** no período de 2025 a 2026.",
-    imagens: ["jovirone-01", "jovirone-02", "jovirone-03", "jovirone-04", "jovirone-05"].map(thumb),
-  },
-  {
-    titulo: "Nicole",
-    legenda: "Thumbnails criadas para a streamer **Nicole Diretora** no período de 2025 a 2026.",
-    imagens: ["nicole-diretora-01", "nicole-diretora-02", "nicole-diretora-03", "nicole-diretora-04", "nicole-diretora-05"].map(thumb),
-  },
-  {
-    titulo: "Outros jogos",
-    legenda: "Thumbnails para diversos clientes como: Sofia Espanha, Abelha, Level8 e testes para a Cloud9.",
-    imagens: ["sofia-espanha-01", "sofia-espanha-02", "abelha-01", "sofia-espanha-03", "abelha-02", "abelha-03"].map(thumb),
-  },
 ];
 
 export const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -193,8 +149,6 @@ export function trechos(md: string): Trecho[] {
 
 export const paragrafos = (md: string) => md.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
 
-/** Letras das teclas da capa: só letras e números, em maiúsculas. */
-export const teclas = (nome: string) => [...nome.toLocaleUpperCase("pt-BR")].filter((c) => /[\p{L}\p{N}]/u.test(c));
 
 const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 

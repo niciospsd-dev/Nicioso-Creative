@@ -15,9 +15,9 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
   const items = projects.filter((p) => p.imageUrl).slice(0, 4).map((p) => ({ ...p, imageUrl: (p.homeImageUrl ?? p.imageUrl)! }));
   return (
     <>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5 print:grid-cols-3">
         {items.map((p, i) => (
-          <li key={p.name} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : i === 3 ? "sm:col-span-2 lg:col-span-1" : ""}>
+          <li key={p.name} className={i === 0 ? "sm:col-span-2 lg:row-span-2 print:row-span-2" : i === 3 ? "sm:col-span-2 lg:col-span-1 print:col-span-1" : ""}>
             <button
               type="button"
               onClick={() => setOpen(p)}
@@ -41,11 +41,11 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
             </button>
           </li>
         ))}
-        <li className="flex items-center rounded-xl border border-border bg-background/60 p-6 sm:col-span-2 sm:p-7 lg:col-span-2">
+        <li className="flex items-center rounded-xl border border-border bg-background/60 p-6 sm:col-span-2 sm:p-7 lg:col-span-2 print:col-span-2">
           <ViewsCounter />
         </li>
       </ul>
-      <div className="mt-8 flex justify-center sm:justify-end">
+      <div className="mt-8 flex justify-center sm:justify-end print:hidden">
         <Button asChild size="lg" className="rounded-full px-7 py-6 text-base font-bold">
           <Link to="/thumbnails"><T text="Ver todas as thumbnails" /><ArrowUpRight /></Link>
         </Button>

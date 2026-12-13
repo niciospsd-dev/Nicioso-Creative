@@ -1,5 +1,6 @@
 import { T, useLanguage } from "@/components/language-provider";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { useCursorWeight } from "@/hooks/use-cursor-weight";
 import { compactLikes, compactViews, countAtProgress, millions, thousands, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
 
@@ -23,7 +24,10 @@ export function useCountUp(ref: RefObject<HTMLElement | null>, duration = 2200) 
       frame = requestAnimationFrame(tick);
     }, { threshold: 0.25 });
     observer.observe(node);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    // Ao imprimir (ou salvar em PDF) mostra o número final, mesmo sem ter rolado até aqui.
+    const onPrint = () => { observer.disconnect(); cancelAnimationFrame(frame); flushSync(() => setProgress(1)); };
+    window.addEventListener("beforeprint", onPrint);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener("beforeprint", onPrint); };
   }, [ref, duration]);
   return progress;
 }

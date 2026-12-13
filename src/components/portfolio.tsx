@@ -53,7 +53,11 @@ const NAV_LINKS: { href?: string; to?: "/jornalismo" | "/thumbnails" | "/projeto
   { key: "contato", href: "/#contato", label: <T text="Contato" /> },
 ];
 
-export function Navbar() {
+type NavItem = { href: string; label: import("react").ReactNode; key: string };
+
+/** Menu do site. A proposta comercial usa o mesmo menu com âncoras próprias (`links`), botões extras
+    (`actions`) e sem a troca de idioma. */
+export function Navbar({ links, actions, showLanguage = true, logoHref = "/#topo" }: { links?: NavItem[]; actions?: import("react").ReactNode; showLanguage?: boolean; logoHref?: string } = {}) {
   const { t } = useLanguage();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
@@ -83,20 +87,25 @@ export function Navbar() {
       <div
         className={`relative mx-auto flex items-center transition-all duration-500 ease-out ${compact ? "h-14 w-max gap-3 rounded-full border border-border bg-background/85 px-3 sm:px-5 shadow-lg backdrop-blur-md" : "h-16 w-full max-w-6xl justify-between gap-3 px-4 sm:px-6"}`}
       >
-        <a href="/#topo" aria-label="Nicioso, início" onClick={close}>
+        <a href={logoHref} aria-label="Nicioso, início" onClick={close}>
           <img src={logoAsset.url} alt="Nicioso" className={`w-auto transition-all duration-500 ${compact ? "h-6" : "h-6 sm:h-8"}`} />
         </a>
         <nav
           aria-hidden={compact}
           className={`hidden items-center gap-8 overflow-hidden text-sm font-medium transition-all duration-500 md:flex ${compact ? "pointer-events-none max-w-0 opacity-0" : "max-w-xl opacity-100"}`}
         >
-          <a href="/#sobre" className={link}><T text="Sobre" /></a>
-          <Link to="/thumbnails" className={link}>Thumbnails</Link>
-          <Link to="/projetos" className={link}><T text="Projetos" /></Link>
-          <Link to="/jornalismo" className={link}><JournalismName /></Link>
+          {links ? links.map((l) => <a key={l.key} href={l.href} className={link}>{l.label}</a>) : (
+            <>
+              <a href="/#sobre" className={link}><T text="Sobre" /></a>
+              <Link to="/thumbnails" className={link}>Thumbnails</Link>
+              <Link to="/projetos" className={link}><T text="Projetos" /></Link>
+              <Link to="/jornalismo" className={link}><JournalismName /></Link>
+            </>
+          )}
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <LanguageToggle />
+        {showLanguage && <LanguageToggle />}
+        {actions}
         <a
           href={WHATSAPP_URL}
           target="_blank"
@@ -126,7 +135,7 @@ export function Navbar() {
             className="menu-in absolute left-1/2 top-full mt-2 w-[min(calc(100vw-2rem),340px)] -translate-x-1/2 rounded-2xl border border-border bg-background p-2 shadow-2xl shadow-black/60"
           >
             <ul className="flex flex-col">
-              {NAV_LINKS.map((l) => (
+              {(links ?? NAV_LINKS).map((l: { key: string; label: import("react").ReactNode; href?: string; to?: "/jornalismo" | "/thumbnails" | "/projetos" }) => (
                 <li key={l.key}>
                   {l.to ? (
                     <Link to={l.to} onClick={close} className="flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg font-bold transition-colors hover:bg-primary/10 hover:text-primary">
@@ -194,7 +203,7 @@ export function WeightText({ text, heavy = false }: { text: string; heavy?: bool
 
 /* ------------------------------ HERO FLOATERS ----------------------------- */
 
-type Floater = {
+export type Floater = {
   kind: "asterisk" | "bolt";
   pos: import("react").CSSProperties;
   size: string;
@@ -227,7 +236,7 @@ const FLOATERS: Floater[] = [
 
 /** Asteriscos e o símbolo da logo flutuando e girando no topo, com desfoque para profundidade
     e uma leve paralaxe com o cursor. Decorativo: parado para quem reduz movimento. */
-function HeroFloaters({ layer, floaters = FLOATERS }: { layer: "back" | "front"; floaters?: Floater[] }) {
+export function HeroFloaters({ layer, floaters = FLOATERS }: { layer: "back" | "front"; floaters?: Floater[] }) {
   const items = floaters.map((f, i) => ({ ...f, i })).filter((f) => (layer === "front") === !!f.front);
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${layer === "front" ? "z-20" : "z-0"}`}>
@@ -257,7 +266,7 @@ function HeroFloaters({ layer, floaters = FLOATERS }: { layer: "back" | "front";
 }
 
 /** Repassa a posição do cursor (−1 a 1) para a paralaxe dos elementos flutuantes. */
-function useHeroParallax(ref: import("react").RefObject<HTMLElement | null>) {
+export function useHeroParallax(ref: import("react").RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -280,24 +289,35 @@ function useHeroParallax(ref: import("react").RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
-export function Hero() {
+type HeroProps = {
+  /** Título em linhas; a última vem em itálico verde, como "histórias.". */
+  title?: string[];
+  intro?: import("react").ReactNode;
+  actions?: import("react").ReactNode;
+  /** Linha extra abaixo dos botões (a proposta mostra para quem é e a validade). */
+  footnote?: import("react").ReactNode;
+};
+
+/** Topo do site. A proposta comercial usa o mesmo topo com título, texto e botões próprios. */
+export function Hero({ title, intro, actions, footnote }: HeroProps = {}) {
   const heroRef = useRef<HTMLElement>(null);
   useHeroParallax(heroRef);
+  const lines = title ?? ["Design", "que conta", "histórias."];
   return (
     <section ref={heroRef} id="topo" className="grain relative overflow-hidden pt-16">
       <HeroFloaters layer="back" />
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16 print:grid-cols-[1.2fr_1fr]">
         <div className="relative z-10">
-          <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-            <span className="block"><WeightText text="Design" /></span>
-            <span className="block"><WeightText text="que conta" /></span>
-            <em className="block text-primary"><T text="histórias." /></em>
+          <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl print:text-7xl">
+            {lines.slice(0, -1).map((l) => <span key={l} className="block"><WeightText text={l} /></span>)}
+            <em className="block text-primary"><T text={lines[lines.length - 1] ?? ""} /></em>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            <T text="Sou formado em Jornalismo e trabalho como designer. No fim, faço a mesma coisa:" />{" "}
-            <strong className="font-semibold text-foreground"><T text="conto histórias." /></strong>
+            {intro ?? <><T text="Sou formado em Jornalismo e trabalho como designer. No fim, faço a mesma coisa:" />{" "}
+            <strong className="font-semibold text-foreground"><T text="conto histórias." /></strong></>}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
+            {actions ?? <>
             <Button asChild className="h-auto rounded-full px-6 py-3 font-bold">
               <Link to="/thumbnails"><T text="Ver thumbnails" /><ArrowUpRight className="h-4 w-4" /></Link>
             </Button>
@@ -307,7 +327,9 @@ export function Hero() {
             <a href="/#sobre" className="group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
               <T text="Minha trajetória" /><ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </a>
+            </>}
           </div>
+          {footnote}
         </div>
         <figure className="relative mx-auto aspect-square w-full max-w-sm md:max-w-none">
           <div className="absolute inset-x-8 bottom-0 top-12 overflow-hidden rounded-t-full border border-primary/30 bg-primary/[0.04]" aria-hidden="true">
@@ -349,8 +371,8 @@ const STATS = [
 const MARQUEE_REPEAT = 6;
 const MARQUEE_SECONDS_PER_SET = 28;
 
-export function StatsMarquee() {
-  const half = Array.from({ length: MARQUEE_REPEAT }, () => STATS).flat();
+export function StatsMarquee({ items = STATS }: { items?: string[] } = {}) {
+  const half = Array.from({ length: MARQUEE_REPEAT }, () => items).flat();
   return (
     <div className="overflow-hidden border-y border-border bg-primary py-4">
       <div
@@ -547,7 +569,7 @@ const CAREER: { period: string; company: string; role: string; location: string;
 export function AboutSection() {
   return (
     <section id="sobre" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
-      <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20 print:mb-8 print:grid-cols-[1fr_1.15fr] print:gap-20">
         <div>
           <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl"><T text="Minha" /> <em className="text-primary"><T text="trajetória." /></em></h2>
         </div>
@@ -556,7 +578,7 @@ export function AboutSection() {
           <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Crio identidades, campanhas, peças digitais e experiências visuais que conectam marcas, pessoas e histórias. Do detalhe ao conceito, da tela ao estádio, gosto de transformar ideias em algo impossível de ignorar." /></p>
         </div>
       </div>
-      <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+      <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20 print:grid-cols-[1.2fr_1fr] print:gap-20 print:pt-6">
         <div>
           <h3 className="mb-6 font-display text-2xl font-bold"><T text="Experiência" /></h3>
           <ol>
@@ -594,7 +616,7 @@ export function AboutSection() {
           </div>
         </div>
       </div>
-          <div className="mt-12 border-t border-border pt-8">
+          <div className="mt-12 border-t border-border pt-8 print:hidden">
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-auto whitespace-normal px-5 py-3 font-bold">
                 <a href={portfolioPdf.url} target="_blank" rel="noopener noreferrer"><FileText /><T text="Portfólio completo em PDF" /><ArrowUpRight /></a>

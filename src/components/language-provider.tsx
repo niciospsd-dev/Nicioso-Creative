@@ -32,3 +32,7 @@ export function T({ text }: { text: string }) {
   const { t } = useLanguage();
   return <>{t(text)}</>;
 }
+/** Fixa um idioma para um trecho (a proposta comercial é só em português). */
+export function FixedLanguage({ language, children }: { language: Language; children: ReactNode }) {
+  return <LanguageContext.Provider value={{ language, setLanguage: () => {} }}>{children}</LanguageContext.Provider>;
+}
