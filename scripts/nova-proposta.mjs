@@ -39,12 +39,16 @@ fotoCliente: /media/propostas/${slug}.webp
 # senha: troque-esta-senha
 # Opcional: último dia válido (AAAA-MM-DD). Depois disso a página mostra "proposta expirou".
 # validade: 2027-01-31
+# Opcional: 2 ou 3 thumbs atuais do canal do cliente (em public/media/propostas/), mostradas em "por que".
+# thumbsAtuais:
+#   - /media/propostas/${slug}-atual-1.webp
 # Opcional: thumbs mostradas em "Cases" (arquivos de public/media/thumbs, sem o .webp).
 # Sem esta parte, usa Jovirone, Nicole (LoL) e Sofia (Valorant). A primeira de cada grupo sai grande.
 # cases:
 #   - titulo: Jovirone
 #     legenda: League of Legends
 #     thumbs: [jovirone-01, jovirone-07, jovirone-08]
+#     antes: [/media/propostas/jovirone-antes-1.webp]   # opcional: mostra "Antes" e "Depois"
 # Opcional: planos só desta proposta. Sem esta parte, usa Save Room, S.T.A.R.S. e Umbrella.
 # planos:
 #   - nome: Save Room

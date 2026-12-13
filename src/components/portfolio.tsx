@@ -566,7 +566,8 @@ const CAREER: { period: string; company: string; role: string; location: string;
   { period: "abr/2024 — fev/2025", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto" },
 ];
 
-export function AboutSection() {
+/** `compact`: versão da proposta comercial, só com a experiência (sem formação, ferramentas e idiomas). */
+export function AboutSection({ compact = false }: { compact?: boolean } = {}) {
   return (
     <section id="sobre" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
       <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20 print:mb-8 print:grid-cols-[1fr_1.15fr] print:gap-20">
@@ -578,12 +579,12 @@ export function AboutSection() {
           <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Crio identidades, campanhas, peças digitais e experiências visuais que conectam marcas, pessoas e histórias. Do detalhe ao conceito, da tela ao estádio, gosto de transformar ideias em algo impossível de ignorar." /></p>
         </div>
       </div>
-      <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20 print:grid-cols-[1.2fr_1fr] print:gap-20 print:pt-6">
+      <div className={`grid gap-12 border-t border-border pt-10 lg:gap-20 print:gap-20 print:pt-6 ${compact ? "" : "lg:grid-cols-[1.2fr_1fr] print:grid-cols-[1.2fr_1fr]"}`}>
         <div>
           <h3 className="mb-6 font-display text-2xl font-bold"><T text="Experiência" /></h3>
-          <ol>
+          <ol className={compact ? "grid gap-x-12 sm:grid-cols-2 print:grid-cols-2" : ""}>
             {CAREER.map((entry) => (
-              <li key={entry.company} className="relative border-l border-primary/30 pb-8 pl-7 last:pb-0">
+              <li key={entry.company} className={`relative border-l border-primary/30 pb-8 pl-7 ${compact ? "" : "last:pb-0"}`}>
                 <span className="absolute -left-1 top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                 <p className="text-sm text-primary"><T text={entry.period} /></p>
                 <h4 className="mt-2 font-display text-2xl font-bold">{entry.company}</h4>
@@ -597,7 +598,7 @@ export function AboutSection() {
             ))}
           </ol>
         </div>
-        <div className="space-y-8">
+        {!compact && <div className="space-y-8">
           <div>
             <h3 className="mb-4 font-display text-2xl font-bold"><T text="Formação" /></h3>
             <p className="font-bold"><T text="Universidade de Brasília" /></p>
@@ -614,7 +615,7 @@ export function AboutSection() {
               <div className="flex justify-between gap-4"><dt><T text="Inglês" /></dt><dd className="text-muted-foreground"><T text="Fluente" /></dd></div>
             </dl>
           </div>
-        </div>
+        </div>}
       </div>
           <div className="mt-12 border-t border-border pt-8 print:hidden">
             <div className="flex flex-wrap gap-3">

@@ -34,6 +34,8 @@ export function lerProposta(arquivo) {
     if (!Array.isArray(meta.cases) || meta.cases.some((c) => !c?.titulo || !Array.isArray(c.thumbs) || !c.thumbs.length))
       throw erro(`"cases" precisa ser uma lista com titulo e thumbs (nomes dos arquivos em public/media/thumbs).`);
   }
+  if (meta.thumbsAtuais != null && (!Array.isArray(meta.thumbsAtuais) || !meta.thumbsAtuais.length))
+    throw erro(`"thumbsAtuais" precisa ser uma lista de imagens (ex.: /media/propostas/cliente-atual-1.webp).`);
   const dados = {
     nomeCliente: String(meta.nomeCliente),
     apelido: String(meta.apelido),
@@ -41,6 +43,7 @@ export function lerProposta(arquivo) {
     texto,
     ...(meta.planos ? { planos: meta.planos } : {}),
     ...(meta.cases ? { cases: meta.cases } : {}),
+    ...(meta.thumbsAtuais ? { thumbsAtuais: meta.thumbsAtuais.map(String) } : {}),
   };
   return { slug: String(meta.slug), senha: meta.senha ? String(meta.senha) : "", validade, dados };
 }

@@ -24,7 +24,13 @@ export type Plano = {
 };
 
 /** Grupo de thumbs da seção "Cases". `thumbs`: nomes dos arquivos em public/media/thumbs, sem o .webp. */
-export type Case = { titulo: string; legenda?: string; thumbs: string[] };
+export type Case = {
+  titulo: string;
+  legenda?: string;
+  thumbs: string[];
+  /** Opcional: thumbs de antes do meu trabalho nesse canal (mostradas como "Antes" e "Depois"). */
+  antes?: string[];
+};
 
 export type DadosProposta = {
   /** Nome do canal ou da marca, como aparece na proposta (ex.: "DUDAHRI"). */
@@ -35,6 +41,8 @@ export type DadosProposta = {
   texto: string;
   planos?: Plano[];
   cases?: Case[];
+  /** Opcional: thumbs atuais do canal do cliente (caminhos em /media/propostas/...). */
+  thumbsAtuais?: string[];
 };
 
 /** Formato de /p-dados/<slug>.json, gerado por scripts/propostas.mjs. */
@@ -130,7 +138,9 @@ export const CASES_PADRAO: Case[] = [
   { titulo: "Sofia Espanha", legenda: "Valorant", thumbs: ["sofia-espanha-01", "sofia-espanha-06"] },
 ];
 
-export const thumbUrl = (arquivo: string) => `/media/thumbs/${arquivo.replace(/\.webp$/, "")}.webp`;
+/** Nome de arquivo de public/media/thumbs (sem .webp) ou caminho completo começando com "/". */
+export const thumbUrl = (arquivo: string) =>
+  arquivo.startsWith("/") ? arquivo : `/media/thumbs/${arquivo.replace(/\.webp$/, "")}.webp`;
 
 export const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

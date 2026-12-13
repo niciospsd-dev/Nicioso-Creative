@@ -6,7 +6,8 @@ import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
-import { ViewsCounter } from "@/components/views-counter";
+import { Stat } from "@/components/views-counter";
+import { compactLikes, compactViews, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
 import { PlanCards, PlanTerms } from "@/components/thumbnail-plans";
 import { Button } from "@/components/ui/button";
 import type { ThumbnailPlan } from "@/lib/thumbnail-plans";
@@ -246,13 +247,20 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
               </>
             }
             footnote={
-              <p className="mt-10 flex items-center gap-3 text-sm text-muted-foreground">
+              <>
+              <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4" role="img" aria-label={`${compactViews(THUMBNAIL_STATS.views, "pt")} de visualizações e ${compactLikes(THUMBNAIL_STATS.likes)} curtidas em ${THUMBNAIL_STATS.videos} vídeos com minhas thumbnails`}>
+                <Stat value={compactViews(THUMBNAIL_STATS.views, "pt")} label="Visualizações" size="text-4xl sm:text-5xl" />
+                <Stat value={compactLikes(THUMBNAIL_STATS.likes)} label="Curtidas" size="text-4xl sm:text-5xl" />
+                <Stat value={String(THUMBNAIL_STATS.videos)} label="Vídeos" size="text-4xl sm:text-5xl" />
+              </div>
+              <p className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
                 {dados.fotoCliente && <img src={dados.fotoCliente} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-primary/40" />}
                 <span>
                   Proposta para <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>
                   {validade && <span className="block text-xs">Válida até {dataBR(validade)}</span>}
                 </span>
               </p>
+              </>
             }
           />
         </div>
@@ -262,7 +270,7 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
         <Etapas />
         <Cases cases={dados.cases?.length ? dados.cases : CASES_PADRAO} />
         <Planos planos={planos} />
-        <div className="pp-secao pp-compacto border-t border-border"><AboutSection /></div>
+        <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact /></div>
         <Contato dados={dados} planos={planos} validade={validade} />
       </main>
       <Footer />
@@ -296,6 +304,16 @@ function PorQue({ dados }: { dados: DadosProposta }) {
             {resto.map((p, i) => <p key={i} className="mt-5 leading-relaxed text-muted-foreground"><Corpo md={p} /></p>)}
           </div>
         </div>
+        {dados.thumbsAtuais?.length ? (
+          <div className="mb-12 border-t border-border pt-10">
+            <h3 className="mb-6 font-display text-2xl font-bold">Como o canal está hoje</h3>
+            <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4 print:grid-cols-3">
+              {dados.thumbsAtuais.map((t) => (
+                <li key={t}><img src={thumbUrl(t)} alt={`Thumbnail atual — ${dados.nomeCliente}`} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20 print:grid-cols-[1.2fr_1fr]">
           <div>
             <h3 className="mb-6 font-display text-2xl font-bold">Vantagens de trabalhar comigo</h3>
@@ -374,6 +392,17 @@ function Cases({ cases }: { cases: Case[] }) {
                 <h3 className="font-display text-2xl font-bold text-primary">{c.titulo}</h3>
                 {c.legenda && <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{c.legenda}</p>}
               </div>
+              {c.antes?.length ? (
+                <>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Antes</p>
+                  <ul className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4 print:grid-cols-4">
+                    {c.antes.map((a) => (
+                      <li key={a}><img src={thumbUrl(a)} alt={`Thumbnail antiga — ${c.titulo}`} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
+                    ))}
+                  </ul>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Depois</p>
+                </>
+              ) : null}
               <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4 print:grid-cols-4">
                 {c.thumbs.map((t, i) => {
                   const indice = n++;
@@ -402,9 +431,6 @@ function Cases({ cases }: { cases: Case[] }) {
               </ul>
             </div>
           ))}
-        </div>
-        <div className="pp-noprint mt-12 flex items-center rounded-xl border border-border bg-background/60 p-6 sm:p-7">
-          <ViewsCounter />
         </div>
       </div>
       <ThumbnailLightbox
