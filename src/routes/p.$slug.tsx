@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Clock, Play, Sparkles, Check, Compass, Download, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Clock, Play, Sparkles, Check, Compass, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp } from "lucide-react";
 import logoAsset from "@/assets/nicioso-logo.png.asset.json";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
@@ -97,7 +97,7 @@ function Expirada() {
   return (
     <>
       <Logo className="mx-auto h-7 w-auto" />
-      <h1 className="mt-8 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Esta proposta <em className="serif-accent text-primary">expirou</em></h1>
+      <Titulo as="h1" className="mt-8 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" forte="Esta proposta" destaque="expirou" />
       <p className="mt-4 text-lg text-muted-foreground">Fale comigo para uma nova.</p>
       <div className="mt-8 flex flex-col gap-3">
         <a href={CONTATO.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-primary-foreground transition-colors hover:bg-primary/90"><MessageCircle className="h-5 w-5" aria-hidden />WhatsApp</a>
@@ -139,7 +139,7 @@ function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extr
     <>
       <Logo className="mx-auto h-7 w-auto" />
       <span className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Lock className="h-6 w-6" aria-hidden /></span>
-      <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Proposta <em className="serif-accent text-primary">protegida</em></h1>
+      <Titulo as="h1" className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" forte="Proposta" destaque="protegida" />
       <p className="mt-3 text-muted-foreground">Digite a senha que você recebeu junto com o link.</p>
       <form onSubmit={enviar} className="mt-8 flex flex-col gap-3 text-left">
         <label htmlFor="senha" className="text-sm font-bold">Senha</label>
@@ -165,7 +165,15 @@ function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extr
 
 /* ----------------------------------------------------------------- a proposta */
 
-const imprimir = () => window.print();
+/** Título no padrão do site: parte forte com o peso que reage ao cursor + destaque em serifada itálica verde. */
+function Titulo({ forte, destaque, className = "font-display text-4xl font-black tracking-tight sm:text-5xl", corDestaque = "text-primary", as: Tag = "h2" }: { forte: string; destaque?: string; className?: string; corDestaque?: string; as?: "h1" | "h2" | "h3" }) {
+  return (
+    <Tag className={className}>
+      <WeightText text={forte} heavy />
+      {destaque && <> <em className={`serif-accent ${corDestaque}`}>{destaque}</em></>}
+    </Tag>
+  );
+}
 
 /** "R$ 190" (sem centavos quando o valor é redondo), como na página de thumbs. */
 const reais = (v: number) =>
@@ -221,7 +229,7 @@ function ThumbTeste({ dados }: { dados: DadosProposta }) {
     <section id="sua-thumb" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">Fiz uma thumb <em>para você</em></h2>
+          <Titulo forte="Fiz uma thumb" destaque="para você" />
           <p className="mt-4 leading-relaxed text-muted-foreground">
             Feita para o canal <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>, para você ver na prática como ele pode ficar.
           </p>
@@ -259,7 +267,6 @@ const ICONES_ETAPAS = [Compass, Palette, PenTool, Layers, TrendingUp];
 function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string | undefined }) {
   useRevealOnScroll();
   useEffect(() => {
-    // Nome sugerido ao salvar o PDF.
     document.title = `Proposta Comercial - ${dados.nomeCliente} - Nicioso`;
   }, [dados.nomeCliente]);
   // Os mesmos planos da página de thumbs; `planos` no arquivo da proposta substitui só para aquele cliente.
@@ -271,16 +278,6 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
         links={dados.thumbTeste ? [{ key: "thumb", href: "#sua-thumb", label: "Sua thumb" }, ...LINKS] : LINKS}
         logoHref="#topo"
         showLanguage={false}
-        actions={
-          <button
-            type="button"
-            onClick={imprimir}
-            aria-label="Baixar PDF"
-            className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border px-3 text-sm font-bold transition-colors hover:border-primary hover:text-primary"
-          >
-            <Download className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">PDF</span>
-          </button>
-        }
       />
       <main>
         <div className="pp-secao">
@@ -291,9 +288,6 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
               <>
                 <Button asChild className="h-auto rounded-full px-6 py-3 font-bold">
                   <a href="#planos">Ver planos<ArrowDown className="h-4 w-4" /></a>
-                </Button>
-                <Button variant="outline" onClick={imprimir} className="pp-noprint h-auto rounded-full px-6 py-3 font-bold hover:border-primary">
-                  Baixar PDF<Download className="h-4 w-4" />
                 </Button>
                 <a href="#cases" className="pp-noprint group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
                   Ver thumbs<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -328,7 +322,7 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
         <Etapas />
         <Cases cases={dados.cases?.length ? dados.cases : CASES_PADRAO} />
         <Planos planos={planos} motivo={dados.motivoPlano} />
-        <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact portrait /></div>
+        <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact portrait animatedTitle /></div>
         <Contato dados={dados} planos={planos} validade={validade} />
       </main>
       <Footer />
@@ -356,7 +350,7 @@ function PorQue({ dados }: { dados: DadosProposta }) {
     <section id="proposta" className="pp-secao scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20 print:grid-cols-[1fr_1.15fr]">
-          <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl">{dados.apelido}, por que essa proposta <em className="text-primary">é para você?</em></h2>
+          <Titulo className="font-display text-4xl font-black leading-tight sm:text-5xl" forte={`${dados.apelido}, por que essa proposta`} destaque="é para você?" />
           <div className="max-w-xl">
             {primeiro && <p className="text-lg leading-relaxed"><Corpo md={primeiro} /></p>}
             {resto.map((p, i) => <p key={i} className="mt-5 leading-relaxed text-muted-foreground"><Corpo md={p} /></p>)}
@@ -364,7 +358,7 @@ function PorQue({ dados }: { dados: DadosProposta }) {
         </div>
         {dados.thumbsAtuais?.length ? (
           <div className="mb-12 border-t border-border pt-10">
-            <h3 className="mb-6 font-display text-2xl font-bold">Como o canal está hoje</h3>
+            <Titulo as="h3" className="mb-6 font-display text-2xl font-bold" forte="Como o canal" destaque="está hoje" />
             <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4 print:grid-cols-3">
               {dados.thumbsAtuais.slice(0, 3).map((t) => (
                 <li key={t}><img src={thumbUrl(t)} alt={`Thumbnail atual — ${dados.nomeCliente}`} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
@@ -374,7 +368,7 @@ function PorQue({ dados }: { dados: DadosProposta }) {
         ) : null}
         <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20 print:grid-cols-[1.2fr_1fr]">
           <div>
-            <h3 className="mb-6 font-display text-2xl font-bold">Vantagens de trabalhar comigo</h3>
+            <Titulo as="h3" className="mb-6 font-display text-2xl font-bold" forte="Vantagens de" destaque="trabalhar comigo" />
             <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 print:grid-cols-2">
               {VANTAGENS.map((v) => (
                 <li key={v} className="flex gap-3 text-sm leading-snug"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{v}</li>
@@ -402,7 +396,7 @@ function Etapas() {
     <section className="pp-secao">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">Qual o objetivo e <em>como podemos alcançá-lo?</em></h2>
+          <Titulo forte="Qual o objetivo e" destaque="como podemos alcançá-lo?" />
           <p className="mt-4 leading-relaxed text-muted-foreground"><Corpo md={OBJETIVO} /></p>
         </div>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 print:grid-cols-5">
@@ -440,7 +434,7 @@ function Cases({ cases }: { cases: Case[] }) {
     <section id="cases" className="pp-secao pp-compacto scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">Histórias <em>à primeira vista</em></h2>
+          <Titulo forte="Histórias" destaque="à primeira vista" />
           <p className="mt-4 leading-relaxed text-muted-foreground">Uma seleção de thumbs feitas para canais de games, começando pelos de League of Legends.</p>
         </div>
         <div className="space-y-12">
@@ -616,7 +610,7 @@ function Planos({ planos, motivo }: { planos: ThumbnailPlan[]; motivo?: string |
   return (
     <section id="planos" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <h2 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Escolha seu plano" /></h2>
+        <Titulo className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl" forte="Escolha seu" destaque="plano" />
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">Planos mensais para canais que publicam com frequência. Sem fidelidade.</p>
         {motivo && (
           <p className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-primary/40 bg-primary/10 px-5 py-4 leading-relaxed">
@@ -638,7 +632,7 @@ function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: Th
     <section id="contato" className="pp-secao grain relative scroll-mt-20 border-t border-border bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 print:grid-cols-2">
         <div>
-          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">Seu próximo projeto <em>começa aqui!</em></h2>
+          <Titulo forte="Seu próximo projeto" destaque="começa aqui!" corDestaque="" />
           <p className="mt-4 max-w-md leading-relaxed opacity-90">Ficou alguma dúvida ou quer ajustar algo na proposta? É só me chamar.</p>
           <div className="mt-8 space-y-3">
             <a href={CONTATO.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-3 font-bold text-foreground transition-transform hover:scale-105">
@@ -651,7 +645,7 @@ function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: Th
           </div>
         </div>
         <div className="rounded-2xl bg-background p-6 text-foreground shadow-2xl sm:p-8">
-          <h3 className="font-display text-2xl font-black">Resumo da proposta</h3>
+          <Titulo as="h3" className="font-display text-2xl font-black" forte="Resumo da" destaque="proposta" />
           <p className="mt-1 text-sm text-muted-foreground">
             Para {dados.nomeCliente}{validade ? ` · válida até ${dataBR(validade)}` : ""}
           </p>
@@ -669,9 +663,9 @@ function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: Th
               </li>
             ))}
           </ul>
-          <button type="button" onClick={imprimir} className="pp-noprint mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:scale-[1.02]">
-            <Download className="h-4 w-4" /> Baixar proposta em PDF
-          </button>
+          <a href={CONTATO.whatsapp} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:scale-[1.02]">
+            <MessageCircle className="h-4 w-4" /> Quero começar
+          </a>
         </div>
       </div>
     </section>

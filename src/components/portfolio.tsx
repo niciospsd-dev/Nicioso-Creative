@@ -588,12 +588,12 @@ function AboutIntro() {
 
 /** `portrait`: retrato ao lado do texto (na proposta comercial, o topo mostra o canal do cliente). */
 /** `compact`: versão da proposta comercial, só com a experiência (sem formação, ferramentas e idiomas). */
-export function AboutSection({ compact = false, portrait = false }: { compact?: boolean; portrait?: boolean } = {}) {
+export function AboutSection({ compact = false, portrait = false, animatedTitle = false }: { compact?: boolean; portrait?: boolean; animatedTitle?: boolean } = {}) {
   return (
     <section id="sobre" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
       <div className={`mb-12 grid gap-6 lg:gap-20 print:mb-8 print:gap-20 ${portrait ? "items-end md:grid-cols-[1.15fr_1fr] print:grid-cols-[1.15fr_1fr]" : "lg:grid-cols-[1fr_1.15fr] print:grid-cols-[1fr_1.15fr]"}`}>
         <div>
-          <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl"><T text="Minha" /> <em className="text-primary"><T text="trajetória." /></em></h2>
+          <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl">{animatedTitle ? <WeightText text="Minha" heavy /> : <T text="Minha" />} <em className="text-primary"><T text="trajetória." /></em></h2>
           {portrait && <div className="mt-6 max-w-xl"><AboutIntro /></div>}
         </div>
         {portrait ? <PortraitFigure className="mx-auto max-w-sm md:max-w-none print:mr-0 print:max-w-[22rem]" /> : <div className="max-w-xl"><AboutIntro /></div>}
