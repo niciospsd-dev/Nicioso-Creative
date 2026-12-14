@@ -24,7 +24,7 @@ O Claude cria o arquivo, coloca as imagens, escreve o texto, confere e publica.
 
 ## O que a página monta sozinha
 
-- **Topo:** a prévia do canal (foto, banner, thumb de teste com a etiqueta "Nova" e as thumbs atuais), os números do site e a validade.
+- **Topo:** a prévia do canal (foto, banner, thumb de teste em destaque, maior, com a etiqueta "Nova" e um brilho animado, e as thumbs atuais embaixo), os números do site e a validade.
 - **"Fiz uma thumb para você":** a thumb de teste, com antes e depois quando houver a original.
 - **Planos:** os mesmos da página de thumbs, com o plano indicado em destaque e o motivo ("Minha indicação").
 - Qualquer parte sem material simplesmente não aparece.

@@ -542,6 +542,8 @@ function VerMaisThumbs({ mostradas }: { mostradas: string[] }) {
 function CanalMockup({ dados }: { dados: DadosProposta }) {
   // A thumb de teste abre a grade (é o vídeo "novo"); depois vêm as thumbs atuais do canal.
   const fontes = [...(dados.thumbTeste ? [dados.thumbTeste] : []), ...(dados.thumbsAtuais ?? [])];
+  // Com thumb de teste: ela abre a grade em destaque (largura toda) e as atuais ficam em linha embaixo.
+  const destaque = !!dados.thumbTeste;
   const videos = Array.from({ length: 4 }, (_, i) => fontes[i]);
   const barra = "block h-2 rounded-full bg-foreground/10";
   return (
@@ -574,27 +576,35 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
           <span className="border-b-2 border-foreground pb-2 text-foreground">Vídeos</span>
           <span className="pb-2">Ao vivo</span>
         </div>
-        <ul aria-hidden className="grid grid-cols-2 gap-x-3 gap-y-4 p-5">
-          {videos.map((src, i) => (
-            <li key={i}>
-              {src ? (
-                <div className="relative">
-                  <img src={thumbUrl(src)} alt="" className={`aspect-video w-full rounded-lg object-cover ${i === 0 && dados.thumbTeste ? "ring-2 ring-primary" : ""}`} />
-                  {i === 0 && dados.thumbTeste && <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">Nova</span>}
-                </div>
-              ) : (
-                <div className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-lg ${i === 0 ? "border border-primary bg-primary/10" : "bg-card"}`}>
-                  {i === 0 ? (
-                    <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary"><Play className="h-3.5 w-3.5 fill-current" />Sua próxima thumb</span>
-                  ) : (
-                    <span className="h-8 w-8 text-foreground/10"><Asterisk className="h-full w-full" /></span>
-                  )}
-                </div>
-              )}
-              <span className={`${barra} mt-2.5 w-full`} />
-              <span className={`${barra} mt-1.5 w-2/3`} />
-            </li>
-          ))}
+        <ul aria-hidden className={`grid gap-x-3 gap-y-4 p-5 ${destaque ? "grid-cols-3" : "grid-cols-2"}`}>
+          {videos.map((src, i) => {
+            const nova = destaque && i === 0;
+            return (
+              <li key={i} className={nova ? "col-span-3" : undefined}>
+                {src ? (
+                  <div className={`relative overflow-hidden rounded-lg ${nova ? "ring-2 ring-primary shadow-lg shadow-primary/30" : ""}`}>
+                    <img src={thumbUrl(src)} alt="" className="aspect-video w-full object-cover" />
+                    {nova && (
+                      <>
+                        <span className="pp-brilho pointer-events-none absolute inset-0" />
+                        <span className="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">Nova</span>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-lg ${i === 0 ? "border border-primary bg-primary/10" : "bg-card"}`}>
+                    {i === 0 ? (
+                      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary"><Play className="h-3.5 w-3.5 fill-current" />Sua próxima thumb</span>
+                    ) : (
+                      <span className="h-8 w-8 text-foreground/10"><Asterisk className="h-full w-full" /></span>
+                    )}
+                  </div>
+                )}
+                <span className={`${barra} mt-2.5 w-full`} />
+                {nova ? <span className={`${barra} mt-1.5 w-1/3`} /> : <span className={`${barra} mt-1.5 w-2/3`} />}
+              </li>
+            );
+          })}
         </ul>
       </div>
       <figcaption className="mt-4 text-center text-xs text-muted-foreground">Prévia ilustrativa do canal {dados.nomeCliente}</figcaption>

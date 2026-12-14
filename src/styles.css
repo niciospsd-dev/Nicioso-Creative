@@ -342,3 +342,25 @@
   /* Cases: o primeiro canal sozinho; os seguintes dividem a próxima página. */
   .pp-case:nth-child(2) { break-before: page; padding-top: 3rem; }
 }
+
+/* Brilho que atravessa a thumb nova no mockup da proposta. */
+.pp-brilho { overflow: hidden; }
+.pp-brilho::before {
+  content: "";
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  animation: pp-brilho 4s ease-in-out 1s infinite;
+}
+@keyframes pp-brilho {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  40%, 100% { transform: translateX(400%) skewX(-20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-brilho { display: none; }
+}
+@media print {
+  .pp-brilho { display: none; }
+}

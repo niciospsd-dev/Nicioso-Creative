@@ -2,6 +2,9 @@
 slug: duda-lw9pbz
 nomeCliente: DUDAHRI
 apelido: Duda
+validade: 2026-12-29
+planoIndicado: diamante
+motivoPlano: Pelo ritmo de publicação do canal, o Diamante acompanha seus vídeos do mês com prioridade na fila e direção criativa em cada thumb.
 ---
 
 Seu canal já tem algo que muita gente demora anos pra construir: ***uma identidade***. O público reconhece seu estilo, você mantém uma comunidade fiel e entrega conteúdo com personalidade, vídeo após vídeo.
