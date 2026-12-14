@@ -8,13 +8,13 @@
  */
 
 export type Plano = {
-  /** Nome sem o "Plano", que é acrescentado na página (ex.: "Save Room"). */
+  /** Nome sem o "Plano", que é acrescentado na página (ex.: "Ouro"). */
   nome: string;
   /** Linha curta abaixo do nome (ex.: "Para começar"). No plano em destaque vira a etiqueta. */
   tagline?: string;
   /** Plano em destaque (borda verde). Sem nenhum marcado, destaca o do meio quando são três. */
   destaque?: boolean;
-  /** Linha antes dos itens (ex.: "Tudo do Save Room, e mais:"). */
+  /** Linha antes dos itens (ex.: "Tudo do Ouro, e mais:"). */
   inclui?: string;
   itens: string[];
   /** Preço em reais (ex.: 190). */
@@ -66,47 +66,6 @@ export const CONTATO = {
   instagram: "https://www.instagram.com/nicioso_/",
 };
 
-export const PLANOS_PADRAO: Plano[] = [
-  {
-    nome: "Save Room",
-    tagline: "Para começar",
-    itens: [
-      "5 thumbnails por mês",
-      "1 rodada de ajustes por peça",
-      "Identidade visual padronizada para o canal",
-      "Arquivos otimizados para YouTube (1280×720, até 2 MB)",
-      "Entrega em até 72h",
-    ],
-    preco: 190,
-    descontoAVista: 10,
-  },
-  {
-    nome: "S.T.A.R.S.",
-    tagline: "Mais popular",
-    destaque: true,
-    inclui: "Tudo do Save Room, e mais:",
-    itens: [
-      "10 thumbnails por mês",
-      "Entrega em até 48h",
-      "Direção criativa: sugestão de conceito, texto e enquadramento para cada vídeo",
-    ],
-    preco: 350,
-    descontoAVista: 20,
-  },
-  {
-    nome: "Umbrella",
-    tagline: "Estratégia e performance",
-    itens: [
-      "15 thumbnails por mês",
-      "2 rodadas de ajustes por peça",
-      "Entrega em até 24h, com prioridade máxima",
-      "2 testes A/B por mês, com variações extras que não contam nas 15",
-      "Relatório mensal com os resultados e recomendações para os próximos vídeos",
-    ],
-    preco: 625,
-    descontoAVista: 25,
-  },
-];
 
 export const VANTAGENS = [
   "Design com posicionamento estratégico",

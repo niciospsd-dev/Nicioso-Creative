@@ -9,9 +9,9 @@ import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
 import { Stat } from "@/components/views-counter";
 import { publishedThumbs } from "@/lib/thumbnail-gallery";
 import { compactLikes, compactViews, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
-import { PlanCards, PlanTerms } from "@/components/thumbnail-plans";
+import { PlanCards, PlanTerms, SingleThumbOffer } from "@/components/thumbnail-plans";
 import { Button } from "@/components/ui/button";
-import type { ThumbnailPlan } from "@/lib/thumbnail-plans";
+import { THUMBNAIL_PLANS, type ThumbnailPlan } from "@/lib/thumbnail-plans";
 import {
   abrirComSenha,
   brl,
@@ -22,7 +22,6 @@ import {
   expirou,
   OBJETIVO,
   paragrafos,
-  PLANOS_PADRAO,
   SLUG_VALIDO,
   thumbUrl,
   trechos,
@@ -210,7 +209,8 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
     // Nome sugerido ao salvar o PDF.
     document.title = `Proposta Comercial - ${dados.nomeCliente} - Nicioso`;
   }, [dados.nomeCliente]);
-  const planos = dados.planos?.length ? dados.planos : PLANOS_PADRAO;
+  // Os mesmos planos da página de thumbs; `planos` no arquivo da proposta substitui só para aquele cliente.
+  const planos = dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS;
 
   return (
     <div className="pp min-h-screen bg-background font-sans text-foreground">
@@ -541,13 +541,14 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
   );
 }
 
-function Planos({ planos }: { planos: Plano[] }) {
+function Planos({ planos }: { planos: ThumbnailPlan[] }) {
   return (
     <section id="planos" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <h2 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Escolha seu plano" /></h2>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">Planos mensais para canais que publicam com frequência. Sem fidelidade.</p>
-        <PlanCards plans={paraCards(planos)} />
+        <PlanCards plans={planos} />
+        <SingleThumbOffer />
         <div className="pp-secao"><PlanTerms /></div>
       </div>
     </section>
@@ -555,7 +556,7 @@ function Planos({ planos }: { planos: Plano[] }) {
 }
 
 /** Fechamento no formato da área de contato do site: o card do formulário vira o resumo da proposta. */
-function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: Plano[]; validade?: string | undefined }) {
+function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: ThumbnailPlan[]; validade?: string | undefined }) {
   return (
     <section id="contato" className="pp-secao grain relative scroll-mt-20 border-t border-border bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 print:grid-cols-2">
@@ -579,12 +580,12 @@ function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: Pl
           </p>
           <ul className="mt-6 divide-y divide-border border-y border-border">
             {planos.map((p) => (
-              <li key={p.nome} className="flex items-baseline justify-between gap-4 py-4">
+              <li key={p.id} className="flex items-baseline justify-between gap-4 py-4">
                 <span>
-                  <span className="block font-display text-lg font-bold uppercase tracking-wide">{p.nome}</span>
-                  <span className="text-xs text-muted-foreground">{p.itens[0]}</span>
+                  <span className="block font-display text-lg font-bold uppercase tracking-wide">{p.name}</span>
+                  <span className="text-xs text-muted-foreground">{p.features[0]}</span>
                 </span>
-                <span className="whitespace-nowrap font-display text-2xl font-extrabold">{reais(p.preco)}<span className="text-sm font-normal text-muted-foreground">/mês</span></span>
+                <span className="whitespace-nowrap font-display text-2xl font-extrabold">{p.price}<span className="text-sm font-normal text-muted-foreground">/mês</span></span>
               </li>
             ))}
           </ul>

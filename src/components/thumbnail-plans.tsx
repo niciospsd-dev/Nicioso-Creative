@@ -19,21 +19,7 @@ export function ThumbnailPlans() {
 
         <PlanCards plans={THUMBNAIL_PLANS} />
 
-        <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-border bg-card/40 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-display text-lg font-bold"><T text="Thumbnail avulsa" /></span>
-            <span className="font-display text-2xl font-extrabold">{SINGLE_THUMBNAIL.price}</span>
-            <span className="text-sm text-muted-foreground"><T text="Para um vídeo específico, sem plano." /></span>
-          </p>
-          <a
-            href={whatsapp(t(SINGLE_THUMBNAIL.whatsappMessage))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start whitespace-nowrap text-sm font-bold text-primary hover:underline sm:self-auto"
-          >
-            <T text="Pedir uma thumb" /><ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
+        <SingleThumbOffer />
 
         <PlanTerms />
       </div>
@@ -111,6 +97,28 @@ export function PlanTerms() {
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+/** Faixa da thumbnail avulsa, abaixo dos planos. */
+export function SingleThumbOffer() {
+  const { t } = useLanguage();
+  return (
+    <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-border bg-card/40 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-display text-lg font-bold"><T text="Thumbnail avulsa" /></span>
+        <span className="font-display text-2xl font-extrabold">{SINGLE_THUMBNAIL.price}</span>
+        <span className="text-sm text-muted-foreground"><T text="Para um vídeo específico, sem plano." /></span>
+      </p>
+      <a
+        href={whatsapp(t(SINGLE_THUMBNAIL.whatsappMessage))}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 self-start whitespace-nowrap text-sm font-bold text-primary hover:underline sm:self-auto"
+      >
+        <T text="Pedir uma thumb" /><ArrowUpRight className="h-4 w-4" />
+      </a>
     </div>
   );
 }

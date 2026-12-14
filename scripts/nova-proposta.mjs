@@ -51,9 +51,9 @@ fotoCliente: /media/propostas/${slug}.webp
 #     legenda: League of Legends
 #     thumbs: [jovirone-01, jovirone-07, jovirone-08]
 #     antes: [/media/propostas/jovirone-antes-1.webp]   # opcional: mostra "Antes" e "Depois"
-# Opcional: planos só desta proposta. Sem esta parte, usa Save Room, S.T.A.R.S. e Umbrella.
+# Opcional: planos só desta proposta. Sem esta parte, usa os planos da página de thumbs (Ouro, Diamante e Desafiante).
 # planos:
-#   - nome: Save Room
+#   - nome: Ouro
 #     tagline: Para começar
 #     destaque: false
 #     itens:
