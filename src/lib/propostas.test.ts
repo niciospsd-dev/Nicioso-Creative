@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error -- script Node em JavaScript, sem tipos
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+// @ts-expect-error -- script Node em JavaScript, sem tipos
 import { cifrar, imagensDaPasta, lerProposta } from "../../scripts/propostas.mjs";
 import { abrirComSenha, expirou, paragrafos, trechos } from "./propostas";
 
