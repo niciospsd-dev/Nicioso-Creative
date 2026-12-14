@@ -1,28 +1,34 @@
-// Cria propostas/<nome>-<código>.md com os campos para preencher e mostra o link final.
-// Uso: bun run nova-proposta "Nome do cliente"
+// Cria propostas/<link>.md com os campos para preencher e mostra o link final.
+// Uso: bun run nova-proposta "Nome do cliente" [link]
+// Link padrão: nome + mês e ano (ex.: /p/duda-dez26). Dá para escolher outro: bun run nova-proposta "Duda" duda-thumbs
 import { existsSync, writeFileSync } from "node:fs";
-import { randomInt } from "node:crypto";
 
 const SITE = "https://nicioso.com";
-const nome = process.argv.slice(2).join(" ").trim();
+const nome = (process.argv[2] ?? "").trim();
+const linkEscolhido = (process.argv[3] ?? "").trim();
 if (!nome) {
-  console.error('Uso: bun run nova-proposta "Nome do cliente"');
+  console.error('Uso: bun run nova-proposta "Nome do cliente" [link]');
   process.exit(1);
 }
 
-const base =
-  nome
+const limpar = (texto) =>
+  texto
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 40) || "cliente";
-const ALFABETO = "abcdefghijklmnopqrstuvwxyz0123456789";
-let slug;
-do {
-  slug = `${base}-${Array.from({ length: 6 }, () => ALFABETO[randomInt(ALFABETO.length)]).join("")}`;
-} while (existsSync(`propostas/${slug}.md`));
+    .slice(0, 40);
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const [ano, mes] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).format(new Date()).split("-");
+const base = limpar(linkEscolhido) || `${limpar(nome.split(/\s+/)[0] ?? "") || "cliente"}-${MESES[Number(mes) - 1]}${String(ano).slice(2)}`;
+if (base.length < 3) {
+  console.error("O link precisa ter pelo menos 3 letras.");
+  process.exit(1);
+}
+// Se já existir, numera: duda-dez26, duda-dez26-2, ...
+let slug = base;
+for (let n = 2; existsSync(`propostas/${slug}.md`); n++) slug = `${base}-${n}`;
 
 // Validade padrão: 15 dias a partir de hoje (horário de Brasília).
 const validade = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(

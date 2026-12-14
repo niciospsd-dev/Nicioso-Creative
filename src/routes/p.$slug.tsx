@@ -165,6 +165,32 @@ function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extr
 
 /* ----------------------------------------------------------------- a proposta */
 
+/** Título da aba: o nome do cliente; quando a pessoa troca de aba, alterna duas mensagens chamando de volta. */
+function useAbaDaProposta(apelido: string) {
+  useEffect(() => {
+    const normal = `Proposta para ${apelido} · Nicioso`;
+    const fora = [`👀 ${apelido}, volta aqui!`, "Sua proposta está esperando ✱"];
+    let timer = 0;
+    let i = 0;
+    document.title = normal;
+    const trocar = () => {
+      window.clearInterval(timer);
+      if (document.hidden) {
+        i = 0;
+        document.title = fora[0]!;
+        timer = window.setInterval(() => { i = (i + 1) % fora.length; document.title = fora[i]!; }, 2000);
+      } else {
+        document.title = normal;
+      }
+    };
+    document.addEventListener("visibilitychange", trocar);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", trocar);
+    };
+  }, [apelido]);
+}
+
 /** Título no padrão do site: parte forte com o peso que reage ao cursor + destaque em serifada itálica verde. */
 function Titulo({ forte, destaque, className = "font-display text-4xl font-black tracking-tight sm:text-5xl", corDestaque = "text-primary", as: Tag = "h2" }: { forte: string; destaque?: string; className?: string; corDestaque?: string; as?: "h1" | "h2" | "h3" }) {
   return (
@@ -266,9 +292,7 @@ const ICONES_ETAPAS = [Compass, Palette, PenTool, Layers, TrendingUp];
 
 function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string | undefined }) {
   useRevealOnScroll();
-  useEffect(() => {
-    document.title = `Proposta Comercial - ${dados.nomeCliente} - Nicioso`;
-  }, [dados.nomeCliente]);
+  useAbaDaProposta(dados.apelido);
   // Os mesmos planos da página de thumbs; `planos` no arquivo da proposta substitui só para aquele cliente.
   const planos = indicar(dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS, dados.planoIndicado);
 
