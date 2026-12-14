@@ -40,6 +40,7 @@ export function lerProposta(arquivo) {
     nomeCliente: String(meta.nomeCliente),
     apelido: String(meta.apelido),
     ...(meta.fotoCliente ? { fotoCliente: String(meta.fotoCliente) } : {}),
+    ...(meta.bannerCliente ? { bannerCliente: String(meta.bannerCliente) } : {}),
     texto,
     ...(meta.planos ? { planos: meta.planos } : {}),
     ...(meta.cases ? { cases: meta.cases } : {}),

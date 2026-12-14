@@ -1,12 +1,13 @@
-import { Fragment, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Check, Compass, Download, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Play, Check, Compass, Download, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp } from "lucide-react";
 import logoAsset from "@/assets/nicioso-logo.png.asset.json";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
 import { Stat } from "@/components/views-counter";
+import { publishedThumbs } from "@/lib/thumbnail-gallery";
 import { compactLikes, compactViews, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
 import { PlanCards, PlanTerms } from "@/components/thumbnail-plans";
 import { Button } from "@/components/ui/button";
@@ -246,6 +247,8 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
                 </a>
               </>
             }
+            figure={<CanalMockup dados={dados} />}
+            mobileFloaters={false}
             footnote={
               <>
               <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4" role="img" aria-label={`${compactViews(THUMBNAIL_STATS.views, "pt")} de visualizações e ${compactLikes(THUMBNAIL_STATS.likes)} curtidas em ${THUMBNAIL_STATS.videos} vídeos com minhas thumbnails`}>
@@ -254,7 +257,6 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
                 <Stat value={String(THUMBNAIL_STATS.videos)} label="Vídeos" size="text-4xl sm:text-5xl" />
               </div>
               <p className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-                {dados.fotoCliente && <img src={dados.fotoCliente} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-primary/40" />}
                 <span>
                   Proposta para <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>
                   {validade && <span className="block text-xs">Válida até {dataBR(validade)}</span>}
@@ -270,7 +272,7 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
         <Etapas />
         <Cases cases={dados.cases?.length ? dados.cases : CASES_PADRAO} />
         <Planos planos={planos} />
-        <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact /></div>
+        <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact portrait /></div>
         <Contato dados={dados} planos={planos} validade={validade} />
       </main>
       <Footer />
@@ -308,7 +310,7 @@ function PorQue({ dados }: { dados: DadosProposta }) {
           <div className="mb-12 border-t border-border pt-10">
             <h3 className="mb-6 font-display text-2xl font-bold">Como o canal está hoje</h3>
             <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4 print:grid-cols-3">
-              {dados.thumbsAtuais.map((t) => (
+              {dados.thumbsAtuais.slice(0, 3).map((t) => (
                 <li key={t}><img src={thumbUrl(t)} alt={`Thumbnail atual — ${dados.nomeCliente}`} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
               ))}
             </ul>
@@ -432,6 +434,7 @@ function Cases({ cases }: { cases: Case[] }) {
             </div>
           ))}
         </div>
+        <VerMaisThumbs mostradas={todas.map((t) => t.imageUrl)} />
       </div>
       <ThumbnailLightbox
         project={atual}
@@ -441,6 +444,100 @@ function Cases({ cases }: { cases: Case[] }) {
         onNext={() => setAberta((o) => (o === null ? o : (o + 1) % todas.length))}
       />
     </section>
+  );
+}
+
+/** Mesmo botão de "Ver mais projetos" da home: as capas abrem em leque e o botão leva à página de thumbs. */
+function VerMaisThumbs({ mostradas }: { mostradas: string[] }) {
+  const resto = publishedThumbs().filter((t) => !mostradas.includes(t.imageUrl));
+  return (
+    <div className="pp-noprint mt-14 flex justify-center">
+      <a
+        href="/thumbnails"
+        target="_blank"
+        rel="noopener"
+        className="group relative inline-flex items-center gap-5 overflow-hidden rounded-full border border-primary/50 py-3 pl-4 pr-7 font-bold text-foreground transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      >
+        <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
+        <span aria-hidden className="relative block h-9 w-[5.5rem]">
+          {resto.slice(0, 3).map((t, k) => (
+            <img
+              key={t.id}
+              src={t.imageUrl}
+              alt=""
+              loading="lazy"
+              className="more-stack absolute left-0 top-0 h-9 w-16 rounded-md object-cover shadow-lg shadow-black/40 ring-1 ring-black/20"
+              style={{ "--i": k, zIndex: 3 - k } as CSSProperties}
+            />
+          ))}
+        </span>
+        <span className="relative flex items-baseline gap-2 transition-colors duration-300 group-hover:text-primary-foreground">
+          Ver mais thumbs
+          {resto.length > 0 && <span className="text-sm font-medium opacity-70 tabular-nums">+{resto.length}</span>}
+        </span>
+        <ArrowUpRight aria-hidden className="relative h-5 w-5 text-primary transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-none" />
+      </a>
+    </div>
+  );
+}
+
+/** Prévia ilustrativa do canal do cliente no topo: banner, foto, nome e a grade de vídeos.
+    Com `thumbsAtuais` mostra as thumbs reais do canal; sem elas, espaços para as próximas thumbs. */
+function CanalMockup({ dados }: { dados: DadosProposta }) {
+  const videos = Array.from({ length: 4 }, (_, i) => dados.thumbsAtuais?.[i]);
+  const barra = "block h-2 rounded-full bg-foreground/10";
+  return (
+    <figure className="relative mx-auto w-full max-w-md md:max-w-none">
+      <div aria-hidden className="absolute left-1/2 top-1/3 h-2/3 w-2/3 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-background shadow-2xl shadow-black/60 transition-transform duration-500 md:rotate-[1.5deg] md:hover:rotate-0 motion-reduce:transition-none print:rotate-0">
+        <div aria-hidden className="flex items-center gap-1.5 border-b border-border px-4 py-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+          <span className="ml-3 h-6 flex-1 rounded-full bg-card" />
+        </div>
+        <div className="relative h-24 overflow-hidden bg-gradient-to-br from-primary/45 via-primary/10 to-card sm:h-28">
+          {dados.bannerCliente
+            ? <img src={dados.bannerCliente} alt="" className="h-full w-full object-cover" />
+            : <span aria-hidden className="absolute -right-6 -top-10 h-40 w-40 text-primary/30"><Asterisk className="h-full w-full" /></span>}
+        </div>
+        <div className="flex items-end gap-4 px-5">
+          {dados.fotoCliente
+            ? <img src={dados.fotoCliente} alt={dados.nomeCliente} className="-mt-8 h-16 w-16 shrink-0 rounded-full object-cover ring-4 ring-background sm:h-20 sm:w-20" />
+            : <span aria-hidden className="-mt-8 h-16 w-16 shrink-0 rounded-full bg-card ring-4 ring-background sm:h-20 sm:w-20" />}
+          <div className="min-w-0 flex-1 pb-1">
+            <p className="truncate font-display text-xl font-bold">{dados.nomeCliente}</p>
+            <span aria-hidden className={`${barra} mt-2 w-28`} />
+          </div>
+          <span aria-hidden className="mb-1 shrink-0 rounded-full bg-foreground px-4 py-1.5 text-xs font-bold text-background">Inscrever-se</span>
+        </div>
+        <div aria-hidden className="mt-5 flex gap-6 border-b border-border px-5 text-xs font-bold text-muted-foreground">
+          <span className="pb-2">Início</span>
+          <span className="border-b-2 border-foreground pb-2 text-foreground">Vídeos</span>
+          <span className="pb-2">Ao vivo</span>
+        </div>
+        <ul aria-hidden className="grid grid-cols-2 gap-x-3 gap-y-4 p-5">
+          {videos.map((src, i) => (
+            <li key={i}>
+              {src ? (
+                <img src={thumbUrl(src)} alt="" className="aspect-video w-full rounded-lg object-cover" />
+              ) : (
+                <div className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-lg ${i === 0 ? "border border-primary bg-primary/10" : "bg-card"}`}>
+                  {i === 0 ? (
+                    <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary"><Play className="h-3.5 w-3.5 fill-current" />Sua próxima thumb</span>
+                  ) : (
+                    <span className="h-8 w-8 text-foreground/10"><Asterisk className="h-full w-full" /></span>
+                  )}
+                </div>
+              )}
+              <span className={`${barra} mt-2.5 w-full`} />
+              <span className={`${barra} mt-1.5 w-2/3`} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption className="mt-4 text-center text-xs text-muted-foreground">Prévia ilustrativa do canal {dados.nomeCliente}</figcaption>
+    </figure>
   );
 }
 

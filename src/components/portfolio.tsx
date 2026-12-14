@@ -236,8 +236,8 @@ const FLOATERS: Floater[] = [
 
 /** Asteriscos e o símbolo da logo flutuando e girando no topo, com desfoque para profundidade
     e uma leve paralaxe com o cursor. Decorativo: parado para quem reduz movimento. */
-export function HeroFloaters({ layer, floaters = FLOATERS }: { layer: "back" | "front"; floaters?: Floater[] }) {
-  const items = floaters.map((f, i) => ({ ...f, i })).filter((f) => (layer === "front") === !!f.front);
+export function HeroFloaters({ layer, floaters = FLOATERS, mobileExtras = true }: { layer: "back" | "front"; floaters?: Floater[]; mobileExtras?: boolean }) {
+  const items = floaters.map((f, i) => ({ ...f, i })).filter((f) => (layer === "front") === !!f.front && (mobileExtras || !f.mobileOnly));
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${layer === "front" ? "z-20" : "z-0"}`}>
       {items.map((f) => (
@@ -296,16 +296,46 @@ type HeroProps = {
   actions?: import("react").ReactNode;
   /** Linha extra abaixo dos botões (a proposta mostra para quem é e a validade). */
   footnote?: import("react").ReactNode;
+  /** Coluna da direita (padrão: o retrato). */
+  figure?: import("react").ReactNode;
+  /** Elementos flutuantes extras do celular, posicionados para o texto da home. */
+  mobileFloaters?: boolean;
 };
 
+/** Retrato no arco, com nome e legenda (topo do site; na proposta comercial, na trajetória). */
+export function PortraitFigure({ className = "mx-auto max-w-sm md:max-w-none" }: { className?: string }) {
+  return (
+    <figure className={`relative aspect-square w-full ${className}`}>
+      <div className="absolute inset-x-8 bottom-0 top-12 overflow-hidden rounded-t-full border border-primary/30 bg-primary/[0.04]" aria-hidden="true">
+        <div className="absolute left-1/2 top-1/3 h-2/3 w-2/3 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+      </div>
+      <img
+        src={PORTRAIT_URL}
+        alt="Retrato de Vinicios “Nicioso”"
+        width={900}
+        height={848}
+        fetchPriority="high"
+        decoding="async"
+        className="portrait-in absolute inset-x-0 bottom-0 w-full select-none"
+        draggable={false}
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent" aria-hidden="true" />
+      <figcaption className="absolute bottom-6 left-2 right-2 border-b border-primary/40 pb-4">
+        <p className="font-display text-xl font-bold">Vinicios <span className="font-serif italic text-primary">“Nicioso”</span></p>
+        <p className="mt-1 text-xs text-muted-foreground"><T text="Design & Jornalismo · Brasília, DF" /></p>
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Topo do site. A proposta comercial usa o mesmo topo com título, texto e botões próprios. */
-export function Hero({ title, intro, actions, footnote }: HeroProps = {}) {
+export function Hero({ title, intro, actions, footnote, figure, mobileFloaters = true }: HeroProps = {}) {
   const heroRef = useRef<HTMLElement>(null);
   useHeroParallax(heroRef);
   const lines = title ?? ["Design", "que conta", "histórias."];
   return (
     <section ref={heroRef} id="topo" className="grain relative overflow-hidden pt-16">
-      <HeroFloaters layer="back" />
+      <HeroFloaters layer="back" mobileExtras={mobileFloaters} />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16 print:grid-cols-[1.2fr_1fr]">
         <div className="relative z-10">
           <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl print:text-7xl">
@@ -331,28 +361,9 @@ export function Hero({ title, intro, actions, footnote }: HeroProps = {}) {
           </div>
           {footnote}
         </div>
-        <figure className="relative mx-auto aspect-square w-full max-w-sm md:max-w-none">
-          <div className="absolute inset-x-8 bottom-0 top-12 overflow-hidden rounded-t-full border border-primary/30 bg-primary/[0.04]" aria-hidden="true">
-            <div className="absolute left-1/2 top-1/3 h-2/3 w-2/3 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-          </div>
-          <img
-            src={PORTRAIT_URL}
-            alt="Retrato de Vinicios “Nicioso”"
-            width={900}
-            height={848}
-            fetchPriority="high"
-            decoding="async"
-            className="portrait-in absolute inset-x-0 bottom-0 w-full select-none"
-            draggable={false}
-          />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent" aria-hidden="true" />
-          <figcaption className="absolute bottom-6 left-2 right-2 border-b border-primary/40 pb-4">
-            <p className="font-display text-xl font-bold">Vinicios <span className="font-serif italic text-primary">“Nicioso”</span></p>
-            <p className="mt-1 text-xs text-muted-foreground"><T text="Design & Jornalismo · Brasília, DF" /></p>
-          </figcaption>
-        </figure>
+        {figure ?? <PortraitFigure />}
       </div>
-      <HeroFloaters layer="front" />
+      <HeroFloaters layer="front" mobileExtras={mobileFloaters} />
     </section>
   );
 }
@@ -566,18 +577,26 @@ const CAREER: { period: string; company: string; role: string; location: string;
   { period: "abr/2024 — fev/2025", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto" },
 ];
 
+function AboutIntro() {
+  return (
+    <>
+      <p className="text-lg leading-relaxed"><T text="Entre o design e o jornalismo, encontrei minha forma de contar histórias. Sou designer gráfico, formado em Jornalismo pela UnB, e acredito que boas ideias merecem mais do que uma boa execução: merecem personalidade." /></p>
+      <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Crio identidades, campanhas, peças digitais e experiências visuais que conectam marcas, pessoas e histórias. Do detalhe ao conceito, da tela ao estádio, gosto de transformar ideias em algo impossível de ignorar." /></p>
+    </>
+  );
+}
+
+/** `portrait`: retrato ao lado do texto (na proposta comercial, o topo mostra o canal do cliente). */
 /** `compact`: versão da proposta comercial, só com a experiência (sem formação, ferramentas e idiomas). */
-export function AboutSection({ compact = false }: { compact?: boolean } = {}) {
+export function AboutSection({ compact = false, portrait = false }: { compact?: boolean; portrait?: boolean } = {}) {
   return (
     <section id="sobre" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
-      <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20 print:mb-8 print:grid-cols-[1fr_1.15fr] print:gap-20">
+      <div className={`mb-12 grid gap-6 lg:gap-20 print:mb-8 print:gap-20 ${portrait ? "items-end md:grid-cols-[1.15fr_1fr] print:grid-cols-[1.15fr_1fr]" : "lg:grid-cols-[1fr_1.15fr] print:grid-cols-[1fr_1.15fr]"}`}>
         <div>
           <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl"><T text="Minha" /> <em className="text-primary"><T text="trajetória." /></em></h2>
+          {portrait && <div className="mt-6 max-w-xl"><AboutIntro /></div>}
         </div>
-        <div className="max-w-xl">
-          <p className="text-lg leading-relaxed"><T text="Entre o design e o jornalismo, encontrei minha forma de contar histórias. Sou designer gráfico, formado em Jornalismo pela UnB, e acredito que boas ideias merecem mais do que uma boa execução: merecem personalidade." /></p>
-          <p className="mt-5 leading-relaxed text-muted-foreground"><T text="Crio identidades, campanhas, peças digitais e experiências visuais que conectam marcas, pessoas e histórias. Do detalhe ao conceito, da tela ao estádio, gosto de transformar ideias em algo impossível de ignorar." /></p>
-        </div>
+        {portrait ? <PortraitFigure className="mx-auto max-w-sm md:max-w-none print:mr-0 print:max-w-[22rem]" /> : <div className="max-w-xl"><AboutIntro /></div>}
       </div>
       <div className={`grid gap-12 border-t border-border pt-10 lg:gap-20 print:gap-20 print:pt-6 ${compact ? "" : "lg:grid-cols-[1.2fr_1fr] print:grid-cols-[1.2fr_1fr]"}`}>
         <div>

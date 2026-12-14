@@ -41,6 +41,8 @@ export type DadosProposta = {
   texto: string;
   planos?: Plano[];
   cases?: Case[];
+  /** Opcional: banner do canal do cliente (prévia do canal no topo). */
+  bannerCliente?: string;
   /** Opcional: thumbs atuais do canal do cliente (caminhos em /media/propostas/...). */
   thumbsAtuais?: string[];
 };

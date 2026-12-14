@@ -7,7 +7,7 @@ As páginas não aparecem no menu, na home, em links internos nem no Google (noi
 2. Preencha o arquivo: nomeCliente, apelido, fotoCliente e o texto (2 a 3 parágrafos, com **negrito** e *itálico*).
    Opcionais: `senha`, `validade` (AAAA-MM-DD), `planos` e `cases` (thumbs escolhidas para o cliente;
    sem isso, entram Jovirone e Nicole, de LoL, e Sofia, de Valorant).
-   Também opcionais: `thumbsAtuais` (2 ou 3 thumbs atuais do canal do cliente, em "Como o canal está hoje")
+   Também opcionais: `bannerCliente` (banner do canal, na prévia do topo), `thumbsAtuais` (thumbs atuais do canal do cliente: aparecem na prévia do topo e em "Como o canal está hoje")
    e `antes` dentro de um case (thumbs antigas daquele canal, mostradas como "Antes" e "Depois").
 3. Coloque a foto do cliente em `public/media/propostas/`.
 4. Envie para o GitHub (main): o site publica sozinho.

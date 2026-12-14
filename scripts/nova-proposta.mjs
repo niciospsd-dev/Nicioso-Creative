@@ -35,6 +35,8 @@ nomeCliente: ${nome.trim()}
 apelido: ${nome.split(/\s+/)[0]}
 # Foto do cliente: coloque o arquivo em public/media/propostas/ e ajuste o nome.
 fotoCliente: /media/propostas/${slug}.webp
+# Opcional: banner do canal (aparece na prévia do canal, no topo).
+# bannerCliente: /media/propostas/${slug}-banner.webp
 # Opcional: senha simples para abrir a proposta. Apague a linha para não pedir senha.
 # senha: troque-esta-senha
 # Opcional: último dia válido (AAAA-MM-DD). Depois disso a página mostra "proposta expirou".
