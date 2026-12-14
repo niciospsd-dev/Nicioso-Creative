@@ -41,6 +41,12 @@ export type DadosProposta = {
   texto: string;
   planos?: Plano[];
   cases?: Case[];
+  /** Opcional: thumb que fiz de teste para o cliente e, se for refação, a original. */
+  thumbTeste?: string;
+  thumbTesteAntes?: string;
+  /** Opcional: id do plano indicado (ouro, diamante, desafiante) e o motivo, numa frase. */
+  planoIndicado?: string;
+  motivoPlano?: string;
   /** Opcional: banner do canal do cliente (prévia do canal no topo). */
   bannerCliente?: string;
   /** Opcional: thumbs atuais do canal do cliente (caminhos em /media/propostas/...). */

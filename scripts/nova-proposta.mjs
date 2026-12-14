@@ -24,6 +24,11 @@ do {
   slug = `${base}-${Array.from({ length: 6 }, () => ALFABETO[randomInt(ALFABETO.length)]).join("")}`;
 } while (existsSync(`propostas/${slug}.md`));
 
+// Validade padrão: 15 dias a partir de hoje (horário de Brasília).
+const validade = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(
+  new Date(Date.now() + 15 * 24 * 60 * 60 * 1000),
+);
+
 const arquivo = `propostas/${slug}.md`;
 writeFileSync(
   arquivo,
@@ -31,44 +36,41 @@ writeFileSync(
 slug: ${slug}
 # Nome do canal ou da marca, como deve aparecer na proposta.
 nomeCliente: ${nome.trim()}
-# Usado no título "Apelido, por que essa proposta é para você?".
+# Como chamar a pessoa no texto ("Apelido, por que essa proposta é para você?").
 apelido: ${nome.split(/\s+/)[0]}
-# Foto do cliente: coloque o arquivo em public/media/propostas/ e ajuste o nome.
-fotoCliente: /media/propostas/${slug}.webp
-# Opcional: banner do canal (aparece na prévia do canal, no topo).
-# bannerCliente: /media/propostas/${slug}-banner.webp
-# Opcional: senha simples para abrir a proposta. Apague a linha para não pedir senha.
+# Só para referência (não aparece na página).
+canal: https://www.youtube.com/@
+# Último dia válido (AAAA-MM-DD). Depois disso a página mostra "proposta expirou".
+validade: ${validade}
+# Plano indicado (ouro, diamante ou desafiante) e o motivo, numa frase.
+planoIndicado: diamante
+motivoPlano: Pelo seu ritmo de X vídeos por mês, o Diamante cobre todos os vídeos com folga.
+# Opcional: senha simples para abrir a proposta.
 # senha: troque-esta-senha
-# Opcional: último dia válido (AAAA-MM-DD). Depois disso a página mostra "proposta expirou".
-# validade: 2027-01-31
-# Opcional: 2 ou 3 thumbs atuais do canal do cliente (em public/media/propostas/), mostradas em "por que".
-# thumbsAtuais:
-#   - /media/propostas/${slug}-atual-1.webp
-# Opcional: thumbs mostradas em "Cases" (arquivos de public/media/thumbs, sem o .webp).
-# Sem esta parte, usa Jovirone, Nicole (LoL) e Sofia (Valorant). A primeira de cada grupo sai grande.
+#
+# Imagens: coloque em public/media/propostas/${slug}/ com estes nomes (webp, jpg ou png):
+#   foto        foto do cliente
+#   banner      banner do canal
+#   atual-1..4  thumbs atuais do canal
+#   teste       a thumb que você fez para o cliente
+#   teste-antes a thumb original que a de teste refaz (opcional)
+#
+# Opcional: thumbs dos cases (arquivos de public/media/thumbs, sem .webp). Sem isto: Jovirone, Nicole e Sofia.
 # cases:
 #   - titulo: Jovirone
 #     legenda: League of Legends
 #     thumbs: [jovirone-01, jovirone-07, jovirone-08]
-#     antes: [/media/propostas/jovirone-antes-1.webp]   # opcional: mostra "Antes" e "Depois"
-# Opcional: planos só desta proposta. Sem esta parte, usa os planos da página de thumbs (Ouro, Diamante e Desafiante).
-# planos:
-#   - nome: Ouro
-#     tagline: Para começar
-#     destaque: false
-#     itens:
-#       - 5 thumbnails por mês
-#     preco: 190
-#     descontoAVista: 10
 ---
 
-Primeiro parágrafo sobre o cliente. Use **negrito** e *itálico* quando quiser destacar.
+Primeiro parágrafo: o que o canal já tem de bom. Use **negrito** e *itálico* para destacar.
 
-Segundo parágrafo.
+Segundo parágrafo: o problema (o que a identidade atual não está entregando).
 
-Terceiro parágrafo (opcional).
+Terceiro parágrafo: o que a proposta faz por isso.
 `,
 );
 
 console.log(`\nProposta criada: ${arquivo}`);
+console.log(`Imagens em: public/media/propostas/${slug}/`);
+console.log(`Válida até: ${validade}`);
 console.log(`Link (depois de publicar): ${SITE}/p/${slug}\n`);

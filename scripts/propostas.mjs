@@ -1,6 +1,6 @@
 // Gera public/p-dados/<slug>.json a partir de propostas/<slug>.md (roda antes do build e do dev).
 // Proposta com "senha" é gravada cifrada (AES-GCM + PBKDF2); proposta vencida é gravada sem o conteúdo.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { webcrypto as crypto } from "node:crypto";
 import { load as lerYaml } from "js-yaml";
@@ -9,6 +9,27 @@ const ORIGEM = "propostas";
 const DESTINO = "public/p-dados";
 const ITERACOES = 250_000;
 const SLUG = /^[a-z0-9-]{3,80}$/;
+const MIDIA = "public/media/propostas";
+const IMAGEM = /\.(webp|jpe?g|png)$/i;
+const PLANOS = ["ouro", "diamante", "desafiante"];
+
+/** Imagens da pasta do cliente (public/media/propostas/<slug>/), pelo nome do arquivo:
+    foto, banner, atual-1..4, teste e teste-antes. O que estiver escrito no .md tem prioridade. */
+export function imagensDaPasta(slug, raiz = MIDIA) {
+  const pasta = join(raiz, slug);
+  if (!existsSync(pasta)) return {};
+  const arquivos = readdirSync(pasta).filter((f) => IMAGEM.test(f)).sort((a, b) => a.localeCompare(b, "pt", { numeric: true }));
+  const url = (f) => `/media/propostas/${slug}/${f}`;
+  const achar = (nome) => arquivos.find((f) => f.replace(IMAGEM, "").toLowerCase() === nome);
+  const atuais = arquivos.filter((f) => /^atual-\d+$/i.test(f.replace(IMAGEM, "")));
+  const out = {};
+  if (achar("foto")) out.fotoCliente = url(achar("foto"));
+  if (achar("banner")) out.bannerCliente = url(achar("banner"));
+  if (atuais.length) out.thumbsAtuais = atuais.map(url);
+  if (achar("teste")) out.thumbTeste = url(achar("teste"));
+  if (achar("teste-antes")) out.thumbTesteAntes = url(achar("teste-antes"));
+  return out;
+}
 
 export function lerProposta(arquivo) {
   const bruto = readFileSync(arquivo, "utf8").replace(/^﻿/, "");
@@ -36,7 +57,11 @@ export function lerProposta(arquivo) {
   }
   if (meta.thumbsAtuais != null && (!Array.isArray(meta.thumbsAtuais) || !meta.thumbsAtuais.length))
     throw erro(`"thumbsAtuais" precisa ser uma lista de imagens (ex.: /media/propostas/cliente-atual-1.webp).`);
+  if (meta.planoIndicado != null && !PLANOS.includes(String(meta.planoIndicado).toLowerCase()))
+    throw erro(`"planoIndicado" deve ser ${PLANOS.join(", ")}.`);
+  const pasta = imagensDaPasta(String(meta.slug));
   const dados = {
+    ...pasta,
     nomeCliente: String(meta.nomeCliente),
     apelido: String(meta.apelido),
     ...(meta.fotoCliente ? { fotoCliente: String(meta.fotoCliente) } : {}),
@@ -45,6 +70,10 @@ export function lerProposta(arquivo) {
     ...(meta.planos ? { planos: meta.planos } : {}),
     ...(meta.cases ? { cases: meta.cases } : {}),
     ...(meta.thumbsAtuais ? { thumbsAtuais: meta.thumbsAtuais.map(String) } : {}),
+    ...(meta.thumbTeste ? { thumbTeste: String(meta.thumbTeste) } : {}),
+    ...(meta.thumbTesteAntes ? { thumbTesteAntes: String(meta.thumbTesteAntes) } : {}),
+    ...(meta.planoIndicado ? { planoIndicado: String(meta.planoIndicado).toLowerCase() } : {}),
+    ...(meta.motivoPlano ? { motivoPlano: String(meta.motivoPlano) } : {}),
   };
   return { slug: String(meta.slug), senha: meta.senha ? String(meta.senha) : "", validade, dados };
 }

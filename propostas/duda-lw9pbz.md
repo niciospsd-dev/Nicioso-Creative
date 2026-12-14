@@ -2,7 +2,6 @@
 slug: duda-lw9pbz
 nomeCliente: DUDAHRI
 apelido: Duda
-fotoCliente: /media/propostas/duda.webp
 ---
 
 Seu canal já tem algo que muita gente demora anos pra construir: ***uma identidade***. O público reconhece seu estilo, você mantém uma comunidade fiel e entrega conteúdo com personalidade, vídeo após vídeo.

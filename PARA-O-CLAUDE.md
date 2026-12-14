@@ -28,11 +28,17 @@ Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imag
 
 ## Propostas comerciais (/p/<slug>) — dez/2026
 - Dados: `propostas/<slug>.md` (frontmatter + texto). `scripts/propostas.mjs` gera `public/p-dados/<slug>.json` (gitignored) antes de dev/build; com `senha`, grava cifrado (AES-GCM/PBKDF2); vencida, grava sem conteúdo.
-- Página: `src/routes/p.$slug.tsx` (ssr: false). Monta a proposta com as PEÇAS REAIS do site (Navbar, Hero, StatsMarquee, AboutSection, ThumbnailsSection, PlanCards/PlanTerms, Footer), que aceitam props para o conteúdo da proposta. O dono recusou duas versões que só imitavam o site ("ficou num limbo"): não criar visual próprio para a proposta; seções novas seguem os padrões existentes (título font-black + itálico, cards do "Como funciona", área de contato verde). Conteúdo fixo em `src/lib/propostas.ts`; sempre em português (`FixedLanguage`).
+- Página: `src/routes/p.$slug.tsx` (ssr: false). Monta a proposta com as PEÇAS REAIS do site (Navbar, Hero, StatsMarquee, AboutSection, PlanCards/SingleThumbOffer/PlanTerms, Footer), que aceitam props para o conteúdo da proposta. O dono recusou duas versões que só imitavam o site ("ficou num limbo"): não criar visual próprio para a proposta; seções novas seguem os padrões existentes (título font-black + itálico, cards do "Como funciona", área de contato verde). Conteúdo fixo em `src/lib/propostas.ts`; sempre em português (`FixedLanguage`).
 - Topo da proposta: prévia ilustrativa do canal do cliente (`CanalMockup`: banner opcional `bannerCliente`, `fotoCliente`, `thumbsAtuais` ou espaços vazios); o retrato do dono fica na trajetória (`AboutSection compact portrait`). Depois dos cases, botão "Ver mais thumbs" (abre /thumbnails em nova aba).
+- PADRÃO DE ATENDIMENTO (combinado com o dono, dez/2026): ele manda canal, apelido, vídeos por mês, imagens (foto, banner, thumbs atuais, thumb de teste e a original, se houver) e observações; eu faço o resto, conforme `propostas/LEIA-ME.md`:
+  1. `bun run nova-proposta "Nome"`.
+  2. Imagens convertidas para webp em `public/media/propostas/<slug>/` (foto 400×400; banner com 2048 de largura; thumbs 1280×720, qualidade ~82, com Pillow). Permissões 644.
+  3. Texto de 3 parágrafos: o que o canal já tem, o problema e o que a proposta faz. Escrito a partir das observações dele; não inventar números do canal. O container não abre o YouTube, então trabalho com os prints que ele mandar.
+  4. Plano indicado pelo ritmo: até ~5 vídeos/mês → ouro; 6–10 → diamante; mais que isso, ou se ele quiser testes A/B → desafiante. O motivo vai numa frase.
+  5. Validade padrão de 15 dias. Build, prints no computador, no celular e no PDF, depois commit/push; mandar o link para ele.
 - Planos: os mesmos da página de thumbs (`THUMBNAIL_PLANS` + avulsa), pedido do dono. `planos` no .md só para exceções.
-- Ordem (combinada com o dono): topo → por que → objetivo/etapas → cases (thumbs escolhidas por canal, `cases` no .md ou `CASES_PADRAO`) → planos → trajetória → contato. A trajetória fica depois do preço de propósito.
+- Ordem (combinada com o dono): topo → "Fiz uma thumb para você" (só com thumb de teste) → por que → objetivo/etapas → cases (thumbs escolhidas por canal, `cases` no .md ou `CASES_PADRAO`) → planos → trajetória → contato. A trajetória fica depois do preço de propósito.
 - Impressão ("Baixar PDF"): o Chrome avalia media queries com a largura do papel padrão, então o layout de PDF usa variantes `print:` explícitas (inclusive nos componentes compartilhados) e o bloco `@media print` no fim de `src/styles.css` (`.pp-secao` = uma página, `.pp-compacto` = zoom para caber).
 - Estático: `spa` do TanStack gera `/_shell.html` (maskPath `/p/_shell`); o `.htaccess` reescreve `/p/<slug>` para ele e manda `X-Robots-Tag: noindex`.
 - Nova proposta: `bun run nova-proposta "Nome"`. Nunca linkar /p/ no site nem bloquear /p/ no robots.txt.
-- Foto da Duda em public/media/propostas/duda.webp (recorte provisório do PDF).
+- Duda (proposta já enviada): foto em public/media/propostas/duda-lw9pbz/foto.webp (recorte provisório do PDF); sem validade nem plano indicado de propósito.

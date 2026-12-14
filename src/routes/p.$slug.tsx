@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Play, Check, Compass, Download, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Clock, Play, Sparkles, Check, Compass, Download, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp } from "lucide-react";
 import logoAsset from "@/assets/nicioso-logo.png.asset.json";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
@@ -192,6 +192,59 @@ function paraCards(planos: Plano[]): ThumbnailPlan[] {
   });
 }
 
+const INDICADO = "Indicado para você";
+
+/** Marca o plano indicado para o cliente (borda verde e etiqueta); sem indicação, fica o destaque padrão. */
+function indicar(planos: ThumbnailPlan[], id: string | undefined): ThumbnailPlan[] {
+  if (!id) return planos;
+  const alvo = id.toLowerCase();
+  if (!planos.some((p) => p.id === alvo || p.name.toLowerCase() === alvo)) return planos;
+  return planos.map((p) => {
+    const sim = p.id === alvo || p.name.toLowerCase() === alvo;
+    return { ...p, highlight: sim, ...(sim ? { tagline: INDICADO } : {}) };
+  });
+}
+
+/** A thumb feita de teste para o cliente, logo depois do topo. Com a original, vira antes e depois. */
+function ThumbTeste({ dados }: { dados: DadosProposta }) {
+  if (!dados.thumbTeste) return null;
+  const depois = (
+    <img
+      src={thumbUrl(dados.thumbTeste)}
+      alt={`Thumbnail feita para ${dados.nomeCliente}`}
+      width={1280}
+      height={720}
+      className="aspect-video w-full rounded-2xl border border-primary/60 object-cover shadow-[0_0_80px_-24px] shadow-primary/60"
+    />
+  );
+  return (
+    <section id="sua-thumb" className="pp-secao scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="mb-10 max-w-2xl">
+          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">Fiz uma thumb <em>para você</em></h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Feita para o canal <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>, para você ver na prática como ele pode ficar.
+          </p>
+        </div>
+        {dados.thumbTesteAntes ? (
+          <div className="grid items-end gap-6 md:grid-cols-[1fr_1.6fr] print:grid-cols-[1fr_1.6fr]">
+            <figure>
+              <figcaption className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Antes</figcaption>
+              <img src={thumbUrl(dados.thumbTesteAntes)} alt={`Thumbnail original de ${dados.nomeCliente}`} width={1280} height={720} className="aspect-video w-full rounded-2xl border border-border object-cover" />
+            </figure>
+            <figure>
+              <figcaption className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Depois</figcaption>
+              {depois}
+            </figure>
+          </div>
+        ) : (
+          <div className="max-w-4xl">{depois}</div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 const LINKS = [
   { key: "proposta", href: "#proposta", label: "Proposta" },
   { key: "cases", href: "#cases", label: "Cases" },
@@ -210,12 +263,12 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
     document.title = `Proposta Comercial - ${dados.nomeCliente} - Nicioso`;
   }, [dados.nomeCliente]);
   // Os mesmos planos da página de thumbs; `planos` no arquivo da proposta substitui só para aquele cliente.
-  const planos = dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS;
+  const planos = indicar(dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS, dados.planoIndicado);
 
   return (
     <div className="pp min-h-screen bg-background font-sans text-foreground">
       <Navbar
-        links={LINKS}
+        links={dados.thumbTeste ? [{ key: "thumb", href: "#sua-thumb", label: "Sua thumb" }, ...LINKS] : LINKS}
         logoHref="#topo"
         showLanguage={false}
         actions={
@@ -256,11 +309,13 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
                 <Stat value={compactLikes(THUMBNAIL_STATS.likes)} label="Curtidas" size="text-4xl sm:text-5xl" />
                 <Stat value={String(THUMBNAIL_STATS.videos)} label="Vídeos" size="text-4xl sm:text-5xl" />
               </div>
-              <p className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-                <span>
-                  Proposta para <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>
-                  {validade && <span className="block text-xs">Válida até {dataBR(validade)}</span>}
-                </span>
+              <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                <span>Proposta para <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong></span>
+                {validade && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                    <Clock aria-hidden className="h-3.5 w-3.5" />Válida até {dataBR(validade)}
+                  </span>
+                )}
               </p>
               </>
             }
@@ -268,10 +323,11 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
         </div>
         <div className="pp-noprint"><StatsMarquee items={FAIXA} /></div>
         {/* Ordem: o cliente primeiro (diagnóstico e plano), depois a prova (thumbs), o preço e só então quem sou eu. */}
+        <ThumbTeste dados={dados} />
         <PorQue dados={dados} />
         <Etapas />
         <Cases cases={dados.cases?.length ? dados.cases : CASES_PADRAO} />
-        <Planos planos={planos} />
+        <Planos planos={planos} motivo={dados.motivoPlano} />
         <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact portrait /></div>
         <Contato dados={dados} planos={planos} validade={validade} />
       </main>
@@ -484,7 +540,9 @@ function VerMaisThumbs({ mostradas }: { mostradas: string[] }) {
 /** Prévia ilustrativa do canal do cliente no topo: banner, foto, nome e a grade de vídeos.
     Com `thumbsAtuais` mostra as thumbs reais do canal; sem elas, espaços para as próximas thumbs. */
 function CanalMockup({ dados }: { dados: DadosProposta }) {
-  const videos = Array.from({ length: 4 }, (_, i) => dados.thumbsAtuais?.[i]);
+  // A thumb de teste abre a grade (é o vídeo "novo"); depois vêm as thumbs atuais do canal.
+  const fontes = [...(dados.thumbTeste ? [dados.thumbTeste] : []), ...(dados.thumbsAtuais ?? [])];
+  const videos = Array.from({ length: 4 }, (_, i) => fontes[i]);
   const barra = "block h-2 rounded-full bg-foreground/10";
   return (
     <figure className="relative mx-auto w-full max-w-md md:max-w-none">
@@ -520,7 +578,10 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
           {videos.map((src, i) => (
             <li key={i}>
               {src ? (
-                <img src={thumbUrl(src)} alt="" className="aspect-video w-full rounded-lg object-cover" />
+                <div className="relative">
+                  <img src={thumbUrl(src)} alt="" className={`aspect-video w-full rounded-lg object-cover ${i === 0 && dados.thumbTeste ? "ring-2 ring-primary" : ""}`} />
+                  {i === 0 && dados.thumbTeste && <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">Nova</span>}
+                </div>
               ) : (
                 <div className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-lg ${i === 0 ? "border border-primary bg-primary/10" : "bg-card"}`}>
                   {i === 0 ? (
@@ -541,12 +602,18 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
   );
 }
 
-function Planos({ planos }: { planos: ThumbnailPlan[] }) {
+function Planos({ planos, motivo }: { planos: ThumbnailPlan[]; motivo?: string | undefined }) {
   return (
     <section id="planos" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <h2 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text="Escolha seu plano" /></h2>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">Planos mensais para canais que publicam com frequência. Sem fidelidade.</p>
+        {motivo && (
+          <p className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-primary/40 bg-primary/10 px-5 py-4 leading-relaxed">
+            <Sparkles aria-hidden className="mt-1 h-4 w-4 shrink-0 text-primary" />
+            <span><strong className="font-bold text-primary">Minha indicação:</strong> {motivo}</span>
+          </p>
+        )}
         <PlanCards plans={planos} />
         <SingleThumbOffer />
         <div className="pp-secao"><PlanTerms /></div>
@@ -582,7 +649,10 @@ function Contato({ dados, planos, validade }: { dados: DadosProposta; planos: Th
             {planos.map((p) => (
               <li key={p.id} className="flex items-baseline justify-between gap-4 py-4">
                 <span>
-                  <span className="block font-display text-lg font-bold uppercase tracking-wide">{p.name}</span>
+                  <span className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide">
+                    {p.name}
+                    {p.highlight && p.tagline === INDICADO && <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] tracking-wide text-primary-foreground">Indicado</span>}
+                  </span>
                   <span className="text-xs text-muted-foreground">{p.features[0]}</span>
                 </span>
                 <span className="whitespace-nowrap font-display text-2xl font-extrabold">{p.price}<span className="text-sm font-normal text-muted-foreground">/mês</span></span>
