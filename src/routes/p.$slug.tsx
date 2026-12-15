@@ -584,8 +584,8 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
         </div>
         <div className="flex items-end gap-4 px-5">
           {dados.fotoCliente
-            ? <img src={dados.fotoCliente} alt={dados.nomeCliente} className="-mt-8 h-16 w-16 shrink-0 rounded-full object-cover ring-4 ring-background sm:h-20 sm:w-20" />
-            : <span aria-hidden className="-mt-8 h-16 w-16 shrink-0 rounded-full bg-card ring-4 ring-background sm:h-20 sm:w-20" />}
+            ? <img src={dados.fotoCliente} alt={dados.nomeCliente} className="relative z-10 -mt-8 h-16 w-16 shrink-0 rounded-full object-cover ring-4 ring-background sm:h-20 sm:w-20" />
+            : <span aria-hidden className="relative z-10 -mt-8 h-16 w-16 shrink-0 rounded-full bg-card ring-4 ring-background sm:h-20 sm:w-20" />}
           <div className="min-w-0 flex-1 pb-1">
             <p className="truncate font-display text-xl font-bold">{dados.nomeCliente}</p>
             <span aria-hidden className={`${barra} mt-2 w-28`} />
