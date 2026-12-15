@@ -213,11 +213,11 @@ function paraCards(planos: Plano[]): ThumbnailPlan[] {
   return planos.map((p, i) => {
     const destaque = algumDestaque ? !!p.destaque : planos.length === 3 && i === 1;
     return {
-      id: `${i}-${p.nome}`,
+      id: p.nome.toLowerCase(),
       name: p.nome,
       tagline: p.tagline ?? (destaque ? "Mais popular" : ""),
       price: reais(p.preco),
-      priceNote: p.descontoAVista ? `À vista com ${brl(p.descontoAVista)} de desconto` : "",
+      priceNote: p.nota ?? (p.descontoAVista ? `À vista com ${brl(p.descontoAVista)} de desconto` : ""),
       ...(p.inclui ? { includes: p.inclui } : {}),
       features: p.itens,
       highlight: destaque,
@@ -294,7 +294,10 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
   useRevealOnScroll();
   useAbaDaProposta(dados.apelido);
   // Os mesmos planos da página de thumbs; `planos` no arquivo da proposta substitui só para aquele cliente.
-  const planos = indicar(dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS, dados.planoIndicado);
+  // Plano sob medida: fica ao lado dos dois maiores planos do site.
+  const base = dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS;
+  const lista = dados.planoSobMedida ? [...base.slice(-2).map((p) => ({ ...p, highlight: false })), ...paraCards([dados.planoSobMedida])] : base;
+  const planos = indicar(lista, dados.planoIndicado);
 
   return (
     <div className="pp min-h-screen bg-background font-sans text-foreground">

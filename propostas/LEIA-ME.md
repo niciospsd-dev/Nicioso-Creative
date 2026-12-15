@@ -25,7 +25,7 @@ Opcional:
 ```
 
 A partir do link do canal, o Claude puxa o nome e as thumbs atuais do YouTube (e tenta puxar a foto e o banner; se não conseguir, pede).
-Plano pelo ritmo: até 5 vídeos/mês → Ouro; 6 a 10 → Diamante; mais de 10 → Desafiante.
+Plano pelo ritmo: até 5 vídeos/mês → Ouro; 6 a 10 → Diamante; 11 a 15 → Desafiante; mais que isso → plano sob medida (`planoSobMedida`, com o nome do canal), que aparece ao lado do Diamante e do Desafiante (o Ouro sai). O preço do plano sob medida é sempre confirmado com você.
 O Claude cria o arquivo, coloca as imagens, escreve o texto, confere e publica.
 
 ## O que a página monta sozinha
@@ -52,5 +52,5 @@ O Claude cria o arquivo, coloca as imagens, escreve o texto, confere e publica.
 
 4. Envie para o GitHub (main): o site publica sozinho.
 
-Opcionais no arquivo: `senha`, `cases` (thumbs dos cases; sem isso entram Jovirone, Nicole e Sofia) e `planos` (só para exceções; o padrão são os planos da página de thumbs).
+Opcionais no arquivo: `senha`, `planoSobMedida` (nome, inclui, itens, preco, nota), `cases` (thumbs dos cases; sem isso entram Jovirone, Nicole e Sofia) e `planos` (só para exceções; o padrão são os planos da página de thumbs).
 Arquivos começando com `_` e este LEIA-ME são ignorados.

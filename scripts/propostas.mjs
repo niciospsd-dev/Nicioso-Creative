@@ -57,8 +57,12 @@ export function lerProposta(arquivo) {
   }
   if (meta.thumbsAtuais != null && (!Array.isArray(meta.thumbsAtuais) || !meta.thumbsAtuais.length))
     throw erro(`"thumbsAtuais" precisa ser uma lista de imagens (ex.: /media/propostas/cliente-atual-1.webp).`);
-  if (meta.planoIndicado != null && !PLANOS.includes(String(meta.planoIndicado).toLowerCase()))
-    throw erro(`"planoIndicado" deve ser ${PLANOS.join(", ")}.`);
+  const sob = meta.planoSobMedida;
+  if (sob != null && (!sob.nome || !Array.isArray(sob.itens) || !sob.itens.length || typeof sob.preco !== "number"))
+    throw erro(`"planoSobMedida" precisa de nome, itens e preco (número).`);
+  const indicaveis = [...PLANOS, ...(sob ? [String(sob.nome).toLowerCase()] : [])];
+  if (meta.planoIndicado != null && !indicaveis.includes(String(meta.planoIndicado).toLowerCase()))
+    throw erro(`"planoIndicado" deve ser ${indicaveis.join(", ")}.`);
   const pasta = imagensDaPasta(String(meta.slug));
   const dados = {
     ...pasta,
@@ -68,6 +72,7 @@ export function lerProposta(arquivo) {
     ...(meta.bannerCliente ? { bannerCliente: String(meta.bannerCliente) } : {}),
     texto,
     ...(meta.planos ? { planos: meta.planos } : {}),
+    ...(sob ? { planoSobMedida: sob } : {}),
     ...(meta.cases ? { cases: meta.cases } : {}),
     ...(meta.thumbsAtuais ? { thumbsAtuais: meta.thumbsAtuais.map(String) } : {}),
     ...(meta.thumbTeste ? { thumbTeste: String(meta.thumbTeste) } : {}),

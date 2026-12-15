@@ -19,6 +19,20 @@ describe("propostas", () => {
     ]);
   });
 
+  it("aceita plano sob medida e permite indicá-lo pelo nome", () => {
+    const dir = mkdtempSync(join(tmpdir(), "prop-"));
+    const arq = join(dir, "x.md");
+    const cab = (extra: string) => `---\nslug: teste-sob\nnomeCliente: Canal\napelido: Ana\n${extra}---\n\nTexto.\n`;
+    writeFileSync(arq, cab("planoIndicado: jb\nplanoSobMedida:\n  nome: JB\n  itens: [30 thumbnails]\n  preco: 900\n"));
+    const { dados } = lerProposta(arq);
+    expect(dados.planoSobMedida).toMatchObject({ nome: "JB", preco: 900 });
+    expect(dados.planoIndicado).toBe("jb");
+    writeFileSync(arq, cab("planoIndicado: jb\n"));
+    expect(() => lerProposta(arq)).toThrow(/planoIndicado/);
+    writeFileSync(arq, cab("planoSobMedida:\n  nome: JB\n  itens: []\n  preco: 900\n"));
+    expect(() => lerProposta(arq)).toThrow(/planoSobMedida/);
+  });
+
   it("separa parágrafos por linha em branco", () => {
     expect(paragrafos("um\ncontinua\n\ndois\n")).toEqual(["um continua", "dois"]);
   });

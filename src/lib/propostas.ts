@@ -21,6 +21,8 @@ export type Plano = {
   preco: number;
   /** Desconto em reais no pagamento à vista (ex.: 10). */
   descontoAVista?: number;
+  /** Linha abaixo do preço (ex.: "R$ 30 por thumbnail · economize 33% em relação à avulsa"). */
+  nota?: string;
 };
 
 /** Grupo de thumbs da seção "Cases". `thumbs`: nomes dos arquivos em public/media/thumbs, sem o .webp. */
@@ -40,6 +42,8 @@ export type DadosProposta = {
   /** Parágrafos separados por linha em branco; aceita **negrito** e *itálico*. */
   texto: string;
   planos?: Plano[];
+  /** Plano montado para o ritmo do cliente: entra ao lado dos dois maiores planos do site (o menor sai). */
+  planoSobMedida?: Plano;
   cases?: Case[];
   /** Opcional: thumb que fiz de teste para o cliente e, se for refação, a original. */
   thumbTeste?: string;
