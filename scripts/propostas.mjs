@@ -28,6 +28,7 @@ export function imagensDaPasta(slug, raiz = MIDIA) {
   if (atuais.length) out.thumbsAtuais = atuais.map(url);
   if (achar("teste")) out.thumbTeste = url(achar("teste"));
   if (achar("teste-antes")) out.thumbTesteAntes = url(achar("teste-antes"));
+  if (achar("mockup")) out.mockupSite = url(achar("mockup"));
   return out;
 }
 
@@ -60,12 +61,32 @@ export function lerProposta(arquivo) {
   const sob = meta.planoSobMedida;
   if (sob != null && (!sob.nome || !Array.isArray(sob.itens) || !sob.itens.length || typeof sob.preco !== "number"))
     throw erro(`"planoSobMedida" precisa de nome, itens e preco (número).`);
-  const indicaveis = [...PLANOS, ...(sob ? [String(sob.nome).toLowerCase()] : [])];
+  const tipo = meta.tipo == null ? "thumbs" : String(meta.tipo).toLowerCase();
+  if (!["thumbs", "site"].includes(tipo)) throw erro(`"tipo" deve ser thumbs ou site.`);
+  const site = tipo === "site";
+  if (site && !meta.planos?.length) throw erro(`proposta de site precisa de "planos" (os pacotes, com nome, itens e preco).`);
+  const listaDe = (campo, ok, como) => {
+    const v = meta[campo];
+    if (v == null) return;
+    if (!site) throw erro(`"${campo}" só vale para propostas de site (tipo: site).`);
+    if (!Array.isArray(v) || !v.length || v.some((x) => !ok(x))) throw erro(`"${campo}" precisa ser uma lista ${como}.`);
+  };
+  const texto_ = (x) => typeof x === "string" && x.trim() !== "";
+  listaDe("prints", (x) => texto_(x?.imagem), "com imagem (arquivo da pasta do cliente) e legenda");
+  listaDe("diagnostico", (x) => texto_(x?.titulo) && Array.isArray(x.itens) && x.itens.length && x.itens.every((i) => texto_(i?.titulo)), "de grupos com titulo e itens (cada um com titulo)");
+  listaDe("custo", (x) => texto_(x?.titulo), "de itens com titulo e texto");
+  listaDe("escopo", (x) => texto_(x?.titulo), "de itens com titulo e texto");
+  listaDe("foraDoEscopo", texto_, "de frases");
+  listaDe("etapas", (x) => texto_(x?.titulo) && Array.isArray(x.itens), "de etapas com titulo, quando e itens");
+  listaDe("custosFixos", (x) => texto_(x?.item) && texto_(String(x?.valor ?? "")), "com item, valor e quem paga");
+  const indicaveis = [...(site ? meta.planos.map((p) => String(p.nome).toLowerCase()) : PLANOS), ...(sob ? [String(sob.nome).toLowerCase()] : [])];
   if (meta.planoIndicado != null && !indicaveis.includes(String(meta.planoIndicado).toLowerCase()))
     throw erro(`"planoIndicado" deve ser ${indicaveis.join(", ")}.`);
   const pasta = imagensDaPasta(String(meta.slug));
+  const midia = (arquivo) => (String(arquivo).startsWith("/") ? String(arquivo) : `/media/propostas/${meta.slug}/${arquivo}`);
   const dados = {
     ...pasta,
+    ...(site ? { tipo: "site" } : {}),
     nomeCliente: String(meta.nomeCliente),
     apelido: String(meta.apelido),
     ...(meta.fotoCliente ? { fotoCliente: String(meta.fotoCliente) } : {}),
@@ -79,6 +100,17 @@ export function lerProposta(arquivo) {
     ...(meta.thumbTesteAntes ? { thumbTesteAntes: String(meta.thumbTesteAntes) } : {}),
     ...(meta.planoIndicado ? { planoIndicado: String(meta.planoIndicado).toLowerCase() } : {}),
     ...(meta.motivoPlano ? { motivoPlano: String(meta.motivoPlano) } : {}),
+    ...(meta.prints ? { prints: meta.prints.map((p) => ({ src: midia(p.imagem), ...(p.legenda ? { legenda: String(p.legenda) } : {}) })) } : {}),
+    ...(meta.mockup ? { mockupSite: midia(meta.mockup) } : {}),
+    ...(meta.diagnostico ? { diagnostico: meta.diagnostico } : {}),
+    ...(meta.custo ? { custo: meta.custo } : {}),
+    ...(meta.escopo ? { escopo: meta.escopo } : {}),
+    ...(meta.foraDoEscopo ? { foraDoEscopo: meta.foraDoEscopo.map(String) } : {}),
+    ...(meta.prazo ? { prazo: String(meta.prazo) } : {}),
+    ...(meta.etapas ? { etapas: meta.etapas } : {}),
+    ...(meta.custosFixos ? { custosFixos: meta.custosFixos.map((c) => ({ ...c, valor: String(c.valor) })) } : {}),
+    ...(meta.pagamento ? { pagamento: String(meta.pagamento) } : {}),
+    ...(meta.projeto ? { projeto: String(meta.projeto) } : {}),
   };
   return { slug: String(meta.slug), senha: meta.senha ? String(meta.senha) : "", validade, dados };
 }

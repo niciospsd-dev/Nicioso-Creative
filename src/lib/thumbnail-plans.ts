@@ -13,6 +13,12 @@ export type ThumbnailPlan = {
   features: string[];
   highlight?: boolean;
   whatsappMessage: string;
+  /** Depois do preço (padrão "/mês"; vazio para pagamento único). */
+  unit?: string;
+  /** Valor cheio já formatado, mostrado riscado acima do preço (propostas). */
+  fullPrice?: string;
+  /** Texto do botão (padrão "Quero este plano"). */
+  cta?: string;
 };
 
 export const THUMBNAIL_PLANS: ThumbnailPlan[] = [

@@ -44,9 +44,10 @@ export function PlanCards({ plans }: { plans: ThumbnailPlan[] }) {
             )}
             <h3 className="font-display text-3xl font-bold uppercase tracking-wide"><T text={plan.name} /></h3>
             {!featured && <p className="mt-1 text-sm font-medium text-muted-foreground"><T text={plan.tagline} /></p>}
-            <p className={`flex items-baseline gap-1.5 ${featured ? "mt-7" : "mt-6"}`}>
+            {plan.fullPrice && <p className={`text-sm text-muted-foreground ${featured ? "mt-7" : "mt-6"}`}>Valor cheio <s>{plan.fullPrice}</s></p>}
+            <p className={`flex items-baseline gap-1.5 ${plan.fullPrice ? "mt-1" : featured ? "mt-7" : "mt-6"}`}>
               <span className="font-display text-5xl font-extrabold tracking-tight">{plan.price}</span>
-              <span className="text-muted-foreground"><T text="/mês" /></span>
+              {(plan.unit ?? "/mês") && <span className="text-muted-foreground"><T text={plan.unit ?? "/mês"} /></span>}
             </p>
             <p className="mt-2 min-h-[2.5rem] text-sm text-muted-foreground"><T text={plan.priceNote} /></p>
             <div className="mt-6 flex-1 border-t border-border pt-6">
@@ -63,7 +64,7 @@ export function PlanCards({ plans }: { plans: ThumbnailPlan[] }) {
               rel="noopener noreferrer"
               className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold transition-colors ${featured ? "bg-primary text-primary-foreground hover:bg-primary/90" : "border border-border hover:border-primary hover:bg-primary hover:text-primary-foreground"}`}
             >
-              <T text="Quero este plano" /><ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <T text={plan.cta ?? "Quero este plano"} /><ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </li>
         );

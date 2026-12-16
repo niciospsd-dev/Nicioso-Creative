@@ -33,6 +33,24 @@ describe("propostas", () => {
     expect(() => lerProposta(arq)).toThrow(/planoSobMedida/);
   });
 
+  it("lê a proposta de site da Maracayá", () => {
+    const p = lerProposta("propostas/maracaya-dez26.md");
+    expect(p.dados.tipo).toBe("site");
+    expect(p.dados.planos.map((x: { nome: string }) => x.nome)).toEqual(["Essencial", "Completo", "Manutenção"]);
+    expect(p.dados.planoIndicado).toBe("essencial");
+    expect(p.dados.prints[0].src).toBe("/media/propostas/maracaya-dez26/print-topo.webp");
+    expect(paragrafos(p.dados.texto)).toHaveLength(3);
+  });
+
+  it("recusa campos de site numa proposta de thumbs e site sem pacotes", () => {
+    const dir = mkdtempSync(join(tmpdir(), "prop-"));
+    const arq = join(dir, "x.md");
+    writeFileSync(arq, "---\nslug: teste-site\nnomeCliente: Loja\napelido: Ana\nforaDoEscopo: [Fotos]\n---\n\nTexto.\n");
+    expect(() => lerProposta(arq)).toThrow(/tipo: site/);
+    writeFileSync(arq, "---\nslug: teste-site\ntipo: site\nnomeCliente: Loja\napelido: Ana\n---\n\nTexto.\n");
+    expect(() => lerProposta(arq)).toThrow(/planos/);
+  });
+
   it("separa parágrafos por linha em branco", () => {
     expect(paragrafos("um\ncontinua\n\ndois\n")).toEqual(["um continua", "dois"]);
   });

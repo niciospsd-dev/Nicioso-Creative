@@ -23,7 +23,25 @@ export type Plano = {
   descontoAVista?: number;
   /** Linha abaixo do preço (ex.: "R$ 30 por thumbnail · economize 33% em relação à avulsa"). */
   nota?: string;
+  /** Propostas de site: valor cheio (aparece riscado, com o desconto ao lado). */
+  precoCheio?: number;
+  /** Nome do desconto (padrão "Desconto de amigo"). */
+  nomeDesconto?: string;
+  /** Depois do preço: "/mês" nas thumbs; nas propostas de site, vazio (pagamento único) salvo se escrito. */
+  unidade?: string;
 };
+
+/** Proposta de site: um print do site atual e o que ele mostra. */
+export type Print = { src: string; legenda?: string };
+
+/** Proposta de site: grupo de problemas do diagnóstico (ex.: "Faz perder pedido"). */
+export type GrupoDiagnostico = { titulo: string; itens: { titulo: string; texto?: string }[] };
+
+export type ItemSimples = { titulo: string; texto?: string };
+
+export type CustoFixo = { item: string; valor: string; quem?: string };
+
+export type Etapa = { titulo: string; quando?: string; itens: string[] };
 
 /** Grupo de thumbs da seção "Cases". `thumbs`: nomes dos arquivos em public/media/thumbs, sem o .webp. */
 export type Case = {
@@ -35,6 +53,8 @@ export type Case = {
 };
 
 export type DadosProposta = {
+  /** "thumbs" (padrão) ou "site". Muda as seções da página; o visual é o mesmo. */
+  tipo?: "thumbs" | "site";
   /** Nome do canal ou da marca, como aparece na proposta (ex.: "DUDAHRI"). */
   nomeCliente: string;
   apelido: string;
@@ -55,6 +75,24 @@ export type DadosProposta = {
   bannerCliente?: string;
   /** Opcional: thumbs atuais do canal do cliente (caminhos em /media/propostas/...). */
   thumbsAtuais?: string[];
+  /* ---- só nas propostas de site ---- */
+  /** Prints do site atual, com legenda. */
+  prints?: Print[];
+  /** Mockup do site novo (arquivo "mockup" na pasta do cliente). */
+  mockupSite?: string;
+  diagnostico?: GrupoDiagnostico[];
+  /** "O que isso custa ao negócio": até 3 itens. */
+  custo?: ItemSimples[];
+  escopo?: ItemSimples[];
+  foraDoEscopo?: string[];
+  /** Ex.: "2 semanas". */
+  prazo?: string;
+  etapas?: Etapa[];
+  custosFixos?: CustoFixo[];
+  /** Forma de pagamento, numa frase. */
+  pagamento?: string;
+  /** Slug de um projeto do portfólio (src/lib/projects.ts) feito para o mesmo cliente. */
+  projeto?: string;
 };
 
 /** Formato de /p-dados/<slug>.json, gerado por scripts/propostas.mjs. */
@@ -101,6 +139,31 @@ export const ETAPAS = [
   { titulo: "Gestão de marca", itens: ["Padronização por série", "Adaptação para Shorts e redes", "Suporte contínuo"] },
   { titulo: "Crescimento", itens: ["Análise de CTR e retenção", "Testes A/B recorrentes", "Otimização orientada a dados", "Evolução do visual do canal"] },
 ];
+
+/* ---------------------------------------------------------------- propostas de site */
+
+export const VANTAGENS_SITE = [
+  "Design com posicionamento estratégico",
+  "Comunicação ágil e fácil",
+  "Soluções criativas e “fora da caixa”",
+  "Site e identidade visual falando a mesma língua",
+  "Pensado para o celular, onde o cliente está",
+  "Constância e mais presença online",
+];
+
+export const OBJETIVO_SITE =
+  "Criar um site que **transforme visita em pedido**, passe **credibilidade** desde o primeiro clique e leve a **identidade da marca** para cada tela, do celular ao computador.";
+
+export const ETAPAS_SITE: Etapa[] = [
+  { titulo: "Briefing", itens: ["Conversa sobre o negócio", "Fotos, textos e acessos", "Áreas de entrega e horários"] },
+  { titulo: "Layout", itens: ["Estrutura das páginas", "Identidade aplicada", "Versão para celular"] },
+  { titulo: "Aprovação", itens: ["Apresentação do layout", "Uma rodada de ajustes", "Sinal verde"] },
+  { titulo: "Desenvolvimento", itens: ["Site no ar em teste", "Cardápio editável", "SEO local"] },
+  { titulo: "Publicação", itens: ["Ajustes finais", "Domínio apontado", "Site no ar"] },
+];
+
+/** Imagem da pasta do cliente: nome de arquivo vira /media/propostas/<slug>/<arquivo>; caminho com "/" fica como está. */
+export const midiaProposta = (slug: string, arquivo: string) => (arquivo.startsWith("/") ? arquivo : `/media/propostas/${slug}/${arquivo}`);
 
 /** Cases padrão (canais de League of Legends primeiro). A primeira thumb de cada grupo sai em destaque. */
 export const CASES_PADRAO: Case[] = [
