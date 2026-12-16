@@ -3,14 +3,14 @@ slug: maracaya-dez26
 # Proposta de site (não de thumbs): muda as seções da página, o visual é o mesmo.
 tipo: site
 nomeCliente: Maracayá
-apelido: Maracayá
+apelido: Álvaro
 validade: 2026-12-31
 prazo: 2 semanas
 # Projeto do portfólio feito para o mesmo cliente (aparece como "A marca eu já conheço").
 projeto: maracaya
 planoIndicado: essencial
-motivoPlano: O Essencial resolve tudo o que hoje faz perder pedido e passa cara de abandonado. Os extras do Completo podem entrar depois, sem refazer nada.
-pagamento: 50% na aprovação da proposta e 50% na publicação do site, via Pix.
+motivoPlano: Vai de Essencial. Ele resolve tudo o que hoje faz você perder pedido. Os extras do Completo dá pra colocar depois, sem refazer nada.
+pagamento: Metade pra começar e metade quando o site for ao ar, no Pix.
 planos:
   - nome: Essencial
     tagline: Resolve o que trava o pedido
@@ -71,11 +71,11 @@ diagnostico:
         texto: Texto em inglês e português misturados, “rugido de leão” e fotos de banco no meio das fotos reais.
 custo:
   - titulo: Pedido perdido
-    texto: Quem clica em “Fazer pedido” e não chega a lugar nenhum fecha a aba e pede em outro lugar.
+    texto: O cliente clica em “Fazer pedido”, nada acontece, ele fecha a aba e pede no concorrente.
   - titulo: Taxa em todo pedido
-    texto: Sem um caminho claro para o WhatsApp, quase tudo passa pelo iFood, e a comissão sai do lucro.
+    texto: Sem caminho claro pro WhatsApp, quase tudo passa pelo iFood. E a comissão sai do seu bolso.
   - titulo: Desconfiança
-    texto: Texto em latim e telefone falso fazem o cliente duvidar antes mesmo de provar o burger.
+    texto: Texto em latim e telefone falso fazem o cliente desconfiar antes de provar o burger.
 escopo:
   - titulo: Botão de pedido fixo
     texto: WhatsApp com mensagem pronta e iFood como alternativa, sempre à vista no celular.
@@ -123,8 +123,8 @@ custosFixos:
     quem: Maracayá, direto no provedor
 ---
 
-A Maracayá já tem o mais difícil: ***burger bom e marca forte***. O cardápio é curto e bem amarrado (Ferinha, Fera, Selvagem e Maracayá), o Gato dá voz à marca e a identidade nova já está nas embalagens e nas redes.
+Álvaro, a Maracayá já tem o mais difícil: ***burger bom e marca forte***. Cardápio enxuto, o Gato com voz própria e a identidade nova rodando nas embalagens e nas redes.
 
-O site é que ficou para trás. Os botões de pedido **não levam a lugar nenhum**, o WhatsApp está escondido e ainda há depoimentos de modelo e telefone de exemplo. Quem chega pelo Google ou pelo Instagram trava antes de pedir, ou vai para o iFood, e a comissão sai do lucro.
+O site é que não acompanha. Os botões de pedido **não levam a lugar nenhum**, o WhatsApp está escondido e ainda tem depoimento de modelo e telefone falso. Na prática, quem chega trava ou vai pro iFood, e você paga a comissão.
 
-Esta proposta é **um site que vende tanto quanto o burger**: pedido no WhatsApp a dois toques no celular, cardápio de verdade, a história do Gato e a identidade do rebranding em cada tela.
+A proposta é simples: **um site que vende**. Pedido no WhatsApp em dois toques, cardápio de verdade e a cara da Maracayá em cada tela. Em 2 semanas, no ar.
