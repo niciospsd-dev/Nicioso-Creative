@@ -16,13 +16,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nicioso · Designer e jornalista" },
+      { title: "Nicioso · Designer Gráfico e Jornalista" },
       {
         name: "description",
         content:
           "Portfólio de Vinicios “Nicioso”: logo design, branding, social media e thumbnails para esportes e eSports. Seu próximo projeto começa aqui.",
       },
-      { property: "og:title", content: "Nicioso · Designer e jornalista" },
+      { property: "og:title", content: "Nicioso · Designer Gráfico e Jornalista" },
       {
         property: "og:description",
         content:
