@@ -79,14 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nicioso — Design Gráfico & Direção de Arte" },
+      { title: "Nicioso · Designer e jornalista" },
       {
         name: "description",
         content:
           "Portfólio de Vinicios “Nicioso”: logo design, branding, social media e thumbnails para esportes e eSports. Seu próximo projeto começa aqui.",
       },
       { name: "author", content: "Vinicios Nicioso" },
-      { property: "og:title", content: "Nicioso — Design Gráfico & Direção de Arte" },
+      { property: "og:title", content: "Nicioso · Designer e jornalista" },
       {
         property: "og:description",
         content:
