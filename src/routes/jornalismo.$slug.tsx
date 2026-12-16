@@ -14,7 +14,7 @@ export const Route = createFileRoute("/jornalismo/$slug")({
   },
   head: ({ loaderData }) => {
     const a = loaderData?.article;
-    const title = a ? `${a.title} — Nicioso` : "Texto não encontrado — Nicioso";
+    const title = a ? `${a.title} · Nicioso` : "Texto não encontrado · Nicioso";
     return {
       meta: [
         { title },

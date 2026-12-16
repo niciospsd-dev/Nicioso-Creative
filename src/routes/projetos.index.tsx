@@ -8,9 +8,9 @@ import { PROJECT_CATEGORIES, projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/projetos/")({
   head: () => ({ meta: [
-    { title: "Projetos | Nicioso" },
+    { title: "Projetos · Nicioso" },
     { name: "description", content: "Projetos de Nicioso: thumbnails, direção de arte, logos e social media esportivo." },
-    { property: "og:title", content: "Projetos — Nicioso" },
+    { property: "og:title", content: "Projetos · Nicioso" },
     { property: "og:type", content: "website" },
   ] }),
   component: ProjectsPage,

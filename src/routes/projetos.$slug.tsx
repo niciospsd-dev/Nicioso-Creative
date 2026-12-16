@@ -14,7 +14,7 @@ export const Route = createFileRoute("/projetos/$slug")({
   },
   head: ({ loaderData }) => {
     const p = loaderData?.project;
-    const title = p ? `${p.title} | Nicioso` : "Projeto não encontrado — Nicioso";
+    const title = p ? `${p.title} · Nicioso` : "Projeto não encontrado · Nicioso";
     return { meta: [
       { title },
       { name: "description", content: p?.summary ?? "Projeto de Nicioso." },

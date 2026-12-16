@@ -14,9 +14,9 @@ export const Route = createFileRoute("/thumbnails")({
   validateSearch: (search: Record<string, unknown>): { criador?: string } =>
     typeof search["criador"] === "string" && search["criador"] ? { criador: search["criador"] } : {},
   head: () => ({ meta: [
-    { title: "Thumbnails | Nicioso" },
+    { title: "Thumbnails · Nicioso" },
     { name: "description", content: "Thumbnails com personalidade para streamers e criadores que levam seu conteúdo a sério." },
-    { property: "og:title", content: "Thumbnails — Nicioso" },
+    { property: "og:title", content: "Thumbnails · Nicioso" },
     { property: "og:description", content: "O vídeo ainda nem começou. A primeira impressão, sim." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),

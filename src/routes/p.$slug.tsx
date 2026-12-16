@@ -53,7 +53,7 @@ export const Route = createFileRoute("/p/$slug")({
     if (arquivo.slug !== params.slug) throw notFound();
     return arquivo;
   },
-  head: () => ({ meta: [{ title: "Proposta Comercial | Nicioso" }, { name: "robots", content: "noindex, nofollow" }] }),
+  head: () => ({ meta: [{ title: "Proposta · Nicioso" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: PropostaPage,
 });
 

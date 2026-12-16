@@ -12,7 +12,7 @@ export const Route = createFileRoute("/logos/$slug")({
   },
   head: ({ loaderData }) => {
     const project = loaderData?.project;
-    const title = project ? `${project.name} — Logo Design | Nicioso` : "Projeto indisponível — Nicioso";
+    const title = project ? `${project.name} · Logo Design · Nicioso` : "Projeto indisponível · Nicioso";
     const description = project?.summary ?? "Projeto de identidade visual de Nicioso. Imagens e história em breve.";
     return { meta: [
       { title }, { name: "description", content: description },

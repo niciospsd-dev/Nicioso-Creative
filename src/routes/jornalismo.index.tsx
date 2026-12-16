@@ -10,9 +10,9 @@ import { ARTICLES_EN } from "@/lib/articles-en";
 export const Route = createFileRoute("/jornalismo/")({
   head: () => ({
     meta: [
-      { title: "N.ot.icioso — Jornalismo de Nicioso" },
+      { title: "N.ot.icioso · Jornalismo de Nicioso" },
       { name: "description", content: "Reportagens e textos jornalísticos de Vinicios “Nicioso”, jornalista formado pela UnB." },
-      { property: "og:title", content: "N.ot.icioso — Jornalismo de Nicioso" },
+      { property: "og:title", content: "N.ot.icioso · Jornalismo de Nicioso" },
       { property: "og:description", content: "Reportagens e textos jornalísticos de Vinicios “Nicioso”." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
