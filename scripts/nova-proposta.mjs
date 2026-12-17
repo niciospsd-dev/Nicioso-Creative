@@ -51,6 +51,8 @@ validade: ${validade}
 # Plano indicado (ouro, diamante ou desafiante) e o motivo, numa frase.
 planoIndicado: diamante
 motivoPlano: Pelo seu ritmo de X vídeos por mês, o Diamante cobre todos os vídeos com folga.
+# Idioma da página: pt (padrão) ou en (cliente de fora do Brasil).
+# idioma: en
 # Opcional: senha simples para abrir a proposta.
 # senha: troque-esta-senha
 #

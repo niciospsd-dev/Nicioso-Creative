@@ -58,6 +58,8 @@ export type DadosProposta = {
   /** Nome do canal ou da marca, como aparece na proposta (ex.: "DUDAHRI"). */
   nomeCliente: string;
   apelido: string;
+  /** Idioma da página: "pt" (padrão) ou "en". */
+  idioma?: "pt" | "en";
   fotoCliente?: string;
   /** Parágrafos separados por linha em branco; aceita **negrito** e *itálico*. */
   texto: string;
@@ -102,6 +104,8 @@ export type ArquivoProposta = {
   /** Último dia válido, AAAA-MM-DD (horário de Brasília). */
   validade?: string;
   expirada?: boolean;
+  /** Repete o idioma fora dos dados, para as telas de senha e de proposta vencida. */
+  idioma?: "pt" | "en";
 } & (
   | { protegida: false; dados?: DadosProposta }
   | { protegida: true; cifra?: { salt: string; iv: string; data: string; iteracoes: number } }
@@ -138,6 +142,32 @@ export const ETAPAS = [
   { titulo: "Criação", itens: ["Briefing por vídeo", "Composição e tratamento", "Texto de impacto", "Variações para teste A/B"] },
   { titulo: "Gestão de marca", itens: ["Padronização por série", "Adaptação para Shorts e redes", "Suporte contínuo"] },
   { titulo: "Crescimento", itens: ["Análise de CTR e retenção", "Testes A/B recorrentes", "Otimização orientada a dados", "Evolução do visual do canal"] },
+];
+
+/* Versões em inglês (propostas com `idioma: en`). */
+export const VANTAGENS_EN = [
+  "Strategically positioned design",
+  "Fast, easy communication",
+  "Creative, out-of-the-box solutions",
+  "Real experience in the gaming world",
+  "A more attractive, authentic profile",
+  "Consistency and a stronger online presence",
+];
+
+export const CITACAO_EN = {
+  texto: "Design is the first stage of the love affair between *your audience and your brand*",
+  autora: "Flávia Barbieri",
+};
+
+export const OBJETIVO_EN =
+  "Create thumbnails that **stand out in the feed, raise the click-through rate** (CTR) and strengthen the **channel's visual identity**, so every video gets its idea across in seconds and draws the right audience.";
+
+export const ETAPAS_EN: Etapa[] = [
+  { titulo: "Strategy", itens: ["Review of the current channel", "Niche and competitor research", "Reference gathering", "CTR goals"] },
+  { titulo: "Direction", itens: ["Visual concept for the channel", "Palette and typography", "Framing standard", "Tone of the hooks"] },
+  { titulo: "Creation", itens: ["Brief for each video", "Composition and retouching", "High-impact text", "Variations for A/B testing"] },
+  { titulo: "Brand management", itens: ["Consistency across series", "Versions for Shorts and socials", "Ongoing support"] },
+  { titulo: "Growth", itens: ["CTR and retention review", "Regular A/B tests", "Data-driven optimization", "Evolving the channel's look"] },
 ];
 
 /* ---------------------------------------------------------------- propostas de site */

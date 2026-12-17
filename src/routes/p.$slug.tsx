@@ -3,7 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Clock, Play, Sparkles, Check, Compass, Instagram, Layers, Lock, Mail, MessageCircle, Palette, PenTool, TrendingUp, Code2, Rocket, ThumbsUp, Minus, Wallet } from "lucide-react";
 import logoAsset from "@/assets/nicioso-logo.png.asset.json";
 import { Asterisk } from "@/components/asterisk";
-import { FixedLanguage } from "@/components/language-provider";
+import { FixedLanguage, useLanguage } from "@/components/language-provider";
 import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
 import { Stat } from "@/components/views-counter";
@@ -18,17 +18,21 @@ import {
   brl,
   CASES_PADRAO,
   CITACAO,
+  CITACAO_EN,
   CONTATO,
   ETAPAS,
+  ETAPAS_EN,
   ETAPAS_SITE,
   expirou,
   OBJETIVO,
+  OBJETIVO_EN,
   OBJETIVO_SITE,
   paragrafos,
   SLUG_VALIDO,
   thumbUrl,
   trechos,
   VANTAGENS,
+  VANTAGENS_EN,
   VANTAGENS_SITE,
   type ArquivoProposta,
   type Case,
@@ -41,7 +45,7 @@ import {
  * Proposta comercial em link não listado. Nenhum link do site aponta para cá, e os dados vêm de
  * /p-dados/<slug>.json (gerado de /propostas). O .htaccess serve /_shell.html nestes endereços.
  * Visual: as mesmas peças do site (menu, topo, faixa, trajetória, thumbs, planos e rodapé), só com
- * o conteúdo da proposta. Sempre em português.
+ * o conteúdo da proposta. Em português ou, com `idioma: en`, em inglês.
  */
 export const Route = createFileRoute("/p/$slug")({
   ssr: false,
@@ -62,9 +66,22 @@ function PropostaPage() {
   const [dados, setDados] = useState<DadosProposta | null>(arquivo.protegida ? null : arquivo.dados ?? null);
   const vencida = !!arquivo.expirada || expirou(arquivo.validade);
 
-  if (vencida || (!arquivo.protegida && !dados)) return <Tela><Expirada /></Tela>;
-  if (!dados) return arquivo.protegida && arquivo.cifra ? <Tela><Senha slug={arquivo.slug} cifra={arquivo.cifra} onAbrir={setDados} /></Tela> : <Tela><Expirada /></Tela>;
-  return <FixedLanguage language="pt"><Proposta dados={dados} validade={arquivo.validade} /></FixedLanguage>;
+  const idioma = dados?.idioma ?? arquivo.idioma ?? "pt";
+  let conteudo: ReactNode;
+  if (vencida || (!arquivo.protegida && !dados)) conteudo = <Tela><Expirada /></Tela>;
+  else if (!dados) conteudo = arquivo.protegida && arquivo.cifra ? <Tela><Senha slug={arquivo.slug} cifra={arquivo.cifra} onAbrir={setDados} /></Tela> : <Tela><Expirada /></Tela>;
+  else conteudo = <Proposta dados={dados} validade={arquivo.validade} />;
+  useEffect(() => {
+    document.documentElement.lang = idioma === "en" ? "en" : "pt-BR";
+  }, [idioma]);
+  return <FixedLanguage language={idioma}>{conteudo}</FixedLanguage>;
+}
+
+/** Texto da proposta no idioma dela: `tr("português", "English")`. */
+function useTr() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  return { en, tr: (pt: string, ing: string) => (en ? ing : pt) };
 }
 
 /* ----------------------------------------------------------------- peças comuns */
@@ -99,11 +116,12 @@ function Tela({ children }: { children: ReactNode }) {
 }
 
 function Expirada() {
+  const { tr } = useTr();
   return (
     <>
       <Logo className="mx-auto h-7 w-auto" />
-      <Titulo as="h1" className="mt-8 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" forte="Esta proposta" destaque="expirou" />
-      <p className="mt-4 text-lg text-muted-foreground">Fale comigo para uma nova.</p>
+      <Titulo as="h1" className="mt-8 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" forte={tr("Esta proposta", "This proposal")} destaque={tr("expirou", "has expired")} />
+      <p className="mt-4 text-lg text-muted-foreground">{tr("Fale comigo para uma nova.", "Get in touch for a new one.")}</p>
       <div className="mt-8 flex flex-col gap-3">
         <a href={CONTATO.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-primary-foreground transition-colors hover:bg-primary/90"><MessageCircle className="h-5 w-5" aria-hidden />WhatsApp</a>
         <a href={`mailto:${CONTATO.email}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 font-bold transition-colors hover:border-primary hover:text-primary"><Mail className="h-5 w-5" aria-hidden />{CONTATO.email}</a>
@@ -121,6 +139,7 @@ const lembrar = {
 function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extract<ArquivoProposta, { protegida: true }>["cifra"]>; onAbrir: (d: DadosProposta) => void }) {
   const [senha, setSenha] = useState("");
   const [estado, setEstado] = useState<"livre" | "abrindo" | "erro">("livre");
+  const { tr } = useTr();
 
   // Mesma aba: não pede a senha de novo ao recarregar.
   useEffect(() => {
@@ -144,10 +163,10 @@ function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extr
     <>
       <Logo className="mx-auto h-7 w-auto" />
       <span className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Lock className="h-6 w-6" aria-hidden /></span>
-      <Titulo as="h1" className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" forte="Proposta" destaque="protegida" />
-      <p className="mt-3 text-muted-foreground">Digite a senha que você recebeu junto com o link.</p>
+      <Titulo as="h1" className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" forte={tr("Proposta", "Protected")} destaque={tr("protegida", "proposal")} />
+      <p className="mt-3 text-muted-foreground">{tr("Digite a senha que você recebeu junto com o link.", "Enter the password you received with the link.")}</p>
       <form onSubmit={enviar} className="mt-8 flex flex-col gap-3 text-left">
-        <label htmlFor="senha" className="text-sm font-bold">Senha</label>
+        <label htmlFor="senha" className="text-sm font-bold">{tr("Senha", "Password")}</label>
         <input
           id="senha"
           type="password"
@@ -159,9 +178,9 @@ function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extr
           aria-describedby={estado === "erro" ? "senha-erro" : undefined}
           className="w-full rounded-lg border border-input bg-card px-4 py-3 text-lg text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
         />
-        {estado === "erro" && <p id="senha-erro" role="alert" className="text-sm font-bold text-destructive">Senha incorreta. Confira e tente de novo.</p>}
+        {estado === "erro" && <p id="senha-erro" role="alert" className="text-sm font-bold text-destructive">{tr("Senha incorreta. Confira e tente de novo.", "Wrong password. Check it and try again.")}</p>}
         <button type="submit" disabled={!senha.trim() || estado === "abrindo"} className="mt-2 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60">
-          {estado === "abrindo" ? "Abrindo…" : "Abrir proposta"}
+          {estado === "abrindo" ? tr("Abrindo…", "Opening…") : tr("Abrir proposta", "Open proposal")}
         </button>
       </form>
     </>
@@ -172,9 +191,10 @@ function Senha({ slug, cifra, onAbrir }: { slug: string; cifra: NonNullable<Extr
 
 /** Título da aba: o nome do cliente; quando a pessoa troca de aba, alterna duas mensagens chamando de volta. */
 function useAbaDaProposta(apelido: string) {
+  const { en } = useTr();
   useEffect(() => {
-    const normal = `Proposta para ${apelido} · Nicioso`;
-    const fora = [`👀 ${apelido}, volta aqui!`, "Sua proposta está esperando ✱"];
+    const normal = en ? `Proposal for ${apelido} · Nicioso` : `Proposta para ${apelido} · Nicioso`;
+    const fora = en ? [`👀 ${apelido}, come back!`, "Your proposal is waiting ✱"] : [`👀 ${apelido}, volta aqui!`, "Sua proposta está esperando ✱"];
     let timer = 0;
     let i = 0;
     document.title = normal;
@@ -193,7 +213,7 @@ function useAbaDaProposta(apelido: string) {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", trocar);
     };
-  }, [apelido]);
+  }, [apelido, en]);
 }
 
 /** Título no padrão do site: parte forte com o peso que reage ao cursor + destaque em serifada itálica verde. */
@@ -211,9 +231,11 @@ const reais = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: Number.isInteger(v) ? 0 : 2 });
 
 const dataBR = (iso: string) => iso.split("-").reverse().join("/");
+/** "January 1, 2027" */
+const dataEN = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 /** Converte os planos da proposta para o formato dos cards da página de thumbs. */
-function paraCards(planos: Plano[]): ThumbnailPlan[] {
+function paraCards(planos: Plano[], en = false): ThumbnailPlan[] {
   const algumDestaque = planos.some((p) => p.destaque);
   return planos.map((p, i) => {
     const destaque = algumDestaque ? !!p.destaque : planos.length === 3 && i === 1;
@@ -230,31 +252,34 @@ function paraCards(planos: Plano[]): ThumbnailPlan[] {
       ...(p.inclui ? { includes: p.inclui } : {}),
       features: p.itens,
       highlight: destaque,
-      whatsappMessage: `Olá, Nicioso! Quero fechar o plano ${p.nome} da proposta.`,
+      whatsappMessage: en ? `Hi, Nicioso! I'd like to go with the ${p.nome} plan from the proposal.` : `Olá, Nicioso! Quero fechar o plano ${p.nome} da proposta.`,
     };
   });
 }
 
 const INDICADO = "Indicado para você";
+const INDICADO_EN = "Recommended for you";
+const ehIndicado = (p: ThumbnailPlan) => !!p.highlight && (p.tagline === INDICADO || p.tagline === INDICADO_EN);
 
 /** Marca o plano indicado para o cliente (borda verde e etiqueta); sem indicação, fica o destaque padrão. */
-function indicar(planos: ThumbnailPlan[], id: string | undefined): ThumbnailPlan[] {
+function indicar(planos: ThumbnailPlan[], id: string | undefined, rotulo = INDICADO): ThumbnailPlan[] {
   if (!id) return planos;
   const alvo = id.toLowerCase();
   if (!planos.some((p) => p.id === alvo || p.name.toLowerCase() === alvo)) return planos;
   return planos.map((p) => {
     const sim = p.id === alvo || p.name.toLowerCase() === alvo;
-    return { ...p, highlight: sim, ...(sim ? { tagline: INDICADO } : {}) };
+    return { ...p, highlight: sim, ...(sim ? { tagline: rotulo } : {}) };
   });
 }
 
 /** A thumb feita de teste para o cliente, logo depois do topo. Com a original, vira antes e depois. */
 function ThumbTeste({ dados }: { dados: DadosProposta }) {
+  const { tr } = useTr();
   if (!dados.thumbTeste) return null;
   const depois = (
     <img
       src={thumbUrl(dados.thumbTeste)}
-      alt={`Thumbnail feita para ${dados.nomeCliente}`}
+      alt={tr(`Thumbnail feita para ${dados.nomeCliente}`, `Thumbnail made for ${dados.nomeCliente}`)}
       width={1280}
       height={720}
       className="aspect-video w-full rounded-2xl border border-primary/60 object-cover shadow-[0_0_80px_-24px] shadow-primary/60"
@@ -264,19 +289,19 @@ function ThumbTeste({ dados }: { dados: DadosProposta }) {
     <section id="sua-thumb" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <Titulo forte="Fiz uma thumb" destaque="para você" />
+          <Titulo forte={tr("Fiz uma thumb", "I made a thumbnail")} destaque={tr("para você", "for you")} />
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Feita para o canal <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>, para você ver na prática como ele pode ficar.
+            {tr("Feita para o canal", "Made for")} <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>{tr(", para você ver na prática como ele pode ficar.", ", so you can see in practice how your channel could look.")}
           </p>
         </div>
         {dados.thumbTesteAntes ? (
           <div className="grid items-end gap-6 md:grid-cols-[1fr_1.6fr] print:grid-cols-[1fr_1.6fr]">
             <figure>
-              <figcaption className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Antes</figcaption>
-              <img src={thumbUrl(dados.thumbTesteAntes)} alt={`Thumbnail original de ${dados.nomeCliente}`} width={1280} height={720} className="aspect-video w-full rounded-2xl border border-border object-cover" />
+              <figcaption className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{tr("Antes", "Before")}</figcaption>
+              <img src={thumbUrl(dados.thumbTesteAntes)} alt={tr(`Thumbnail original de ${dados.nomeCliente}`, `Original thumbnail by ${dados.nomeCliente}`)} width={1280} height={720} className="aspect-video w-full rounded-2xl border border-border object-cover" />
             </figure>
             <figure>
-              <figcaption className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Depois</figcaption>
+              <figcaption className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{tr("Depois", "After")}</figcaption>
               {depois}
             </figure>
           </div>
@@ -295,7 +320,15 @@ const LINKS = [
   { key: "sobre", href: "#sobre", label: "Sobre mim" },
 ];
 
+const LINKS_EN = [
+  { key: "proposta", href: "#proposta", label: "Proposal" },
+  { key: "cases", href: "#cases", label: "Work" },
+  { key: "planos", href: "#planos", label: "Plans" },
+  { key: "sobre", href: "#sobre", label: "About me" },
+];
+
 const FAIXA = ["Thumbnails", "Identidade visual", "Taxa de cliques", "Games & eSports"];
+const FAIXA_EN = ["Thumbnails", "Visual identity", "Click-through rate", "Games & eSports"];
 
 const ICONES_ETAPAS = [Compass, Palette, PenTool, Layers, TrendingUp];
 
@@ -304,33 +337,36 @@ function Proposta({ dados, validade }: { dados: DadosProposta; validade?: string
 }
 
 function PropostaThumbs({ dados, validade }: { dados: DadosProposta; validade?: string | undefined }) {
+  const { en, tr } = useTr();
+  const data = (iso: string) => (en ? dataEN(iso) : dataBR(iso));
   useRevealOnScroll();
   useAbaDaProposta(dados.apelido);
   // Os mesmos planos da página de thumbs; `planos` no arquivo da proposta substitui só para aquele cliente.
   // Plano sob medida: fica ao lado dos dois maiores planos do site.
   const base = dados.planos?.length ? paraCards(dados.planos) : THUMBNAIL_PLANS;
-  const lista = dados.planoSobMedida ? [...base.slice(-2).map((p) => ({ ...p, highlight: false })), ...paraCards([dados.planoSobMedida])] : base;
-  const planos = indicar(lista, dados.planoIndicado);
+  const lista = dados.planoSobMedida ? [...base.slice(-2).map((p) => ({ ...p, highlight: false })), ...paraCards([dados.planoSobMedida], en)] : base;
+  const planos = indicar(lista, dados.planoIndicado, en ? INDICADO_EN : INDICADO);
+  const links = en ? LINKS_EN : LINKS;
 
   return (
     <div className="pp min-h-screen bg-background font-sans text-foreground">
       <Navbar
-        links={dados.thumbTeste ? [{ key: "thumb", href: "#sua-thumb", label: "Sua thumb" }, ...LINKS] : LINKS}
+        links={dados.thumbTeste ? [{ key: "thumb", href: "#sua-thumb", label: tr("Sua thumb", "Your thumbnail") }, ...links] : links}
         logoHref="#topo"
         showLanguage={false}
       />
       <main>
         <div className="pp-secao">
           <Hero
-            title={["Uma proposta", "feita para", `${dados.apelido}.`]}
-            intro={<>Thumbnails para o canal <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>: o que eu proponho, como vamos trabalhar e quanto custa.</>}
+            title={[tr("Uma proposta", "A proposal"), tr("feita para", "made for"), `${dados.apelido}.`]}
+            intro={<>{tr("Thumbnails para o canal", "Thumbnails for")} <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong>{tr(": o que eu proponho, como vamos trabalhar e quanto custa.", ": what I propose, how we'll work together and what it costs.")}</>}
             actions={
               <>
                 <Button asChild className="h-auto rounded-full px-6 py-3 font-bold">
-                  <a href="#planos">Ver planos<ArrowDown className="h-4 w-4" /></a>
+                  <a href="#planos">{tr("Ver planos", "See plans")}<ArrowDown className="h-4 w-4" /></a>
                 </Button>
                 <a href="#cases" className="pp-noprint group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
-                  Ver thumbs<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                  {tr("Ver thumbs", "See thumbnails")}<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                 </a>
               </>
             }
@@ -338,16 +374,18 @@ function PropostaThumbs({ dados, validade }: { dados: DadosProposta; validade?: 
             mobileFloaters={false}
             footnote={
               <>
-              <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4" role="img" aria-label={`${compactViews(THUMBNAIL_STATS.views, "pt")} de visualizações e ${compactLikes(THUMBNAIL_STATS.likes)} curtidas em ${THUMBNAIL_STATS.videos} vídeos com minhas thumbnails`}>
-                <Stat value={compactViews(THUMBNAIL_STATS.views, "pt")} label="Visualizações" size="text-4xl sm:text-5xl" />
+              <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4" role="img" aria-label={en
+                ? `${compactViews(THUMBNAIL_STATS.views, "en")} views and ${compactLikes(THUMBNAIL_STATS.likes)} likes across ${THUMBNAIL_STATS.videos} videos with my thumbnails`
+                : `${compactViews(THUMBNAIL_STATS.views, "pt")} de visualizações e ${compactLikes(THUMBNAIL_STATS.likes)} curtidas em ${THUMBNAIL_STATS.videos} vídeos com minhas thumbnails`}>
+                <Stat value={compactViews(THUMBNAIL_STATS.views, en ? "en" : "pt")} label="Visualizações" size="text-4xl sm:text-5xl" />
                 <Stat value={compactLikes(THUMBNAIL_STATS.likes)} label="Curtidas" size="text-4xl sm:text-5xl" />
                 <Stat value={String(THUMBNAIL_STATS.videos)} label="Vídeos" size="text-4xl sm:text-5xl" />
               </div>
               <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                <span>Proposta para <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong></span>
+                <span>{tr("Proposta para", "Proposal for")} <strong className="font-semibold text-foreground">{dados.nomeCliente}</strong></span>
                 {validade && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                    <Clock aria-hidden className="h-3.5 w-3.5" />Válida até {dataBR(validade)}
+                    <Clock aria-hidden className="h-3.5 w-3.5" />{tr("Válida até", "Valid until")} {data(validade)}
                   </span>
                 )}
               </p>
@@ -355,11 +393,11 @@ function PropostaThumbs({ dados, validade }: { dados: DadosProposta; validade?: 
             }
           />
         </div>
-        <div className="pp-noprint"><StatsMarquee items={FAIXA} /></div>
+        <div className="pp-noprint"><StatsMarquee items={en ? FAIXA_EN : FAIXA} /></div>
         {/* Ordem: o cliente primeiro (diagnóstico e plano), depois a prova (thumbs), o preço e só então quem sou eu. */}
         <ThumbTeste dados={dados} />
-        <PorQue dados={dados} />
-        <Etapas />
+        <PorQue dados={dados} vantagens={en ? VANTAGENS_EN : VANTAGENS} />
+        <Etapas objetivo={en ? OBJETIVO_EN : OBJETIVO} etapas={en ? ETAPAS_EN : ETAPAS} />
         <Cases cases={dados.cases?.length ? dados.cases : CASES_PADRAO} />
         <Planos planos={planos} motivo={dados.motivoPlano} />
         <div className="pp-secao pp-compacto border-t border-border"><AboutSection compact portrait animatedTitle /></div>
@@ -385,12 +423,14 @@ function Corpo({ md }: { md: string }) {
 
 /** Mesmo arranjo de "Minha trajetória": título à esquerda, texto à direita e, abaixo, os detalhes. */
 function PorQue({ dados, vantagens = VANTAGENS, extra }: { dados: DadosProposta; vantagens?: string[]; extra?: ReactNode }) {
+  const { en, tr } = useTr();
+  const citacao = en ? CITACAO_EN : CITACAO;
   const [primeiro, ...resto] = paragrafos(dados.texto);
   return (
     <section id="proposta" className="pp-secao scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20 print:grid-cols-[1fr_1.15fr]">
-          <Titulo className="font-display text-4xl font-black leading-tight sm:text-5xl" forte={`${dados.apelido}, por que essa proposta`} destaque="é para você?" />
+          <Titulo className="font-display text-4xl font-black leading-tight sm:text-5xl" forte={tr(`${dados.apelido}, por que essa proposta`, `${dados.apelido}, why this proposal`)} destaque={tr("é para você?", "is for you")} />
           <div className="max-w-xl">
             {primeiro && <p className="text-lg leading-relaxed"><Corpo md={primeiro} /></p>}
             {resto.map((p, i) => <p key={i} className="mt-5 leading-relaxed text-muted-foreground"><Corpo md={p} /></p>)}
@@ -398,10 +438,10 @@ function PorQue({ dados, vantagens = VANTAGENS, extra }: { dados: DadosProposta;
         </div>
         {dados.thumbsAtuais?.length ? (
           <div className="mb-12 border-t border-border pt-10">
-            <Titulo as="h3" className="mb-6 font-display text-2xl font-bold" forte="Como o canal" destaque="está hoje" />
+            <Titulo as="h3" className="mb-6 font-display text-2xl font-bold" forte={tr("Como o canal", "Your channel")} destaque={tr("está hoje", "today")} />
             <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4 print:grid-cols-3">
               {dados.thumbsAtuais.slice(0, 3).map((t) => (
-                <li key={t}><img src={thumbUrl(t)} alt={`Thumbnail atual — ${dados.nomeCliente}`} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
+                <li key={t}><img src={thumbUrl(t)} alt={tr(`Thumbnail atual de ${dados.nomeCliente}`, `Current thumbnail by ${dados.nomeCliente}`)} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
               ))}
             </ul>
           </div>
@@ -409,7 +449,7 @@ function PorQue({ dados, vantagens = VANTAGENS, extra }: { dados: DadosProposta;
         {extra}
         <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20 print:grid-cols-[1.2fr_1fr]">
           <div>
-            <Titulo as="h3" className="mb-6 font-display text-2xl font-bold" forte="Vantagens de" destaque="trabalhar comigo" />
+            <Titulo as="h3" className="mb-6 font-display text-2xl font-bold" forte={tr("Vantagens de", "Why work")} destaque={tr("trabalhar comigo", "with me")} />
             <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 print:grid-cols-2">
               {vantagens.map((v) => (
                 <li key={v} className="flex gap-3 text-sm leading-snug"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{v}</li>
@@ -420,10 +460,10 @@ function PorQue({ dados, vantagens = VANTAGENS, extra }: { dados: DadosProposta;
             <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 h-12 w-12 text-primary"><Asterisk className="h-full w-full" /></span>
             <blockquote>
               <p className="font-display pr-14 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
-                {trechos(CITACAO.texto).map((t, i) => (t.italico ? <em key={i} className="text-primary">{t.texto}</em> : <Fragment key={i}>{t.texto}</Fragment>))}.
+                {trechos(citacao.texto).map((t, i) => (t.italico ? <em key={i} className="text-primary">{t.texto}</em> : <Fragment key={i}>{t.texto}</Fragment>))}.
               </p>
             </blockquote>
-            <figcaption className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{CITACAO.autora}</figcaption>
+            <figcaption className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{citacao.autora}</figcaption>
           </figure>
         </div>
       </div>
@@ -433,11 +473,12 @@ function PorQue({ dados, vantagens = VANTAGENS, extra }: { dados: DadosProposta;
 
 /** Etapas no formato dos cards de "Como funciona" da página de thumbs. */
 function Etapas({ objetivo = OBJETIVO, etapas = ETAPAS, icones = ICONES_ETAPAS, prazo }: { objetivo?: string; etapas?: Etapa[]; icones?: typeof ICONES_ETAPAS; prazo?: string | undefined } = {}) {
+  const { tr } = useTr();
   return (
     <section id="etapas" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <Titulo forte="Qual o objetivo e" destaque="como podemos alcançá-lo?" />
+          <Titulo forte={tr("Qual o objetivo e", "The goal and")} destaque={tr("como podemos alcançá-lo?", "how we get there")} />
           <p className="mt-4 leading-relaxed text-muted-foreground"><Corpo md={objetivo} /></p>
           {prazo && (
             <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm font-bold text-primary">
@@ -456,7 +497,7 @@ function Etapas({ objetivo = OBJETIVO, etapas = ETAPAS, icones = ICONES_ETAPAS, 
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
                   <Icone className="h-6 w-6" strokeWidth={2.2} aria-hidden />
                 </span>
-                <p className="mt-5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Etapa {String(i + 1).padStart(2, "0")}{e.quando && <span className="text-primary"> · {e.quando}</span>}</p>
+                <p className="mt-5 text-xs font-bold uppercase tracking-wide text-muted-foreground">{tr("Etapa", "Step")} {String(i + 1).padStart(2, "0")}{e.quando && <span className="text-primary"> · {e.quando}</span>}</p>
                 <h3 className="mt-1 font-display text-xl font-bold">{e.titulo}</h3>
                 <ul className="mt-3 space-y-1.5 text-sm leading-snug text-muted-foreground">
                   {e.itens.map((it) => <li key={it}>{it}</li>)}
@@ -472,6 +513,7 @@ function Etapas({ objetivo = OBJETIVO, etapas = ETAPAS, icones = ICONES_ETAPAS, 
 
 /** Thumbs escolhidas para o cliente, por canal: a primeira em destaque e as outras ao lado, como o bento da home. */
 function Cases({ cases }: { cases: Case[] }) {
+  const { tr } = useTr();
   const todas = cases.flatMap((c) => c.thumbs.map((t) => ({ name: c.titulo, imageUrl: thumbUrl(t) })));
   const [aberta, setAberta] = useState<number | null>(null);
   const atual = aberta === null ? null : todas[aberta] ?? null;
@@ -480,8 +522,8 @@ function Cases({ cases }: { cases: Case[] }) {
     <section id="cases" className="pp-secao pp-compacto scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mb-10 max-w-2xl">
-          <Titulo forte="Histórias" destaque="à primeira vista" />
-          <p className="mt-4 leading-relaxed text-muted-foreground">Uma seleção de thumbs feitas para canais de games, começando pelos de League of Legends.</p>
+          <Titulo forte={tr("Histórias", "Stories")} destaque={tr("à primeira vista", "at first sight")} />
+          <p className="mt-4 leading-relaxed text-muted-foreground">{tr("Uma seleção de thumbs feitas para canais de games, começando pelos de League of Legends.", "A selection of thumbnails made for gaming channels, starting with League of Legends.")}</p>
         </div>
         <div className="space-y-12">
           {cases.map((c) => (
@@ -492,13 +534,13 @@ function Cases({ cases }: { cases: Case[] }) {
               </div>
               {c.antes?.length ? (
                 <>
-                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Antes</p>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{tr("Antes", "Before")}</p>
                   <ul className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4 print:grid-cols-4">
                     {c.antes.map((a) => (
-                      <li key={a}><img src={thumbUrl(a)} alt={`Thumbnail antiga — ${c.titulo}`} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
+                      <li key={a}><img src={thumbUrl(a)} alt={tr(`Thumbnail antiga de ${c.titulo}`, `Old thumbnail by ${c.titulo}`)} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl border border-border object-cover" /></li>
                     ))}
                   </ul>
-                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Depois</p>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{tr("Depois", "After")}</p>
                 </>
               ) : null}
               <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4 print:grid-cols-4">
@@ -510,12 +552,12 @@ function Cases({ cases }: { cases: Case[] }) {
                       <button
                         type="button"
                         onClick={() => setAberta(indice)}
-                        aria-label={`Ampliar thumbnail de ${c.titulo}`}
+                        aria-label={tr(`Ampliar thumbnail de ${c.titulo}`, `Enlarge thumbnail by ${c.titulo}`)}
                         className="group relative block h-full w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card transition-colors duration-500 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <img
                           src={thumbUrl(t)}
-                          alt={`Thumbnail — ${c.titulo}`}
+                          alt={tr(`Thumbnail de ${c.titulo}`, `Thumbnail by ${c.titulo}`)}
                           loading={indice < 5 ? "eager" : "lazy"}
                           decoding="async"
                           width={1280}
@@ -545,6 +587,7 @@ function Cases({ cases }: { cases: Case[] }) {
 
 /** Mesmo botão de "Ver mais projetos" da home: as capas abrem em leque e o botão leva à página de thumbs. */
 function VerMaisThumbs({ mostradas }: { mostradas: string[] }) {
+  const { tr } = useTr();
   const resto = publishedThumbs().filter((t) => !mostradas.includes(t.imageUrl));
   return (
     <div className="pp-noprint mt-14 flex justify-center">
@@ -568,7 +611,7 @@ function VerMaisThumbs({ mostradas }: { mostradas: string[] }) {
           ))}
         </span>
         <span className="relative flex items-baseline gap-2 transition-colors duration-300 group-hover:text-primary-foreground">
-          Ver mais thumbs
+          {tr("Ver mais thumbs", "See more thumbnails")}
           {resto.length > 0 && <span className="text-sm font-medium opacity-70 tabular-nums">+{resto.length}</span>}
         </span>
         <ArrowUpRight aria-hidden className="relative h-5 w-5 text-primary transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-none" />
@@ -580,6 +623,7 @@ function VerMaisThumbs({ mostradas }: { mostradas: string[] }) {
 /** Prévia ilustrativa do canal do cliente no topo: banner, foto, nome e a grade de vídeos.
     Com `thumbsAtuais` mostra as thumbs reais do canal; sem elas, espaços para as próximas thumbs. */
 function CanalMockup({ dados }: { dados: DadosProposta }) {
+  const { tr } = useTr();
   // A thumb de teste abre a grade (é o vídeo "novo"); depois vêm as thumbs atuais do canal.
   const fontes = [...(dados.thumbTeste ? [dados.thumbTeste] : []), ...(dados.thumbsAtuais ?? [])];
   // Com thumb de teste: ela abre a grade em destaque (largura toda) e as atuais ficam em linha embaixo.
@@ -609,12 +653,12 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
             <p className="truncate font-display text-xl font-bold">{dados.nomeCliente}</p>
             <span aria-hidden className={`${barra} mt-2 w-28`} />
           </div>
-          <span aria-hidden className="mb-1 shrink-0 rounded-full bg-foreground px-4 py-1.5 text-xs font-bold text-background">Inscrever-se</span>
+          <span aria-hidden className="mb-1 shrink-0 rounded-full bg-foreground px-4 py-1.5 text-xs font-bold text-background">{tr("Inscrever-se", "Subscribe")}</span>
         </div>
         <div aria-hidden className="mt-5 flex gap-6 border-b border-border px-5 text-xs font-bold text-muted-foreground">
-          <span className="pb-2">Início</span>
-          <span className="border-b-2 border-foreground pb-2 text-foreground">Vídeos</span>
-          <span className="pb-2">Ao vivo</span>
+          <span className="pb-2">{tr("Início", "Home")}</span>
+          <span className="border-b-2 border-foreground pb-2 text-foreground">{tr("Vídeos", "Videos")}</span>
+          <span className="pb-2">{tr("Ao vivo", "Live")}</span>
         </div>
         <ul aria-hidden className={`grid gap-x-3 gap-y-4 p-5 ${destaque ? "grid-cols-3" : "grid-cols-2"}`}>
           {videos.map((src, i) => {
@@ -627,14 +671,14 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
                     {nova && (
                       <>
                         <span className="pp-brilho pointer-events-none absolute inset-0" />
-                        <span className="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">Nova</span>
+                        <span className="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">{tr("Nova", "New")}</span>
                       </>
                     )}
                   </div>
                 ) : (
                   <div className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-lg ${i === 0 ? "border border-primary bg-primary/10" : "bg-card"}`}>
                     {i === 0 ? (
-                      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary"><Play className="h-3.5 w-3.5 fill-current" />Sua próxima thumb</span>
+                      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary"><Play className="h-3.5 w-3.5 fill-current" />{tr("Sua próxima thumb", "Your next thumbnail")}</span>
                     ) : (
                       <span className="h-8 w-8 text-foreground/10"><Asterisk className="h-full w-full" /></span>
                     )}
@@ -647,21 +691,22 @@ function CanalMockup({ dados }: { dados: DadosProposta }) {
           })}
         </ul>
       </div>
-      <figcaption className="mt-4 text-center text-xs text-muted-foreground">Prévia ilustrativa do canal {dados.nomeCliente}</figcaption>
+      <figcaption className="mt-4 text-center text-xs text-muted-foreground">{tr("Prévia ilustrativa do canal", "Illustrative preview of")} {dados.nomeCliente}</figcaption>
     </figure>
   );
 }
 
 function Planos({ planos, motivo }: { planos: ThumbnailPlan[]; motivo?: string | undefined }) {
+  const { tr } = useTr();
   return (
     <section id="planos" className="pp-secao scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <Titulo className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl" forte="Escolha seu" destaque="plano" />
-        <p className="mt-4 max-w-xl text-lg text-muted-foreground">Planos mensais para canais que publicam com frequência. Sem fidelidade.</p>
+        <Titulo className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl" forte={tr("Escolha seu", "Choose your")} destaque={tr("plano", "plan")} />
+        <p className="mt-4 max-w-xl text-lg text-muted-foreground">{tr("Planos mensais para canais que publicam com frequência. Sem fidelidade.", "Monthly plans for channels that publish often. No lock-in.")}</p>
         {motivo && (
           <p className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-primary/40 bg-primary/10 px-5 py-4 leading-relaxed">
             <Sparkles aria-hidden className="mt-1 h-4 w-4 shrink-0 text-primary" />
-            <span><strong className="font-bold text-primary">Minha indicação:</strong> {motivo}</span>
+            <span><strong className="font-bold text-primary">{tr("Minha indicação:", "My recommendation:")}</strong> {motivo}</span>
           </p>
         )}
         <PlanCards plans={planos} />
@@ -673,16 +718,19 @@ function Planos({ planos, motivo }: { planos: ThumbnailPlan[]; motivo?: string |
 }
 
 /** Fechamento no formato da área de contato do site: o card do formulário vira o resumo da proposta. */
-function Contato({ dados, planos, validade, chamada = "Seu próximo projeto" }: { dados: DadosProposta; planos: ThumbnailPlan[]; validade?: string | undefined; chamada?: string }) {
+function Contato({ dados, planos, validade, chamada }: { dados: DadosProposta; planos: ThumbnailPlan[]; validade?: string | undefined; chamada?: string }) {
+  const { en, tr } = useTr();
+  const { t } = useLanguage();
+  const data = (iso: string) => (en ? dataEN(iso) : dataBR(iso));
   return (
     <section id="contato" className="pp-secao grain relative scroll-mt-20 border-t border-border bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 print:grid-cols-2">
         <div>
-          <Titulo forte={chamada} destaque="começa aqui!" corDestaque="" />
-          <p className="mt-4 max-w-md leading-relaxed opacity-90">Ficou alguma dúvida ou quer ajustar algo na proposta? É só me chamar.</p>
+          <Titulo forte={chamada ?? tr("Seu próximo projeto", "Your next project")} destaque={tr("começa aqui!", "starts here!")} corDestaque="" />
+          <p className="mt-4 max-w-md leading-relaxed opacity-90">{tr("Ficou alguma dúvida ou quer ajustar algo na proposta? É só me chamar.", "Any questions, or want to adjust something in the proposal? Just message me.")}</p>
           <div className="mt-8 space-y-3">
             <a href={CONTATO.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-3 font-bold text-foreground transition-transform hover:scale-105">
-              <MessageCircle className="h-5 w-5 text-primary" />Chamar no WhatsApp<ArrowUpRight className="h-4 w-4" />
+              <MessageCircle className="h-5 w-5 text-primary" />{tr("Chamar no WhatsApp", "Message me on WhatsApp")}<ArrowUpRight className="h-4 w-4" />
             </a>
             <div className="flex flex-col gap-2 pt-2 text-sm font-medium">
               <a href={`mailto:${CONTATO.email}`} className="inline-flex items-center gap-2 underline-offset-4 hover:underline"><Mail className="h-4 w-4" /> {CONTATO.email}</a>
@@ -691,26 +739,26 @@ function Contato({ dados, planos, validade, chamada = "Seu próximo projeto" }: 
           </div>
         </div>
         <div className="rounded-2xl bg-background p-6 text-foreground shadow-2xl sm:p-8">
-          <Titulo as="h3" className="font-display text-2xl font-black" forte="Resumo da" destaque="proposta" />
+          <Titulo as="h3" className="font-display text-2xl font-black" forte={tr("Resumo da", "Proposal")} destaque={tr("proposta", "summary")} />
           <p className="mt-1 text-sm text-muted-foreground">
-            Para {dados.nomeCliente}{validade ? ` · válida até ${dataBR(validade)}` : ""}{dados.prazo ? ` · prazo de ${dados.prazo}` : ""}
+            {tr("Para", "For")} {dados.nomeCliente}{validade ? ` · ${tr("válida até", "valid until")} ${data(validade)}` : ""}{dados.prazo ? ` · prazo de ${dados.prazo}` : ""}
           </p>
           <ul className="mt-6 divide-y divide-border border-y border-border">
             {planos.map((p) => (
               <li key={p.id} className="flex items-baseline justify-between gap-4 py-4">
-                <span>
-                  <span className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide">
-                    {p.name}
-                    {p.highlight && p.tagline === INDICADO && <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] tracking-wide text-primary-foreground">Indicado</span>}
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-bold uppercase tracking-wide">
+                    {t(p.name)}
+                    {ehIndicado(p) && <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] tracking-wide text-primary-foreground">{tr("Indicado", "Recommended")}</span>}
                   </span>
-                  <span className="text-xs text-muted-foreground">{p.features[0]}</span>
+                  <span className="text-xs text-muted-foreground">{p.features[0] && t(p.features[0])}</span>
                 </span>
-                <span className="whitespace-nowrap font-display text-2xl font-extrabold">{p.price}{(p.unit ?? "/mês") && <span className="text-sm font-normal text-muted-foreground">{p.unit ?? "/mês"}</span>}</span>
+                <span className="whitespace-nowrap font-display text-2xl font-extrabold">{p.price}{(p.unit ?? tr("/mês", "/mo")) && <span className="text-sm font-normal text-muted-foreground">{p.unit ?? tr("/mês", "/mo")}</span>}</span>
               </li>
             ))}
           </ul>
           <a href={CONTATO.whatsapp} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:scale-[1.02]">
-            <MessageCircle className="h-4 w-4" /> Quero começar
+            <MessageCircle className="h-4 w-4" /> {tr("Quero começar", "Let's get started")}
           </a>
           {dados.pagamento && <p className="mt-4 text-center text-xs text-muted-foreground">{dados.pagamento}</p>}
         </div>

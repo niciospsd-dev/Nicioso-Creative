@@ -10,7 +10,7 @@ Copie, preencha e mande junto com as imagens:
 ```
 NOVA PROPOSTA
 1. Canal (link do YouTube):
-2. Como chamar a pessoa:
+2. Como chamar a pessoa (e o país, se não for do Brasil):
 3. Vídeos por mês (mais ou menos):
 4. O que você percebeu no canal (2 ou 3 frases):
 5. Thumb de teste: (anexar)
@@ -52,5 +52,5 @@ O Claude cria o arquivo, coloca as imagens, escreve o texto, confere e publica.
 
 4. Envie para o GitHub (main): o site publica sozinho.
 
-Opcionais no arquivo: `senha`, `planoSobMedida` (nome, inclui, itens, preco, nota), `cases` (thumbs dos cases; sem isso entram Jovirone, Nicole e Sofia) e `planos` (só para exceções; o padrão são os planos da página de thumbs).
+Opcionais no arquivo: `idioma: en` (página toda em inglês, para clientes de fora; o texto e o motivo do plano também vão em inglês), `senha`, `planoSobMedida` (nome, inclui, itens, preco, nota), `cases` (thumbs dos cases; sem isso entram Jovirone, Nicole e Sofia) e `planos` (só para exceções; o padrão são os planos da página de thumbs).
 Arquivos começando com `_` e este LEIA-ME são ignorados.

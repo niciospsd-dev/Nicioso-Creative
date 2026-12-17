@@ -51,6 +51,16 @@ describe("propostas", () => {
     expect(() => lerProposta(arq)).toThrow(/planos/);
   });
 
+  it("aceita idioma pt ou en e recusa outros", () => {
+    const dir = mkdtempSync(join(tmpdir(), "prop-"));
+    const arq = join(dir, "x.md");
+    const cab = (idioma: string) => `---\nslug: teste-idioma\nnomeCliente: Canal\napelido: Chris\nidioma: ${idioma}\n---\n\nText.\n`;
+    writeFileSync(arq, cab("en"));
+    expect(lerProposta(arq).dados.idioma).toBe("en");
+    writeFileSync(arq, cab("es"));
+    expect(() => lerProposta(arq)).toThrow(/idioma/);
+  });
+
   it("separa parágrafos por linha em branco", () => {
     expect(paragrafos("um\ncontinua\n\ndois\n")).toEqual(["um continua", "dois"]);
   });

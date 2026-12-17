@@ -1,7 +1,7 @@
 import { LanguageToggle } from "@/components/language-toggle";
 import { T, useLanguage } from "@/components/language-provider";
 import { useCursorWeight } from "@/hooks/use-cursor-weight";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
   ArrowDown,
@@ -190,12 +190,15 @@ export function WeightText({ text, heavy = false }: { text: string; heavy?: bool
   return (
     <span ref={ref} aria-label={translated}>
       {translated.split(" ").map((word, wi) => (
-        <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
-          {Array.from(word).map((ch, i) => (
-            <span key={i} data-c className={`hero-char inline-block ${heavy ? "hero-char-heavy" : ""}`}>{ch}</span>
-          ))}
-          {wi < translated.split(" ").length - 1 ? "\u00a0" : null}
-        </span>
+        <Fragment key={wi}>
+          {/* Espaço fora da palavra: o título quebra entre palavras quando não cabe (ex.: em inglês no celular). */}
+          {wi > 0 && " "}
+          <span aria-hidden className="inline-block whitespace-nowrap">
+            {Array.from(word).map((ch, i) => (
+              <span key={i} data-c className={`hero-char inline-block ${heavy ? "hero-char-heavy" : ""}`}>{ch}</span>
+            ))}
+          </span>
+        </Fragment>
       ))}
     </span>
   );

@@ -58,6 +58,7 @@ export function lerProposta(arquivo) {
   }
   if (meta.thumbsAtuais != null && (!Array.isArray(meta.thumbsAtuais) || !meta.thumbsAtuais.length))
     throw erro(`"thumbsAtuais" precisa ser uma lista de imagens (ex.: /media/propostas/cliente-atual-1.webp).`);
+  if (meta.idioma != null && !["pt", "en"].includes(String(meta.idioma))) throw erro(`"idioma" deve ser pt ou en.`);
   const sob = meta.planoSobMedida;
   if (sob != null && (!sob.nome || !Array.isArray(sob.itens) || !sob.itens.length || typeof sob.preco !== "number"))
     throw erro(`"planoSobMedida" precisa de nome, itens e preco (número).`);
@@ -89,6 +90,7 @@ export function lerProposta(arquivo) {
     ...(site ? { tipo: "site" } : {}),
     nomeCliente: String(meta.nomeCliente),
     apelido: String(meta.apelido),
+    ...(meta.idioma ? { idioma: String(meta.idioma) } : {}),
     ...(meta.fotoCliente ? { fotoCliente: String(meta.fotoCliente) } : {}),
     ...(meta.bannerCliente ? { bannerCliente: String(meta.bannerCliente) } : {}),
     texto,
@@ -149,7 +151,7 @@ export async function gerar() {
     if (vistos.has(p.slug)) throw new Error(`Slug repetido: ${p.slug}`);
     vistos.add(p.slug);
     const expirada = !!p.validade && hoje > p.validade;
-    const saida = { v: 1, slug: p.slug, ...(p.validade ? { validade: p.validade } : {}), protegida: !!p.senha };
+    const saida = { v: 1, slug: p.slug, ...(p.validade ? { validade: p.validade } : {}), ...(p.dados.idioma ? { idioma: p.dados.idioma } : {}), protegida: !!p.senha };
     if (expirada) saida.expirada = true;
     else if (p.senha) saida.cifra = await cifrar(p.dados, p.senha);
     else saida.dados = p.dados;
