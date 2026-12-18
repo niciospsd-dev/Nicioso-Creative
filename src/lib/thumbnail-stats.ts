@@ -1,10 +1,10 @@
 /** Números dos vídeos que levam thumbs do Nicioso, informados pelo dono (print do painel).
     São valores fixos de uma data: não sugerem dados ao vivo. Atualize os quatro campos juntos. */
 export const THUMBNAIL_STATS = {
-  views: 4_850_000,
-  likes: 424_330,
-  videos: 164,
-  asOf: { pt: "dados de 1º/12/2026", en: "as of Dec 1, 2026" },
+  views: 5_020_000,
+  likes: 430_660,
+  videos: 170,
+  asOf: { pt: "dados de 18/12/2026", en: "as of Dec 18, 2026" },
 } as const;
 
 export const THUMBNAIL_VIEW_MILESTONE = THUMBNAIL_STATS.views;
