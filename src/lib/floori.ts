@@ -29,7 +29,7 @@ export type WorkMedia =
 export type WorkItem = {
   format: WorkFormat;
   /** Proporção do quadro: 16:9 (vídeo), 4:5 (feed), 9:16 (stories/reels), 1:1. */
-  ratio: "16/9" | "4/5" | "9/16" | "1/1" | "3/2";
+  ratio: "16/9" | "4/5" | "9/16" | "1/1" | "3/2" | "1.91/1";
   title?: string;
   caption?: string;
   media?: WorkMedia;
@@ -46,6 +46,8 @@ export const FLOORI_SECOND_VIDEO = { id: "gHKupHPkPBo", title: "VSL · Brazilian
  * ("Coming soon"), útil para formatos que ainda vão chegar (email, UI).
  */
 export const FLOORI_WORK: WorkItem[] = [
+  { format: "ads", ratio: "4/5", title: "Ads", media: { kind: "image", src: m("ad-pets-change.webp"), alt: "Ad: Change begins here, flooring reimagined for pet lovers, with a scratched floor beside a new one" } },
+  { format: "ads", ratio: "1.91/1", title: "Ads", media: { kind: "image", src: m("ad-room-compare.webp"), alt: "Ad: the same room shown with two floors, split by a comparison slider" } },
   { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-merced.webp"), alt: "Google display ad: Loved by pets" } },
   { format: "ads", ratio: "1/1", title: "Meta Ads", media: { kind: "image", src: m("meta-08.webp"), alt: "Meta ad: Designed for pets" } },
   { format: "social", ratio: "1/1", title: "Social media", media: { kind: "image", src: m("social-thanksgiving.webp"), alt: "Thanksgiving social post: Thanksgiving is always better together" } },
@@ -97,6 +99,36 @@ export const FLOORI_EMAIL = {
     { src: m("email-viral-epoxy.webp"), title: "Education series", alt: "Email header: Learn how to create viral epoxy ads" },
   ],
 };
+
+/** Anúncios UGC verticais (vídeos no próprio site). */
+export const FLOORI_UGC: { src: string; poster: string; alt: string }[] = [
+  { src: m("ugc-jenny.mp4"), poster: m("ugc-jenny.webp"), alt: "Vertical UGC ad: a creator unboxes a flooring sample box and shows each sample, with captions" },
+  { src: m("ugc-kody.mp4"), poster: m("ugc-kody.webp"), alt: "Vertical UGC ad: a creator shows flooring samples from a sample box, with captions" },
+];
+
+/**
+ * "Flooring Image Refinement": 9 fotos de produto (pisos) com ajuste de cor feito na Floori.
+ * Os originais sem edição não existem mais: o "antes" é uma simulação (saturação reduzida) e a página
+ * diz isso de forma visível. Arquivos: refine-<id>.webp (1600), -sm (800) e -sim-before (simulação).
+ */
+export const FLOORI_REFINE = {
+  title: "Flooring Image Refinement",
+  text: "Nine flooring product images from my time at Floori. I worked on the color adjustments, with attention to color, tonal consistency across the set and how each finish reads as a product.",
+  note: "The original unedited files are no longer available. The before view is simulated by lowering saturation, for illustration only.",
+  items: [
+    { id: "hot-springs", name: "Hot Springs" },
+    { id: "augusta", name: "Augusta" },
+    { id: "ithaca", name: "Ithaca" },
+    { id: "kahului", name: "Kahului" },
+    { id: "fort-myers", name: "Fort Myers" },
+    { id: "merced", name: "Merced" },
+    { id: "myrtle-beach", name: "Myrtle Beach" },
+    { id: "geneva", name: "Geneva" },
+    { id: "artisan-touch", name: "Artisan Touch" },
+  ],
+};
+
+export const refineSrc = (id: string, v: "" | "-sm" | "-sim-before" = "") => m(`refine-${id}${v}.webp`);
 
 /** Pesquisa de mercado (deck em PDF, 56 páginas): só as páginas feitas por mim e uma de análise. */
 export const FLOORI_RESEARCH = {
@@ -152,8 +184,8 @@ export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[]; bg
     bg: m("vsl-cover.webp"),
   },
   {
-    title: "UI for conversion",
-    text: "UI elements designed for engagement and conversion.",
+    title: "UI elements",
+    text: "Interface elements designed for engagement and conversion.",
     tags: ["UI elements", "Engagement", "Conversion"],
     bg: m("research-05.webp"),
   },
@@ -165,34 +197,40 @@ export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[]; bg
   },
 ];
 
-/** "What I can do for your team": cada linha liga o que foi feito na Floori ao que a empresa ganha. */
+/** "What I can do for your team": cada linha liga o que já aparece no trabalho da Floori (visível nas
+ *  peças desta página) ao que a equipe ganha. */
 export const FLOORI_OFFER: { title: string; atFloori: string; forYou: string }[] = [
   {
-    title: "Campaigns that feel like one brand",
-    atFloori: "Social media, email marketing and ad pieces.",
-    forYou: "A consistent visual system across every channel, so each new campaign starts fast and stays on brand.",
+    title: "Image and color work",
+    atFloori: "Color adjustments on flooring product images, plus ads and flyers that bring product photos, people and device mockups into a single scene.",
+    forYou: "Careful work on your images: color, tone, clean cut-outs and compositing that hold up when someone looks closely.",
   },
   {
-    title: "Video that sells",
-    atFloori: "Video editing, from short ads to VSLs.",
-    forYou: "Videos edited for each placement and stage of the funnel, from the first scroll to the full pitch.",
+    title: "Consistency across a series",
+    atFloori: "Ad sets, an email series and flyer variations built on one system: same layout, new hook, audience or format.",
+    forYou: "Files that stay consistent from the first to the last, following the spec every time, organized and ready to hand off.",
   },
   {
-    title: "Interfaces built to convert",
-    atFloori: "UI elements focused on engagement and conversion.",
-    forYou: "Interface pieces where every visual choice serves the next click.",
+    title: "Assets for every placement",
+    atFloori: "The same message adapted to display ads, social feeds, flyers, email headers and vertical video.",
+    forYou: "Assets prepared for where they will be used, with the right size, crop and format for each application.",
   },
   {
-    title: "Design backed by research",
-    atFloori: "Market and trend research supporting the marketing team.",
-    forYou: "Creative decisions grounded in what your market is doing and where it is heading.",
+    title: "Room visualization background",
+    atFloori: "11 months designing for an AI room visualizer for flooring, surfaces and paint.",
+    forYou: "I already know how floors, surfaces and rooms need to look on screen, and why visual accuracy matters to the customer.",
+  },
+  {
+    title: "UI elements designed for engagement",
+    atFloori: "Interface elements created with the marketing team, focused on engagement and conversion.",
+    forYou: "Interface pieces that fit your product’s existing look and help people take the next step.",
   },
 ];
 
 /** Por que eu: só fatos do currículo. */
 export const FLOORI_WHY: { title: string; text: string }[] = [
   { title: "Remote-ready", text: "Worked remotely for a US-based SaaS company." },
-  { title: "Fluent in English", text: "Clear communication with international teams." },
+  { title: "English communication", text: "Comfortable collaborating with international teams." },
   { title: "Design + video", text: "Static, motion and video from the same hands, with fewer handoffs." },
   { title: "Designer & journalist", text: "A journalism degree means I think in stories and clear messages." },
 ];

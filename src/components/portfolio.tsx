@@ -879,7 +879,7 @@ function FooterSlogan() {
 }
 
 /** `contato`: troca o "Vamos conversar" (WhatsApp) por outro contato. */
-export function Footer({ contato }: { contato?: Contato } = {}) {
+export function Footer({ contato, selo = true }: { contato?: Contato; selo?: boolean } = {}) {
   const ref = useRef<HTMLElement>(null);
   useHeroParallax(ref);
   const label = "text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground";
@@ -921,7 +921,7 @@ export function Footer({ contato }: { contato?: Contato } = {}) {
         </div>
       </div>
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-2 border-t border-border px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p><T text="Todas as peças apresentadas foram produzidas manualmente, sem o uso de IA generativa." /></p>
+        {selo ? <p><T text="Todas as peças apresentadas foram produzidas manualmente, sem o uso de IA generativa." /></p> : <span />}
         <p>© 2026 Vinicios “Nicioso”</p>
       </div>
     </footer>

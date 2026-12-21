@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { projects } from "@/lib/projects";
 import { StatNumber, useCountUp } from "@/components/views-counter";
-import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_UGLY, FLOORI_EMAIL, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
+import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_UGC, FLOORI_REFINE, refineSrc, FLOORI_UGLY, FLOORI_EMAIL, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
 
 /*
  * Floori Experience: página oculta (nenhum link do site aponta para cá, noindex), em inglês,
@@ -34,7 +34,7 @@ const SECTIONS = [
   { id: "overview", label: "At Floori" },
   { id: "expertise", label: "What I did" },
   { id: "work", label: "Work" },
-  { id: "recent", label: "Recent edits" },
+  { id: "recent", label: "Beyond the role" },
   { id: "for-you", label: "For your team" },
   { id: "closing", label: "Let's talk" },
 ] as const;
@@ -63,7 +63,7 @@ function FlooriPage() {
           <ForYou />
           <Closing />
         </main>
-        <Footer contato={{ href: HIRE_URL, label: "Let's work together" }} />
+        <Footer selo={false} contato={{ href: HIRE_URL, label: "Let's work together" }} />
       </div>
     </FixedLanguage>
   );
@@ -242,8 +242,8 @@ const STORY: { forte: string; destaque: string; resto?: string; texto: string; i
     forte: "Floori shows it",
     destaque: "in their own room.",
     texto: "An AI Room Visualizer for flooring, surfaces and paint, plugged straight into WooCommerce and Shopify stores.",
-    img: "meta-04.webp",
-    alt: "Floori ad: Try before you buy",
+    img: "ad-room-compare.webp",
+    alt: "Floori ad: the same room shown with two floors, split by a comparison slider",
   },
   {
     forte: "Retailers sell more,",
@@ -423,9 +423,11 @@ function SelectedWork() {
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
       <Cabeca n="03" forte="Selected" destaque="work.">
-        Video, ads, flyers, emails and research I made at Floori.
+        Product images, video, ads, flyers, emails and research I made at Floori.
       </Cabeca>
-      <FeaturedVideo />
+      <FlooringRefinement />
+      <div className="mt-24"><FeaturedVideo /></div>
+      <UgcAds />
       <Gallery />
       <UglyAds />
       <EmailShowcase />
@@ -478,6 +480,94 @@ function YouTube({ id, title, big = false }: { id: string; title: string; big?: 
         </span>
       </span>
     </button>
+  );
+}
+
+/* Anúncios UGC verticais: mesmo player das edições recentes (toca mudo ao aparecer, um com som por vez). */
+function UgcAds() {
+  const [comSom, setComSom] = useState<number | null>(null);
+  return (
+    <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+      <div>
+        <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">UGC <em className="font-serif font-normal italic text-primary">ads.</em></h3>
+        <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
+          Vertical ads built from creator footage: flooring samples shown up close, with on-screen captions in the brand’s green.
+        </p>
+      </div>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:gap-6">
+        {FLOORI_UGC.map((v, i) => (
+          <li key={v.src} className="w-[72vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+            <EditVideo {...v} badge="UGC" som={comSom === i} onSom={(on) => setComSom(on ? i : null)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* "Flooring Image Refinement": imagem em destaque com comparação arrastável e grade de apoio.
+   O "antes" é simulado (originais não existem mais) e isso aparece escrito na própria imagem e no texto. */
+function FlooringRefinement() {
+  const r = FLOORI_REFINE;
+  const [sel, setSel] = useState(0);
+  const [pos, setPos] = useState(50);
+  const ref = useRef<HTMLDivElement>(null);
+  const atual = r.items[sel] ?? r.items[0];
+  if (!atual) return null;
+  const mover = (x: number) => {
+    const b = ref.current?.getBoundingClientRect();
+    if (b) setPos(Math.min(100, Math.max(0, ((x - b.left) / b.width) * 100)));
+  };
+  return (
+    <div>
+      <div className="mb-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />Color · Product images</span>
+          <h3 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">Flooring image <em className="font-serif font-normal italic text-primary">refinement.</em></h3>
+        </div>
+        <p className="leading-relaxed text-muted-foreground">{r.text}</p>
+      </div>
+
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-[1.6fr_1fr]">
+        <figure>
+          <div
+            ref={ref}
+            className="relative cursor-ew-resize select-none overflow-hidden rounded-2xl border border-border bg-card touch-pan-y"
+            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); mover(e.clientX); }}
+            onPointerMove={(e) => { if (e.buttons) mover(e.clientX); }}
+          >
+            <img key={atual.id} src={refineSrc(atual.id)} alt={`${atual.name} flooring, final color-adjusted image`} className="tab-panel-in block aspect-[4/3] w-full object-cover" draggable={false} />
+            <img src={refineSrc(atual.id, "-sim-before")} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} draggable={false} />
+            <span className="absolute left-3 top-3 rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur sm:text-[11px]">Illustrative · simulated before</span>
+            <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground sm:text-[11px]">Final</span>
+            <span aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-primary" style={{ left: `${pos}%` }}>
+              <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg"><ChevronLeft className="h-4 w-4" /><ChevronRight className="-ml-1 h-4 w-4" /></span>
+            </span>
+          </div>
+          <input type="range" min={0} max={100} value={Math.round(pos)} onChange={(e) => setPos(Number(e.target.value))} aria-label="Compare simulated before and final image" className="mt-3 w-full accent-[var(--primary)]" />
+          <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+            <span className="font-display text-xl font-bold">{atual.name}</span>
+            <span className="text-xs text-muted-foreground">{r.note}</span>
+          </figcaption>
+        </figure>
+        <ul className="grid grid-cols-3 content-start gap-2 sm:gap-3">
+          {r.items.map((it, i) => (
+            <li key={it.id}>
+              <button
+                type="button"
+                onClick={() => { setSel(i); setPos(50); }}
+                aria-pressed={i === sel}
+                aria-label={`Show ${it.name}`}
+                className={`group relative block w-full overflow-hidden rounded-lg border transition-[opacity,border-color] duration-300 sm:rounded-xl ${i === sel ? "border-primary" : "border-border opacity-70 hover:opacity-100"}`}
+              >
+                <img src={refineSrc(it.id, "-sm")} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/85 to-transparent px-2 pb-1.5 pt-4 text-left text-[10px] font-bold uppercase tracking-wider sm:text-[11px]">{it.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -800,7 +890,7 @@ function HooksTicker({ hooks }: { hooks: string[] }) {
   );
 }
 
-/* ------------------------------ BEYOND FLOORI ---------------------------- */
+/* ------------------------------ BEYOND THE ROLE -------------------------- */
 /* Edições recentes, fora da Floori: vídeos no próprio site, sem moldura. Tocam sem som quando
    aparecem na tela e pausam ao sair; o botão liga o som de um (e silencia os outros). */
 
@@ -808,8 +898,8 @@ function RecentEdits() {
   const [comSom, setComSom] = useState<number | null>(null);
   return (
     <section id="recent" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
-      <Cabeca n="04" forte="Beyond" destaque="Floori.">
-        Not Floori work: recent videos I edited, in a faster, more current style.
+      <Cabeca n="04" forte="Beyond" destaque="the role.">
+        Made after Floori: recent video edits that show how my skills have kept growing, in a faster, more current style.
       </Cabeca>
       <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:gap-6">
         {RECENT_EDITS.map((v, i) => (
@@ -826,7 +916,7 @@ function RecentEdits() {
   );
 }
 
-function EditVideo({ src, poster, alt, som, onSom }: { src: string; poster: string; alt: string; som: boolean; onSom: (on: boolean) => void }) {
+function EditVideo({ src, poster, alt, som, onSom, badge = "PT-BR" }: { src: string; poster: string; alt: string; som: boolean; onSom: (on: boolean) => void; badge?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [tocando, setTocando] = useState(false);
   useEffect(() => {
@@ -862,7 +952,7 @@ function EditVideo({ src, poster, alt, som, onSom }: { src: string; poster: stri
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110 motion-reduce:group-hover:scale-100"><Play className="h-5 w-5 fill-current" /></span>
         </button>
       )}
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background/75 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">PT-BR</span>
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background/75 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">{badge}</span>
       <button type="button" onClick={() => { onSom(!som); if (!som) ref.current?.play().catch(() => {}); }} aria-label={som ? "Mute" : "Unmute"} aria-pressed={som} className={`${btn} absolute bottom-3 right-3`}>
         {som ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
       </button>
@@ -877,7 +967,7 @@ function ForYou() {
     <section id="for-you" className="scroll-mt-24 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
         <Cabeca n="05" forte="What I can do" destaque="for your team.">
-          The same skills, pointed at your product.
+          Careful image work, consistent assets and files ready for where they will be used.
         </Cabeca>
         <ol className="border-b border-border">
           {FLOORI_OFFER.map((o, i) => (
