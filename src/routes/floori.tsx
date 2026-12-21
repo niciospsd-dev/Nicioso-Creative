@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, MoreProjectsButton, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
@@ -38,7 +38,7 @@ const SECTIONS = [
   { id: "closing", label: "Let's talk" },
 ] as const;
 
-const MARQUEE = ["Social media", "Email marketing", "Landing pages", "Ads", "Video editing", "VSLs", "UI elements", "Market research"];
+const MARQUEE = ["Social media", "Email marketing", "Ads", "Video editing", "VSLs", "UI elements", "Market research"];
 
 function FlooriPage() {
   useRevealOnScroll();
@@ -245,7 +245,7 @@ const STORY: { forte: string; destaque: string; resto?: string; texto: string; i
   {
     forte: "I designed the marketing",
     destaque: "that told that story.",
-    texto: "As Graphic Designer: social media, email marketing, landing pages and ads; video from short ads to VSLs; UI focused on engagement and conversion; and market and trend research for the team.",
+    texto: "As Graphic Designer: social media, email marketing and ads; video from short ads to VSLs; UI focused on engagement and conversion; and market and trend research for the team.",
     img: "vsl-cover.webp",
     alt: "Cover of a Floori video sales letter",
   },
@@ -402,7 +402,6 @@ const ALL = "all";
 const FORMAT_ICON: Record<WorkFormat, typeof ImageIcon> = {
   social: ImageIcon,
   email: Mails,
-  landing: LayoutTemplate,
   ads: Megaphone,
   video: Clapperboard,
   ui: MonitorSmartphone,

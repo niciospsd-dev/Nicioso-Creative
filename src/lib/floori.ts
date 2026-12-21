@@ -6,12 +6,11 @@
  * Arquivos em public/media/floori/ (ex.: media: { kind: "image", src: "/media/floori/post-01.webp", alt: "..." }).
  */
 
-export type WorkFormat = "social" | "email" | "landing" | "ads" | "video" | "ui";
+export type WorkFormat = "social" | "email" | "ads" | "video" | "ui";
 
 export const FORMAT_LABEL: Record<WorkFormat, string> = {
   social: "Social media",
   email: "Email marketing",
-  landing: "Landing pages",
   ads: "Ads",
   video: "Video",
   ui: "UI",
@@ -27,7 +26,7 @@ export type WorkMedia =
 
 export type WorkItem = {
   format: WorkFormat;
-  /** Proporção do quadro: 16:9 (vídeo, landing), 4:5 (feed), 9:16 (stories/reels), 1:1. */
+  /** Proporção do quadro: 16:9 (vídeo), 4:5 (feed), 9:16 (stories/reels), 1:1. */
   ratio: "16/9" | "4/5" | "9/16" | "1/1";
   title?: string;
   caption?: string;
@@ -42,7 +41,7 @@ export const FLOORI_SECOND_VIDEO = { id: "gHKupHPkPBo", title: "VSL · Brazilian
 
 /**
  * Peças estáticas da galeria (abrem ampliadas). Sem `media`, o item vira um espaço reservado
- * ("Coming soon"), útil para formatos que ainda vão chegar (email, landing, UI).
+ * ("Coming soon"), útil para formatos que ainda vão chegar (email, UI).
  */
 export const FLOORI_WORK: WorkItem[] = [
   { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-merced.webp"), alt: "Google display ad: Loved by pets" } },
@@ -109,9 +108,9 @@ export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[]; bg
     bg: m("vsl-cover.webp"),
   },
   {
-    title: "Landing pages & UI",
-    text: "Landing page design and UI elements focused on engagement and conversion.",
-    tags: ["Landing pages", "UI elements", "Conversion"],
+    title: "UI for conversion",
+    text: "UI elements designed for engagement and conversion.",
+    tags: ["UI elements", "Engagement", "Conversion"],
     bg: m("research-05.webp"),
   },
   {
@@ -135,9 +134,9 @@ export const FLOORI_OFFER: { title: string; atFloori: string; forYou: string }[]
     forYou: "Videos edited for each placement and stage of the funnel, from the first scroll to the full pitch.",
   },
   {
-    title: "Pages built to convert",
-    atFloori: "Landing pages and UI elements focused on engagement and conversion.",
-    forYou: "Pages and interface pieces where every visual choice serves the next click.",
+    title: "Interfaces built to convert",
+    atFloori: "UI elements focused on engagement and conversion.",
+    forYou: "Interface pieces where every visual choice serves the next click.",
   },
   {
     title: "Design backed by research",
