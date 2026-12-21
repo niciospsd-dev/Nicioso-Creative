@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, Clock, Play, Sparkles, Check, Compass, Instagr
 import logoAsset from "@/assets/nicioso-logo.png.asset.json";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage, useLanguage } from "@/components/language-provider";
-import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, useRevealOnScroll, WeightText } from "@/components/portfolio";
+import { AboutSection, Footer, Hero, HeroFloaters, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
 import { Stat } from "@/components/views-counter";
 import { publishedThumbs } from "@/lib/thumbnail-gallery";
@@ -214,16 +214,6 @@ function useAbaDaProposta(apelido: string) {
       document.removeEventListener("visibilitychange", trocar);
     };
   }, [apelido, en]);
-}
-
-/** Título no padrão do site: parte forte com o peso que reage ao cursor + destaque em serifada itálica verde. */
-function Titulo({ forte, destaque, className = "font-display text-4xl font-black tracking-tight sm:text-5xl", corDestaque = "text-primary", as: Tag = "h2" }: { forte: string; destaque?: string; className?: string; corDestaque?: string; as?: "h1" | "h2" | "h3" }) {
-  return (
-    <Tag className={className}>
-      <WeightText text={forte} heavy />
-      {destaque && <> <em className={`serif-accent ${corDestaque}`}>{destaque}</em></>}
-    </Tag>
-  );
 }
 
 /** "R$ 190" (sem centavos quando o valor é redondo), como na página de thumbs. */

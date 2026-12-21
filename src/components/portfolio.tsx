@@ -34,7 +34,7 @@ import { portfolioClients, portfolioInfluencers } from "@/lib/clients";
 import { THUMBNAIL_PROJECTS } from "@/lib/thumbnail-projects";
 
 export const WHATSAPP_URL = "https://wa.me/5562992178210";
-const EMAIL = "contato@nicioso.com";
+export const EMAIL = "contato@nicioso.com";
 const RESUME_URL = "/media/vinicios-alexander-curriculo.pdf";
 const PORTRAIT_URL = "/media/nicioso-retrato.webp";
 
@@ -201,6 +201,16 @@ export function WeightText({ text, heavy = false }: { text: string; heavy?: bool
         </Fragment>
       ))}
     </span>
+  );
+}
+
+/** Título no padrão do site: parte forte com o peso que reage ao cursor + destaque em serifada itálica verde. */
+export function Titulo({ forte, destaque, className = "font-display text-4xl font-black tracking-tight sm:text-5xl", corDestaque = "text-primary", as: Tag = "h2" }: { forte: string; destaque?: string; className?: string; corDestaque?: string; as?: "h1" | "h2" | "h3" }) {
+  return (
+    <Tag className={className}>
+      <WeightText text={forte} heavy />
+      {destaque && <> <em className={`serif-accent ${corDestaque}`}>{destaque}</em></>}
+    </Tag>
   );
 }
 

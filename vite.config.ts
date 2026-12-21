@@ -14,7 +14,8 @@ export default defineConfig({
     tsconfigPaths(),
     tanstackStart({
       server: { entry: "server" },
-      ...(isStatic ? { prerender: {
+      // Páginas ocultas (nenhum link do site aponta para elas): o crawler não as acha sozinho.
+      ...(isStatic ? { pages: [{ path: "/floori" }], prerender: {
               enabled: true,
               crawlLinks: true,
               failOnError: true,

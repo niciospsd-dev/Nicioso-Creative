@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FlooriRouteImport } from './routes/floori'
 import { Route as ThumbnailsRouteImport } from './routes/thumbnails'
 import { Route as JornalismoIndexRouteImport } from './routes/jornalismo.index'
 import { Route as JornalismoSlugRouteImport } from './routes/jornalismo.$slug'
@@ -21,6 +22,11 @@ import { Route as ProjetosSlugRouteImport } from './routes/projetos.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlooriRoute = FlooriRouteImport.update({
+  id: '/floori',
+  path: '/floori',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThumbnailsRoute = ThumbnailsRouteImport.update({
@@ -61,6 +67,7 @@ const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/floori': typeof FlooriRoute
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/floori': typeof FlooriRoute
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
@@ -82,6 +90,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/floori': typeof FlooriRoute
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/floori'
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/floori'
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/floori'
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FlooriRoute: typeof FlooriRoute
   ThumbnailsRoute: typeof ThumbnailsRoute
   JornalismoSlugRoute: typeof JornalismoSlugRoute
   LogosSlugRoute: typeof LogosSlugRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/floori': {
+      id: '/floori'
+      path: '/floori'
+      fullPath: '/floori'
+      preLoaderRoute: typeof FlooriRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thumbnails': {
@@ -197,6 +217,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FlooriRoute: FlooriRoute,
   ThumbnailsRoute: ThumbnailsRoute,
   JornalismoSlugRoute: JornalismoSlugRoute,
   LogosSlugRoute: LogosSlugRoute,
