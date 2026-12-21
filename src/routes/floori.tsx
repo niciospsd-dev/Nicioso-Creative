@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, Instagram, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
@@ -542,42 +542,68 @@ function ResearchDeck() {
 }
 
 /* ------------------------------ BEYOND FLOORI ---------------------------- */
-/* Edições recentes, fora da Floori, direto do Instagram (o embed.js ajusta a altura de cada post). */
-
-declare global { interface Window { instgrm?: { Embeds: { process: () => void } } } }
+/* Edições recentes, fora da Floori: vídeos no próprio site, sem moldura. Tocam sem som quando
+   aparecem na tela e pausam ao sair; o botão liga o som de um (e silencia os outros). */
 
 function RecentEdits() {
-  useEffect(() => {
-    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
-    if (document.getElementById("ig-embed")) return;
-    const s = document.createElement("script");
-    s.id = "ig-embed";
-    s.async = true;
-    s.src = "https://www.instagram.com/embed.js";
-    document.body.appendChild(s);
-  }, []);
+  const [comSom, setComSom] = useState<number | null>(null);
   return (
     <section id="recent" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
       <Cabeca n="04" forte="Beyond" destaque="Floori.">
         Not Floori work: recent videos I edited, in a faster, more current style.
       </Cabeca>
-      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:mx-0 xl:grid xl:grid-cols-3 xl:overflow-visible xl:px-0">
-        {RECENT_EDITS.map((code) => (
-          <li key={code} className="w-[340px] max-w-[85vw] shrink-0 snap-center xl:w-auto xl:max-w-none">
-            <blockquote
-              className="instagram-media"
-              data-instgrm-permalink={`https://www.instagram.com/p/${code}/`}
-              data-instgrm-version="14"
-              style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, margin: 0, minWidth: 0, maxWidth: 540, width: "100%", padding: 0 }}
-            >
-              <a href={`https://www.instagram.com/p/${code}/`} target="_blank" rel="noopener noreferrer" className="flex aspect-[4/5] flex-col items-center justify-center gap-3 p-6 text-center text-sm font-bold text-muted-foreground hover:text-primary">
-                <Instagram className="h-8 w-8 text-primary" />View this video on Instagram
-              </a>
-            </blockquote>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:gap-6">
+        {RECENT_EDITS.map((v, i) => (
+          <li key={v.src} className="w-[72vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+            <EditVideo {...v} som={comSom === i} onSom={(on) => setComSom(on ? i : null)} />
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+function EditVideo({ src, poster, alt, som, onSom }: { src: string; poster: string; alt: string; som: boolean; onSom: (on: boolean) => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [tocando, setTocando] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => { if (ref.current) ref.current.muted = !som; }, [som]);
+  const btn = "flex h-10 w-10 items-center justify-center rounded-full bg-background/75 text-foreground backdrop-blur transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
+  return (
+    <figure className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-40px] shadow-primary/40">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        aria-label={alt}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlay={() => setTocando(true)}
+        onPause={() => setTocando(false)}
+        onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }}
+        className="absolute inset-0 h-full w-full cursor-pointer object-cover"
+      />
+      {!tocando && (
+        <button type="button" onClick={() => ref.current?.play().catch(() => {})} aria-label="Play video" className="absolute inset-0 flex items-center justify-center bg-background/20">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110 motion-reduce:group-hover:scale-100"><Play className="h-5 w-5 fill-current" /></span>
+        </button>
+      )}
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background/75 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">PT-BR</span>
+      <button type="button" onClick={() => { onSom(!som); if (!som) ref.current?.play().catch(() => {}); }} aria-label={som ? "Mute" : "Unmute"} aria-pressed={som} className={`${btn} absolute bottom-3 right-3`}>
+        {som ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+      </button>
+    </figure>
   );
 }
 

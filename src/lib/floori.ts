@@ -70,8 +70,12 @@ export const FLOORI_RESEARCH = {
   ],
 };
 
-/** Fora da Floori: edições recentes, no Instagram (código do post: instagram.com/p/<código>/). */
-export const RECENT_EDITS = ["DbN3Dj8R5SY", "DbqLbm6RepL", "Db5mSFvxS6e"];
+/** Fora da Floori: edições recentes (vídeos verticais hospedados no site, 9:16, em português). */
+export const RECENT_EDITS: { src: string; poster: string; alt: string }[] = [
+  { src: m("edit-01.mp4"), poster: m("edit-01.webp"), alt: "Vertical video edit with animated captions: a streamer talking to camera" },
+  { src: m("edit-02.mp4"), poster: m("edit-02.webp"), alt: "Vertical video edit with captions: a creator reviewing a product on camera" },
+  { src: m("edit-03.mp4"), poster: m("edit-03.webp"), alt: "Vertical video edit with captions: a speaker on stage at an event" },
+];
 
 /** Áreas de atuação (só o que foi de fato feito na Floori). */
 export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[] }[] = [
