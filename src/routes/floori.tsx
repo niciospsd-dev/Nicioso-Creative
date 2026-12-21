@@ -26,7 +26,7 @@ export const Route = createFileRoute("/floori")({
 });
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/viniciosalexander/";
-const RESUME_URL = "/Vinicios-Alexander-Resume.pdf";
+const RESUME_URL = "/cv/Vinicios-Alexander-Resume.pdf";
 const HIRE_URL = `mailto:${EMAIL}?subject=${encodeURIComponent("Let's work together")}`;
 const CONTATO = { href: HIRE_URL, label: "Email me" };
 
