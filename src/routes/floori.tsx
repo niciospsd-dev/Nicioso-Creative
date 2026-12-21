@@ -7,6 +7,7 @@ import { EMAIL, Footer, MoreProjectsButton, Navbar, StatsMarquee, Titulo, useRev
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { projects } from "@/lib/projects";
+import { StatNumber, useCountUp } from "@/components/views-counter";
 import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
 
 /*
@@ -276,7 +277,7 @@ function Expertise() {
   );
 }
 
-function ExpertiseCard({ i, title, text, tags }: { i: number; title: string; text: string; tags: string[] }) {
+function ExpertiseCard({ i, title, text, tags, bg }: { i: number; title: string; text: string; tags: string[]; bg: string }) {
   const Icon = EXPERTISE_ICON[i % EXPERTISE_ICON.length] ?? Megaphone;
   const ref = useRef<HTMLLIElement>(null);
   const big = i === 0 || i === 3;
@@ -289,19 +290,22 @@ function ExpertiseCard({ i, title, text, tags }: { i: number; title: string; tex
       }}
       className={`group relative flex min-h-64 flex-col overflow-hidden rounded-2xl border border-border bg-background p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/60 motion-reduce:hover:translate-y-0 sm:p-8 ${EXPERTISE_SPAN[i] ?? ""} ${big ? "lg:min-h-80" : ""}`}
     >
+      {/* fundo: peça real do tópico, desfocada; fica mais nítida no hover */}
+      <img src={bg} alt="" aria-hidden loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-[6px] saturate-[0.85] transition-[filter,opacity,transform] duration-700 ease-out group-hover:scale-105 group-hover:opacity-70 group-hover:blur-[1.5px] group-hover:saturate-100 motion-reduce:transition-none" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30" />
       <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--primary) 14%, transparent), transparent 70%)" }} />
       <div className="relative flex items-start justify-between gap-4">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background/70 text-primary backdrop-blur transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
           <Icon className="h-5 w-5" />
         </span>
-        <span aria-hidden className={`font-serif italic leading-none text-primary/25 transition-colors group-hover:text-primary/60 ${big ? "text-7xl sm:text-8xl" : "text-6xl"}`}>{String(i + 1).padStart(2, "0")}</span>
+        <span aria-hidden className={`font-serif italic leading-none text-primary/40 transition-colors group-hover:text-primary/80 ${big ? "text-7xl sm:text-8xl" : "text-6xl"}`}>{String(i + 1).padStart(2, "0")}</span>
       </div>
       <div className="relative mt-auto pt-10">
         <h3 className={`font-display font-bold leading-tight ${big ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}`}>{title}</h3>
-        <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{text}</p>
+        <p className="mt-3 max-w-md leading-relaxed text-foreground/75">{text}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Formats">
           {tags.map((t) => (
-            <li key={t} className="rounded-full border border-border px-3 py-1 text-xs font-bold text-muted-foreground">{t}</li>
+            <li key={t} className="rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-bold text-muted-foreground backdrop-blur">{t}</li>
           ))}
         </ul>
       </div>
@@ -470,51 +474,118 @@ function WorkCard({ item }: { item: WorkItem }) {
   );
 }
 
-/* Pesquisa: o deck aparece como um visualizador de slides (setas, miniaturas e teclado). */
+/* Guia "Top 50 Rug Ads": bloco de destaque. "50" gigante ao fundo, números que contam ao aparecer,
+   deck com profundidade que inclina com o cursor, e os top hooks do guia em letreiro. */
 function ResearchDeck() {
   const r = FLOORI_RESEARCH;
   const [i, setI] = useState(0);
   const n = r.slides.length;
   const slide = r.slides[i] ?? r.slides[0]!;
   const go = (d: number) => setI((x) => (x + d + n) % n);
-  const nav = "flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
+  const nav = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
+  const palco = useRef<HTMLDivElement>(null);
+  const [giro, setGiro] = useState({ x: 0, y: 0 });
+  const statsRef = useRef<HTMLDListElement>(null);
+  const progresso = useCountUp(statsRef, 1800);
+
   return (
-    <div className="mt-24 grid gap-10 border-t border-border pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-12">
-      <div className="min-w-0 lg:pt-4">
-        <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{r.title} <em className="text-primary">research.</em></h3>
-        <p className="mt-2 font-bold">{r.subtitle}</p>
-        <p className="mt-4 leading-relaxed text-muted-foreground">{r.text}</p>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {r.facts.map((f) => <li key={f} className="rounded-full border border-border px-3 py-1 text-xs font-bold text-muted-foreground">{f}</li>)}
-        </ul>
-      </div>
-      <div
-        className="min-w-0"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label={`${r.title} slides`}
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-          if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-        }}
-      >
-        <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-card">
-          <img key={slide.src} src={slide.src} alt={slide.alt} loading="lazy" className="tab-panel-in absolute inset-0 h-full w-full object-contain" />
-        </div>
-        <div className="mt-4 flex items-center gap-3">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous slide" className={nav}><ChevronLeft className="h-5 w-5" /></button>
-          <ol className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
-            {r.slides.map((s, k) => (
-              <li key={s.src} className="shrink-0">
-                <button type="button" onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} aria-current={k === i ? "true" : undefined} className={`block w-20 overflow-hidden rounded-md border-2 transition-all sm:w-24 ${k === i ? "border-primary" : "border-transparent opacity-50 hover:opacity-100"}`}>
-                  <img src={s.src} alt="" loading="lazy" className="aspect-video w-full object-cover" />
-                </button>
-              </li>
+    <div className="relative mt-24 overflow-hidden rounded-3xl border border-border bg-card/50">
+      <span aria-hidden className="pointer-events-none absolute -bottom-6 right-2 select-none font-display text-[10rem] font-black leading-[0.75] tracking-tighter text-primary/[0.08] sm:right-6 sm:text-[16rem] lg:-bottom-8 lg:text-[19rem]">50</span>
+      <span aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+
+      <div className="relative grid gap-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14 lg:p-14">
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />{r.role}
+          </p>
+          <h3 className="mt-5 font-display text-4xl font-bold leading-[1.02] sm:text-5xl">{r.title} <em className="text-primary">guide.</em></h3>
+          <p className="mt-3 font-bold">{r.subtitle}</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{r.text}</p>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{r.roleText}</p>
+          <dl ref={statsRef} className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-8 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            {r.stats.map((s) => (
+              <div key={s.label} className="min-w-0">
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className="sr-only">{s.value}</span>
+                  <StatNumber text={String(Math.round(s.value * progresso))} className="text-5xl" />
+                  <span aria-hidden className="mt-2 block text-xs font-bold uppercase tracking-wide text-muted-foreground">{s.label}</span>
+                </dd>
+              </div>
             ))}
-          </ol>
-          <span className="hidden text-sm font-bold tabular-nums text-muted-foreground sm:inline">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
-          <button type="button" onClick={() => go(1)} aria-label="Next slide" className={nav}><ChevronRight className="h-5 w-5" /></button>
+          </dl>
+        </div>
+
+        <div
+          className="min-w-0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={`${r.title} slides`}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+            if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+          }}
+        >
+          <div
+            ref={palco}
+            className="relative [perspective:1400px]"
+            onPointerMove={(e) => {
+              if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+              const b = palco.current?.getBoundingClientRect();
+              if (!b) return;
+              setGiro({ x: ((e.clientY - b.top) / b.height - 0.5) * -6, y: ((e.clientX - b.left) / b.width - 0.5) * 9 });
+            }}
+            onPointerLeave={() => setGiro({ x: 0, y: 0 })}
+          >
+            <div className="relative transition-transform duration-300 ease-out [transform-style:preserve-3d]" style={{ transform: `rotateX(${giro.x}deg) rotateY(${giro.y - 4}deg)` }}>
+              {/* páginas de trás, para dar volume ao deck */}
+              <span aria-hidden className="absolute inset-0 translate-x-5 translate-y-5 rounded-2xl border border-border bg-card/80 [transform:translateZ(-60px)]" />
+              <span aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl border border-border bg-card [transform:translateZ(-30px)]" />
+              <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-card shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
+                <img key={slide.src} src={slide.src} alt={slide.alt} loading="lazy" className="tab-panel-in absolute inset-0 h-full w-full object-contain" />
+              </div>
+            </div>
+          </div>
+          <div className="mt-8 flex items-center gap-3">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous slide" className={nav}><ChevronLeft className="h-5 w-5" /></button>
+            <ol className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
+              {r.slides.map((s, k) => (
+                <li key={s.src} className="shrink-0">
+                  <button type="button" onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} aria-current={k === i ? "true" : undefined} className={`block w-20 overflow-hidden rounded-md border-2 transition-all sm:w-24 ${k === i ? "border-primary" : "border-transparent opacity-50 hover:opacity-100"}`}>
+                    <img src={s.src} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <span className="hidden text-sm font-bold tabular-nums text-muted-foreground sm:inline">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+            <button type="button" onClick={() => go(1)} aria-label="Next slide" className={nav}><ChevronRight className="h-5 w-5" /></button>
+          </div>
+        </div>
+      </div>
+
+      <HooksTicker hooks={r.hooks} />
+    </div>
+  );
+}
+
+/** Letreiro com os top hooks do guia (para quem pediu menos movimento, a lista fica parada). */
+function HooksTicker({ hooks }: { hooks: string[] }) {
+  const meia = [...hooks, ...hooks, ...hooks];
+  return (
+    <div className="relative border-t border-border bg-background/40 py-5">
+      <p className="sr-only">Top hooks from the guide: {hooks.join("; ")}</p>
+      <div aria-hidden className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div className="marquee-track flex w-max whitespace-nowrap" style={{ animationDuration: "60s" }}>
+          {[0, 1].map((c) => (
+            <div key={c} className="flex shrink-0 items-center gap-10 pr-10">
+              {meia.map((h, k) => (
+                <span key={k} className="flex items-center gap-10 font-serif text-2xl italic text-foreground/85 sm:text-3xl">
+                  “{h}”<Asterisk className="h-4 w-4 shrink-0 text-primary" />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>

@@ -59,8 +59,24 @@ export const FLOORI_WORK: WorkItem[] = [
 export const FLOORI_RESEARCH = {
   title: "Top 50 Rug Ads",
   subtitle: "A guide to creating high-impact campaigns",
-  text: "A research deck analyzing 50 rug ads across Facebook and Instagram: engagement, audience, the features behind each ad, the top hooks and best practices for carousels.",
-  facts: ["56 pages", "Facebook & Instagram", "Market research"],
+  text: "A research guide I built analyzing 50 rug ads across Facebook and Instagram: engagement, audience, the features behind each ad, the top hooks and best practices for carousels.",
+  /** "Moeda de troca": o guia era oferecido a potenciais clientes em troca do contato. */
+  role: "Lead magnet",
+  roleText: "Floori offered it to prospects in exchange for their contact details.",
+  stats: [
+    { value: 50, label: "Ads analyzed" },
+    { value: 56, label: "Pages" },
+    { value: 2, label: "Platforms" },
+    { value: 5, label: "Top hooks" },
+  ],
+  /** Os 5 "top hooks" do guia (página Top Hooks). */
+  hooks: [
+    "Our rug is NOT like other rugs",
+    "My husband almost didn’t let me buy this, until…",
+    "The rug of your dreams has arrived",
+    "I’m obsessed with rugs.com",
+    "The best invention for your home",
+  ],
   slides: [
     { src: m("research-01.webp"), alt: "Cover: Top 50 Rug Ads, a guide to creating high-impact campaigns" },
     { src: m("research-02.webp"), alt: "Ad analysis page: engagement metrics, audience and ad features" },
@@ -78,26 +94,31 @@ export const RECENT_EDITS: { src: string; poster: string; alt: string }[] = [
 ];
 
 /** Áreas de atuação (só o que foi de fato feito na Floori). */
-export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[] }[] = [
+/** `bg`: imagem real do tópico, mostrada desfocada atrás do cartão. */
+export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[]; bg: string }[] = [
   {
     title: "Campaign design",
     text: "Visual pieces for social media, email marketing and paid ads, built to work as one system across channels.",
     tags: ["Social media", "Email marketing", "Ads"],
+    bg: m("meta-08.webp"),
   },
   {
     title: "Video editing",
     text: "Editing across formats, from short-form ads to long-form VSLs.",
     tags: ["Short-form ads", "VSLs"],
+    bg: m("vsl-cover.webp"),
   },
   {
     title: "Landing pages & UI",
     text: "Landing page design and UI elements focused on engagement and conversion.",
     tags: ["Landing pages", "UI elements", "Conversion"],
+    bg: m("research-05.webp"),
   },
   {
     title: "Market research",
     text: "Supporting the marketing team with market and trend research.",
     tags: ["Market", "Trends"],
+    bg: m("research-02.webp"),
   },
 ];
 
