@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Download, Image as ImageIcon, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Download, LayoutGrid, Image as ImageIcon, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, MoreProjectsButton, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { projects } from "@/lib/projects";
 import { StatNumber, useCountUp } from "@/components/views-counter";
-import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
+import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_UGLY, FLOORI_EMAIL, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
 
 /*
  * Floori Experience: página oculta (nenhum link do site aponta para cá, noindex), em inglês,
@@ -124,7 +124,13 @@ function Fato({ rotulo, valor }: { rotulo: string; valor: string }) {
    revela a próxima; arrastar para o lado, clicar ou usar as setas também passa. Para ao passar o
    mouse. Sem animação para quem pediu menos movimento (só troca). */
 
-const PILHA = FLOORI_WORK.filter((w) => w.media?.kind === "image");
+/* Peças do hero: só quadradas, e nenhuma que já apareça no tópico 1 (STORY). */
+const HERO_SRC = ["google-merced", "kit-05", "social-thanksgiving", "ugly-03", "google-ithaca", "kit-10", "google-geneva", "google-myrtle-beach"];
+const HERO_POOL: WorkItem[] = [
+  ...FLOORI_WORK,
+  ...FLOORI_UGLY.map((u): WorkItem => ({ format: "ads", ratio: "1/1", title: "Ugly ad", media: { kind: "image", src: u.src, alt: u.alt } })),
+];
+const PILHA = HERO_SRC.map((n) => HERO_POOL.find((w) => w.media?.kind === "image" && w.media.src.endsWith(`/${n}.webp`)) ?? null).filter((w): w is WorkItem => !!w);
 const GIRO = [0, -5, 4, -8];
 
 function HeroStack() {
@@ -407,6 +413,8 @@ const FORMAT_ICON: Record<WorkFormat, typeof ImageIcon> = {
   social: ImageIcon,
   email: Mails,
   ads: Megaphone,
+  flyer: Megaphone,
+  resource: LayoutGrid,
   video: Clapperboard,
   ui: MonitorSmartphone,
 };
@@ -415,10 +423,12 @@ function SelectedWork() {
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
       <Cabeca n="03" forte="Selected" destaque="work.">
-        Video, ads, social and research I made at Floori.
+        Video, ads, flyers, emails and research I made at Floori.
       </Cabeca>
       <FeaturedVideo />
       <Gallery />
+      <UglyAds />
+      <EmailShowcase />
       <ResearchDeck />
     </section>
   );
@@ -474,8 +484,11 @@ function YouTube({ id, title, big = false }: { id: string; title: string; big?: 
 function Gallery() {
   const [filter, setFilter] = useState<WorkFormat | typeof ALL>(ALL);
   const [aberta, setAberta] = useState<number | null>(null);
+  const [tudo, setTudo] = useState(false);
   const formats = [...new Set(FLOORI_WORK.map((w) => w.format))];
   const list = filter === ALL ? FLOORI_WORK : FLOORI_WORK.filter((w) => w.format === filter);
+  const LIMITE = 12;
+  const visiveis = tudo || list.length <= LIMITE + 2 ? list : list.slice(0, LIMITE);
   const comMidia = list.filter((w) => w.media?.kind === "image");
   const chip = (active: boolean) =>
     `inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/60 hover:text-foreground"}`;
@@ -483,23 +496,23 @@ function Gallery() {
   return (
     <div className="mt-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h3 className="font-display text-2xl font-bold sm:text-3xl">Ads <em className="text-primary">&amp; social.</em></h3>
+        <h3 className="font-display text-2xl font-bold sm:text-3xl">Ads, flyers <em className="text-primary">&amp; social.</em></h3>
         {formats.length > 1 && (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by format">
-            <button type="button" aria-pressed={filter === ALL} onClick={() => setFilter(ALL)} className={chip(filter === ALL)}>
+            <button type="button" aria-pressed={filter === ALL} onClick={() => { setFilter(ALL); setTudo(false); }} className={chip(filter === ALL)}>
               All <span className="text-xs opacity-60">{FLOORI_WORK.length}</span>
             </button>
             {formats.map((f) => (
-              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chip(filter === f)}>
+              <button key={f} type="button" aria-pressed={filter === f} onClick={() => { setFilter(f); setTudo(false); }} className={chip(filter === f)}>
                 {FORMAT_LABEL[f]} <span className="text-xs opacity-60">{count(f)}</span>
               </button>
             ))}
           </div>
         )}
       </div>
-      <ul key={filter} className="tab-panel-in grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-        {list.map((w, i) => (
-          <li key={`${w.format}-${i}`}>
+      <ul key={filter} className="tab-panel-in columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+        {visiveis.map((w, i) => (
+          <li key={`${w.format}-${i}`} className="mb-3 break-inside-avoid sm:mb-4">
             {w.media?.kind === "image" ? (
               <button type="button" onClick={() => setAberta(comMidia.indexOf(w))} aria-label={`Open: ${w.media.alt}`} className="group relative block w-full overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" style={{ aspectRatio: w.ratio }}>
                 <img src={w.media.src} alt={w.media.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
@@ -511,7 +524,116 @@ function Gallery() {
           </li>
         ))}
       </ul>
+      {visiveis.length < list.length && (
+        <div className="mt-6 flex justify-center">
+          <button type="button" onClick={() => setTudo(true)} className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-bold transition-colors hover:border-primary hover:text-primary">
+            Show all {list.length}<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+          </button>
+        </div>
+      )}
       <Lightbox items={comMidia} index={aberta} onIndex={setAberta} />
+    </div>
+  );
+}
+
+/* "Ugly ads": mesma oferta, ganchos diferentes. O gancho ativo gira sozinho até a pessoa interagir;
+   o anúncio correspondente ganha destaque na grade e os outros apagam. */
+function UglyAds() {
+  const [ativo, setAtivo] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const ref = useRef<HTMLDivElement>(null);
+  const [visivel, setVisivel] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisivel(!!e?.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!auto || !visivel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setAtivo((a) => (a + 1) % FLOORI_UGLY.length), 2600);
+    return () => clearInterval(t);
+  }, [auto, visivel]);
+  const escolher = (i: number) => { setAtivo(i); setAuto(false); };
+  const atual = FLOORI_UGLY[ativo];
+
+  return (
+    <div ref={ref} className="mt-24 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+      <div>
+        <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Ugly ads, <em className="font-serif font-normal italic text-primary">on purpose.</em></h3>
+        <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
+          Deliberately raw ads built to break the pattern of polished feeds. One product, rewritten for different audiences and pains: epoxy installers, rug e-commerce, rising ad costs.
+        </p>
+        <ol className="mt-8 hidden border-t border-border sm:block">
+          {FLOORI_UGLY.map((u, i) => (
+            <li key={u.src}>
+              <button
+                type="button"
+                onClick={() => escolher(i)}
+                aria-pressed={i === ativo}
+                className={`group flex w-full items-center gap-4 border-b border-border py-2.5 text-left transition-colors ${i === ativo ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                <span className={`font-serif text-sm italic tabular-nums ${i === ativo ? "text-primary" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={`flex-1 font-bold transition-transform duration-300 ${i === ativo ? "translate-x-1" : ""}`}>{u.hook}</span>
+                <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${i === ativo ? "border-primary text-primary" : "border-border"}`}>{u.audience}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+          {FLOORI_UGLY.map((u, i) => (
+            <li key={u.src}>
+              <button
+                type="button"
+                onClick={() => escolher(i)}
+                aria-label={u.alt}
+                aria-pressed={i === ativo}
+                className={`relative block w-full overflow-hidden rounded-lg transition-[transform,opacity,filter,box-shadow] duration-500 motion-reduce:transition-none sm:rounded-xl ${i === ativo ? "z-10 scale-[1.08] opacity-100 shadow-[0_20px_50px_-15px] shadow-primary/50 ring-2 ring-primary" : "scale-95 opacity-40 saturate-50 hover:opacity-80"}`}
+              >
+                <img src={u.src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-center text-sm sm:hidden" aria-live="polite">
+          <span className="font-bold">{atual?.hook}</span> <span className="text-muted-foreground">· {atual?.audience}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* E-mail marketing: um e-mail inteiro rolando sozinho dentro de uma moldura de celular
+   (pausa no hover; quem pediu menos movimento rola com o dedo), e cabeçalhos de campanhas ao lado. */
+function EmailShowcase() {
+  const { full, headers } = FLOORI_EMAIL;
+  return (
+    <div className="mt-28 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+      <div className="order-2 flex justify-center lg:order-1">
+        <div className="relative w-[17rem] rounded-[2.4rem] border border-border bg-card p-2.5 shadow-[0_30px_80px_-30px] shadow-primary/30 sm:w-[19rem]">
+          <div className="floori-email relative h-[32rem] overflow-hidden rounded-[1.9rem] bg-white sm:h-[36rem]">
+            <img src={full.src} alt={full.alt} loading="lazy" className="w-full" />
+          </div>
+          <span aria-hidden className="absolute left-1/2 top-4 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black/20" />
+        </div>
+      </div>
+      <div className="order-1 lg:order-2">
+        <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Email <em className="font-serif font-normal italic text-primary">marketing.</em></h3>
+        <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">
+          Emails for Floori’s customers and leads: product updates, the Help Desk launch and an education series on creating viral ads for each market.
+        </p>
+        <ul className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+          {headers.map((h, i) => (
+            <li key={h.src} className={`group relative overflow-hidden rounded-xl border border-border transition-transform duration-500 hover:-translate-y-1 hover:border-primary/60 motion-reduce:transition-none ${i === 0 ? "col-span-3" : ""}`}>
+              <img src={h.src} alt={h.alt} loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+              {i === 0 && <span className="absolute left-2.5 top-2.5 rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur sm:text-[11px]">{h.title}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -6,12 +6,14 @@
  * Arquivos em public/media/floori/ (ex.: media: { kind: "image", src: "/media/floori/post-01.webp", alt: "..." }).
  */
 
-export type WorkFormat = "social" | "email" | "ads" | "video" | "ui";
+export type WorkFormat = "social" | "email" | "ads" | "flyer" | "resource" | "video" | "ui";
 
 export const FORMAT_LABEL: Record<WorkFormat, string> = {
   social: "Social media",
   email: "Email marketing",
   ads: "Ads",
+  flyer: "Flyers",
+  resource: "Resource cards",
   video: "Video",
   ui: "UI",
 };
@@ -27,7 +29,7 @@ export type WorkMedia =
 export type WorkItem = {
   format: WorkFormat;
   /** Proporção do quadro: 16:9 (vídeo), 4:5 (feed), 9:16 (stories/reels), 1:1. */
-  ratio: "16/9" | "4/5" | "9/16" | "1/1";
+  ratio: "16/9" | "4/5" | "9/16" | "1/1" | "3/2";
   title?: string;
   caption?: string;
   media?: WorkMedia;
@@ -52,7 +54,49 @@ export const FLOORI_WORK: WorkItem[] = [
   { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-geneva.webp"), alt: "Google display ad: Install. Enjoy. Repeat." } },
   { format: "ads", ratio: "1/1", title: "Meta Ads", media: { kind: "image", src: m("meta-04.webp"), alt: "Meta ad: Try before you buy, free shipping on samples" } },
   { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-myrtle-beach.webp"), alt: "Google display ad: Flat-rate $199 USA ship" } },
+  { format: "flyer", ratio: "3/2", title: "Flyer", media: { kind: "image", src: m("flyer-01.webp"), alt: "Flyer: More profit this year? Use Floori to close more jobs on the first visit" } },
+  { format: "flyer", ratio: "3/2", title: "Flyer", media: { kind: "image", src: m("flyer-02.webp"), alt: "Flyer: Increase your earnings with Floori, with a customer quote" } },
+  { format: "flyer", ratio: "3/2", title: "Flyer", media: { kind: "image", src: m("flyer-03.webp"), alt: "Flyer: More profit this year? Use Floori to close more jobs on the first visit" } },
+  { format: "flyer", ratio: "3/2", title: "Flyer", media: { kind: "image", src: m("flyer-04.webp"), alt: "Flyer: Increase your earnings with Floori, with a customer quote" } },
+  { format: "flyer", ratio: "3/2", title: "Flyer", media: { kind: "image", src: m("flyer-05.webp"), alt: "Flyer: More profit this year? Use Floori to close more jobs on the first visit" } },
+  { format: "flyer", ratio: "3/2", title: "Flyer", media: { kind: "image", src: m("flyer-06.webp"), alt: "Flyer: Increase your earnings with Floori, with a customer quote" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-01.webp"), alt: "Resource card: Stories templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-02.webp"), alt: "Resource card: Social media templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-03.webp"), alt: "Resource card: Door hanger templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-04.webp"), alt: "Resource card: Email/SMS templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-05.webp"), alt: "Resource card: Social media templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-06.webp"), alt: "Resource card: Video ads templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-07.webp"), alt: "Resource card: 20% discount on other SaaS partners" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-08.webp"), alt: "Resource card: 90-day SMS sequence" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-09.webp"), alt: "Resource card: Generate more hot B2B leads" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-10.webp"), alt: "Resource card: Website banner templates" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-11.webp"), alt: "Resource card: Guideline for flooring suppliers" } },
+  { format: "resource", ratio: "1/1", title: "Resource card", media: { kind: "image", src: m("kit-12.webp"), alt: "Resource card: Newsletter template" } },
 ];
+
+/** "Ugly ads": anúncios crus de propósito, mesma oferta reescrita para públicos e dores diferentes. */
+export const FLOORI_UGLY: { src: string; hook: string; audience: string; alt: string }[] = [
+  { src: m("ugly-01.webp"), hook: "Rising ad costs", audience: "Contractors", alt: "Ugly ad: Tired of Facebook ad costs rising for your job leads? Reduce your CPL with one line of code" },
+  { src: m("ugly-02.webp"), hook: "Win more estimates", audience: "Epoxy", alt: "Ugly ad: Win more epoxy estimates on the first visit, guaranteed" },
+  { src: m("ugly-03.webp"), hook: "Close on the first visit", audience: "Epoxy", alt: "Ugly ad: Wish you could close more epoxy jobs on the first visit?" },
+  { src: m("ugly-04.webp"), hook: "Lower cost per lead", audience: "Epoxy", alt: "Ugly ad: Reduce your CPL for your epoxy leads, guaranteed with one line of code" },
+  { src: m("ugly-05.webp"), hook: "Returns are killing you", audience: "Rug e-commerce", alt: "Ugly ad: Rug e-commerce companies, are returns killing your business?" },
+  { src: m("ugly-06.webp"), hook: "Fewer returns", audience: "Rug e-commerce", alt: "Ugly ad: Rug e-commerce companies, wish you had fewer returns?" },
+  { src: m("ugly-07.webp"), hook: "Stop getting shopped around", audience: "Epoxy", alt: "Ugly ad: Sell epoxy flooring? Tired of getting shopped around and not closing on the first visit?" },
+  { src: m("ugly-08.webp"), hook: "A team that sells like you", audience: "Epoxy", alt: "Ugly ad: Sell epoxy flooring? Wish your sales guys could sell like you do?" },
+  { src: m("ugly-09.webp"), hook: "Convert website leads", audience: "Epoxy", alt: "Ugly ad: Sell epoxy flooring? Convert more leads from your website with one line of code" },
+];
+
+/** E-mail marketing: um e-mail completo (rola dentro da moldura) e cabeçalhos de campanhas. */
+export const FLOORI_EMAIL = {
+  full: { src: m("email-helpdesk.webp"), alt: "Full email announcing the Floori Help Desk to customers, with step-by-step screenshots and a Send feedback button" },
+  headers: [
+    { src: m("email-visualizer.webp"), title: "Product update", alt: "Email header: Check the changes in the Visualizer" },
+    { src: m("email-viral-flooring.webp"), title: "Education series", alt: "Email header: Learn how to create viral flooring ads" },
+    { src: m("email-viral-rug.webp"), title: "Education series", alt: "Email header: Learn how to create viral rug ads" },
+    { src: m("email-viral-epoxy.webp"), title: "Education series", alt: "Email header: Learn how to create viral epoxy ads" },
+  ],
+};
 
 /** Pesquisa de mercado (deck em PDF, 56 páginas): só as páginas feitas por mim e uma de análise. */
 export const FLOORI_RESEARCH = {
