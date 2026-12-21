@@ -235,23 +235,55 @@ function Overview() {
           <p className="text-lg leading-relaxed">
             As Graphic Designer, I worked across the formats that marketing runs on: social media, email marketing, landing pages and ads. I also edited video, from short ads to VSLs, designed UI elements focused on engagement and conversion, and supported the team with market and trend research.
           </p>
-          <ol className="grid gap-px grid-cols-2 overflow-hidden rounded-2xl border border-border bg-border">
-            {[
-              ["Visual design", "Social, email, landing pages and ads"],
-              ["Motion & video", "Short ads to VSLs"],
-              ["Product-facing UI", "Built for engagement and conversion"],
-              ["Research", "Market and trends"],
-            ].map(([t, s], i) => (
-              <li key={t} className="group bg-background p-4 transition-colors hover:bg-card sm:p-6">
-                <span className="text-xs font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3 font-display text-lg font-bold sm:text-xl">{t}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{s}</p>
-              </li>
-            ))}
-          </ol>
+          <FlooriGlance />
         </div>
       </div>
     </section>
+  );
+}
+
+/* Painel "Floori at a glance": o que a empresa vende (dados da própria página final do guia) e
+   a linha do tempo do período na Floori, que se preenche ao aparecer na tela. */
+const GLANCE: [string, string][] = [
+  ["Product", "AI Room Visualizer"],
+  ["Built for", "Flooring, surfaces and paint retailers"],
+  ["Integrations", "WooCommerce · Shopify"],
+  ["Promise", "Maximize sales, minimize returns"],
+];
+const MESES = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
+
+function FlooriGlance() {
+  const ref = useRef<HTMLDivElement>(null);
+  const p = useCountUp(ref, 1600);
+  return (
+    <div ref={ref} className="group relative overflow-hidden rounded-2xl border border-border bg-card">
+      <img src="/media/floori/research-05.webp" alt="" aria-hidden loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-right opacity-30 blur-[8px] transition-[filter,opacity] duration-700 group-hover:opacity-45 group-hover:blur-[3px] motion-reduce:transition-none" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card via-card/90 to-card/60" />
+      <div className="relative p-6 sm:p-8">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />Floori at a glance</p>
+        <dl className="mt-5 divide-y divide-border/70">
+          {GLANCE.map(([k, v]) => (
+            <div key={k} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 py-3.5 sm:grid-cols-[9rem_1fr]">
+              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{k}</dt>
+              <dd className="font-display text-lg font-bold leading-snug sm:text-xl">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-6 border-t border-border/70 pt-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">My time there</p>
+            <p className="font-display text-lg font-bold"><span className="text-primary tabular-nums">{Math.max(1, Math.round(11 * p))}</span> months · remote</p>
+          </div>
+          <div className="relative mt-4 h-1.5 rounded-full bg-border" aria-hidden>
+            <span className="absolute inset-y-0 left-0 rounded-full bg-primary shadow-[0_0_12px] shadow-primary/60" style={{ width: `${p * 100}%` }} />
+          </div>
+          <ol className="mt-2 flex justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground" aria-hidden>
+            {MESES.map((m, i) => <li key={m} className={`${i === 0 || i === MESES.length - 1 ? "text-foreground" : "hidden sm:block"} ${p * 11 > i ? "" : "opacity-40"}`}>{m}</li>)}
+          </ol>
+          <p className="sr-only">April 2024 to February 2025, 11 months, remote.</p>
+        </div>
+      </div>
+    </div>
   );
 }
 

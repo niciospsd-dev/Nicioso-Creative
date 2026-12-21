@@ -60,9 +60,9 @@ export const FLOORI_RESEARCH = {
   title: "Top 50 Rug Ads",
   subtitle: "A guide to creating high-impact campaigns",
   text: "A research guide I built analyzing 50 rug ads across Facebook and Instagram: engagement, audience, the features behind each ad, the top hooks and best practices for carousels.",
-  /** "Moeda de troca": o guia era oferecido a potenciais clientes em troca do contato. */
-  role: "Lead magnet",
-  roleText: "Floori offered it to prospects in exchange for their contact details.",
+  /** Usado na captação de leads da Floori. */
+  role: "Lead generation",
+  roleText: "Built as Floori's gated lead-generation content: market insight valuable enough to open the conversation with sales.",
   stats: [
     { value: 50, label: "Ads analyzed" },
     { value: 56, label: "Pages" },
