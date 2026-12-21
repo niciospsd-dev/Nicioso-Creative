@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Download, Image as ImageIcon, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, MoreProjectsButton, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/floori")({
 });
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/viniciosalexander/";
+const RESUME_URL = "/Vinicios-Alexander-Resume.pdf";
 const HIRE_URL = `mailto:${EMAIL}?subject=${encodeURIComponent("Let's work together")}`;
 const CONTATO = { href: HIRE_URL, label: "Email me" };
 
@@ -91,6 +92,9 @@ function FlooriHero() {
             </Button>
             <a href="#work" className="group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary">
               See the work<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+            <a href={RESUME_URL} download className="group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary">
+              Résumé (PDF)<Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </a>
           </div>
         </div>
@@ -808,6 +812,9 @@ function Closing() {
             </Button>
             <Button asChild size="lg" variant="outline" className="h-auto rounded-full px-6 py-3 font-bold hover:border-primary">
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><Linkedin />LinkedIn<ArrowUpRight /></a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-auto rounded-full px-6 py-3 font-bold hover:border-primary">
+              <a href={RESUME_URL} download><Download />Résumé (PDF)</a>
             </Button>
             <Link to="/" className="group inline-flex items-center gap-1.5 px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary">
               Full portfolio<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
