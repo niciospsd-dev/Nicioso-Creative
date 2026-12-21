@@ -667,6 +667,12 @@ function RecentEdits() {
           </li>
         ))}
       </ul>
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-8">
+        <p className="text-muted-foreground">Branding, social media, thumbnails and more.</p>
+        <Button asChild size="lg" variant="outline" className="group h-auto rounded-full px-6 py-3 font-bold hover:border-primary sm:ml-auto">
+          <Link to="/projetos">See more projects<ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
+        </Button>
+      </div>
     </section>
   );
 }
