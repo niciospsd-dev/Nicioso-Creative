@@ -19,8 +19,9 @@ export default defineConfig({
               enabled: true,
               crawlLinks: true,
               failOnError: true,
-              // Só páginas: sem ?filtros (mesmo HTML da página), âncoras ou arquivos de mídia.
-              filter: ({ path }: { path: string }) => !/[?#]/.test(path) && !path.startsWith("/media/"),
+              // Só páginas: sem ?filtros (mesmo HTML da página), âncoras, mídia ou arquivos para baixar
+              // (o rastreador regravaria o PDF como texto e corromperia o arquivo).
+              filter: ({ path }: { path: string }) => !/[?#]/.test(path) && !path.startsWith("/media/") && !/\.(pdf|zip|docx?)$/i.test(path),
             },
             // Página "casca" (/_shell.html), sem conteúdo de rota: o .htaccess a serve nas
             // propostas (/p/...), que carregam os próprios dados no navegador.
