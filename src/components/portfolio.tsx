@@ -173,7 +173,9 @@ export function useRevealOnScroll() {
     els.forEach((el) => el.classList.add("reveal"));
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("reveal-in"); io.unobserve(e.target); }
-    }, { threshold: 0.12 });
+      // Pela borda, não por porcentagem: seções muito altas (mais de ~8 telas) nunca chegavam a 12%
+      // visível e ficavam invisíveis para sempre.
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
