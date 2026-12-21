@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clapperboard, Image as ImageIcon, Linkedin, Mail, Megaphone, MonitorSmartphone, MousePointerClick, Search, Mails, Play, LayoutTemplate } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Image as ImageIcon, Linkedin, Mail, Megaphone, MonitorSmartphone, MousePointerClick, Search, Mails, Play, LayoutTemplate } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { Button } from "@/components/ui/button";
-import { FLOORI_EXPERTISE, FLOORI_WORK, FORMAT_LABEL, type WorkFormat, type WorkItem } from "@/lib/floori";
+import { FLOORI_EXPERTISE, FLOORI_OFFER, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, type WorkFormat, type WorkItem } from "@/lib/floori";
 
 /*
  * Floori Experience: página oculta (nenhum link do site aponta para cá, noindex), em inglês,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/floori")({
   head: () => ({
     meta: [
       { title: "Floori Experience · Nicioso" },
-      { name: "description", content: "Graphic Designer at Floori.io, a SaaS company in room visualization technology. April 2024 – February 2025." },
+      { name: "description", content: "What I designed at Floori.io, a room visualization SaaS, and what I can do for your team. Vinicios “Nicioso”, Graphic Designer." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -23,12 +23,15 @@ export const Route = createFileRoute("/floori")({
 });
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/viniciosalexander/";
+const HIRE_URL = `mailto:${EMAIL}?subject=${encodeURIComponent("Let's work together")}`;
+const CONTATO = { href: HIRE_URL, label: "Email me" };
 
 const SECTIONS = [
-  { id: "overview", label: "Overview" },
-  { id: "expertise", label: "Expertise" },
-  { id: "work", label: "Selected Work" },
-  { id: "closing", label: "Closing" },
+  { id: "overview", label: "At Floori" },
+  { id: "expertise", label: "What I did" },
+  { id: "work", label: "Work" },
+  { id: "for-you", label: "For your team" },
+  { id: "closing", label: "Let's talk" },
 ] as const;
 
 const MARQUEE = ["Social media", "Email marketing", "Landing pages", "Ads", "Video editing", "VSLs", "UI elements", "Market research"];
@@ -43,7 +46,7 @@ function FlooriPage() {
   return (
     <FixedLanguage language="en">
       <div className="min-h-screen bg-background font-sans text-foreground">
-        <Navbar links={SECTIONS.map((s) => ({ key: s.id, href: `#${s.id}`, label: s.label }))} logoHref="/" showLanguage={false} />
+        <Navbar links={SECTIONS.map((s) => ({ key: s.id, href: `#${s.id}`, label: s.label }))} logoHref="/" showLanguage={false} contato={CONTATO} />
         <SectionRail />
         <main id="topo">
           <FlooriHero />
@@ -51,9 +54,10 @@ function FlooriPage() {
           <Overview />
           <Expertise />
           <SelectedWork />
+          <ForYou />
           <Closing />
         </main>
-        <Footer />
+        <Footer contato={{ href: HIRE_URL, label: "Let's work together" }} />
       </div>
     </FixedLanguage>
   );
@@ -74,12 +78,20 @@ function FlooriHero() {
             </span>
           </h1>
           <p className="mt-8 max-w-lg font-display text-2xl font-bold leading-snug sm:text-3xl">
-            Making a room’s next floor, surface and color <em className="text-primary">visible before anything changes.</em>
+            I designed marketing for a room visualization SaaS. <em className="text-primary">Now I can do the same for yours.</em>
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="h-auto rounded-full px-6 py-3 font-bold">
+              <a href={HIRE_URL}>Let’s work together<ArrowRight /></a>
+            </Button>
+            <a href="#work" className="group inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-primary">
+              See the work<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+          </div>
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-6 text-sm sm:grid-cols-4 lg:grid-cols-2">
             <Fato rotulo="Role" valor="Graphic Designer" />
             <Fato rotulo="Period" valor="Apr 2024 – Feb 2025" />
-            <Fato rotulo="Company" valor="Floori.io" />
+            <Fato rotulo="Company" valor="Floori.io · US, remote" />
             <Fato rotulo="Field" valor="Room visualization · SaaS" />
           </dl>
         </div>
@@ -225,7 +237,7 @@ function Cabeca({ n, forte, destaque, children }: { n: string; forte: string; de
 function Overview() {
   return (
     <section id="overview" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
-      <Cabeca n="01" forte="The company," destaque="and my role." />
+      <Cabeca n="01" forte="At Floori," destaque="and my role." />
       <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-display text-3xl font-bold leading-tight sm:text-4xl">
@@ -268,7 +280,7 @@ function Expertise() {
   return (
     <section id="expertise" className="scroll-mt-24 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
-        <Cabeca n="02" forte="Where I" destaque="worked.">
+        <Cabeca n="02" forte="What I" destaque="did.">
           Different formats, one goal: making the product easy to see and easy to choose.
         </Cabeca>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -400,25 +412,67 @@ function Media({ media }: { media: NonNullable<WorkItem["media"]> }) {
   );
 }
 
+/* ------------------------------- FOR YOUR TEAM --------------------------- */
+
+function ForYou() {
+  return (
+    <section id="for-you" className="scroll-mt-24 border-y border-border bg-card/40">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+        <Cabeca n="04" forte="What I can do" destaque="for your team.">
+          The same skills, pointed at your product.
+        </Cabeca>
+        <ol className="border-b border-border">
+          {FLOORI_OFFER.map((o, i) => (
+            <li key={o.title} className="group relative grid gap-4 border-t border-border py-8 transition-colors sm:py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_auto_minmax(0,1.2fr)] lg:items-center lg:gap-8">
+              <span aria-hidden className="absolute inset-y-0 -left-4 w-px origin-top scale-y-0 bg-primary transition-transform duration-500 group-hover:scale-y-100 sm:-left-6" />
+              <h3 className="flex items-baseline gap-3 font-display text-2xl font-bold leading-tight sm:text-3xl">
+                <span className="font-serif text-xl font-normal italic text-primary/70">{String(i + 1).padStart(2, "0")}</span>
+                {o.title}
+              </h3>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">At Floori</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.atFloori}</p>
+              </div>
+              <ArrowRight aria-hidden className="hidden h-6 w-6 text-primary transition-transform duration-300 group-hover:translate-x-1.5 lg:block motion-reduce:group-hover:translate-x-0" />
+              <div className="rounded-xl border border-primary/30 bg-background p-5 transition-colors group-hover:border-primary">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">For your team</p>
+                <p className="mt-2 font-bold leading-relaxed">{o.forYou}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          {FLOORI_WHY.map((w) => (
+            <li key={w.title} className="border-l border-primary/30 pl-5">
+              <p className="font-display text-xl font-bold">{w.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------------- CLOSING ------------------------------- */
 
 function Closing() {
   return (
-    <section id="closing" className="relative scroll-mt-24 overflow-hidden border-t border-border">
+    <section id="closing" className="relative scroll-mt-24 overflow-hidden">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:py-32">
         <div>
           <div className="flex items-baseline gap-4">
-            <span aria-hidden className="font-serif text-5xl italic leading-none text-primary/70 sm:text-6xl">04</span>
-            <Titulo className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" forte="Seeing the space" destaque="before it changes." />
+            <span aria-hidden className="font-serif text-5xl italic leading-none text-primary/70 sm:text-6xl">05</span>
+            <Titulo className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" forte="Let’s make your product" destaque="impossible to ignore." />
           </div>
         </div>
         <div>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            Working in room visualization meant designing for a product people need to see to believe. Across every format, the job was the same: make the space, the material and the decision clear.
+            At Floori I designed for a product people need to see to believe. If your company sells something customers have to picture before they choose, I already speak that language. Let’s talk about what your team needs next.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-auto rounded-full px-6 py-3 font-bold">
-              <a href={`mailto:${EMAIL}`}><Mail />Email me</a>
+              <a href={HIRE_URL}><Mail />Let’s work together</a>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-auto rounded-full px-6 py-3 font-bold hover:border-primary">
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><Linkedin />LinkedIn<ArrowUpRight /></a>

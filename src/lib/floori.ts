@@ -69,3 +69,35 @@ export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[] }[]
     tags: ["Market", "Trends"],
   },
 ];
+
+/** "What I can do for your team": cada linha liga o que foi feito na Floori ao que a empresa ganha. */
+export const FLOORI_OFFER: { title: string; atFloori: string; forYou: string }[] = [
+  {
+    title: "Campaigns that feel like one brand",
+    atFloori: "Social media, email marketing and ad pieces.",
+    forYou: "A consistent visual system across every channel, so each new campaign starts fast and stays on brand.",
+  },
+  {
+    title: "Video that sells",
+    atFloori: "Video editing, from short ads to VSLs.",
+    forYou: "Videos edited for each placement and stage of the funnel, from the first scroll to the full pitch.",
+  },
+  {
+    title: "Pages built to convert",
+    atFloori: "Landing pages and UI elements focused on engagement and conversion.",
+    forYou: "Pages and interface pieces where every visual choice serves the next click.",
+  },
+  {
+    title: "Design backed by research",
+    atFloori: "Market and trend research supporting the marketing team.",
+    forYou: "Creative decisions grounded in what your market is doing and where it is heading.",
+  },
+];
+
+/** Por que eu: só fatos do currículo. */
+export const FLOORI_WHY: { title: string; text: string }[] = [
+  { title: "Remote-ready", text: "Worked remotely for a US-based SaaS company." },
+  { title: "Fluent in English", text: "Clear communication with international teams." },
+  { title: "Design + video", text: "Static, motion and video from the same hands, with fewer handoffs." },
+  { title: "Designer & journalist", text: "A journalism degree means I think in stories and clear messages." },
+];

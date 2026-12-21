@@ -57,7 +57,9 @@ type NavItem = { href: string; label: import("react").ReactNode; key: string };
 
 /** Menu do site. A proposta comercial usa o mesmo menu com âncoras próprias (`links`), botões extras
     (`actions`) e sem a troca de idioma. */
-export function Navbar({ links, actions, showLanguage = true, logoHref = "/#topo" }: { links?: NavItem[]; actions?: import("react").ReactNode; showLanguage?: boolean; logoHref?: string } = {}) {
+/** `contato`: troca o botão de WhatsApp por outro contato (ex.: e-mail na página em inglês para vagas). */
+type Contato = { href: string; label: string };
+export function Navbar({ links, actions, showLanguage = true, logoHref = "/#topo", contato }: { links?: NavItem[]; actions?: import("react").ReactNode; showLanguage?: boolean; logoHref?: string; contato?: Contato } = {}) {
   const { t } = useLanguage();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
@@ -107,15 +109,14 @@ export function Navbar({ links, actions, showLanguage = true, logoHref = "/#topo
         {showLanguage && <LanguageToggle />}
         {actions}
         <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={t("Falar no WhatsApp")}
+          href={contato?.href ?? WHATSAPP_URL}
+          {...(contato ? {} : { target: "_blank", rel: "noreferrer" })}
+          aria-label={contato?.label ?? t("Falar no WhatsApp")}
           className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-sm font-bold text-primary-foreground transition-transform hover:scale-105 sm:px-4"
         >
-          <MessageCircle className="h-4 w-4" />
-          <span className={compact ? "hidden" : "hidden sm:inline"}><T text="Falar no WhatsApp" /></span>
-          <span className={compact ? "hidden lg:inline" : "hidden"}>WhatsApp</span>
+          {contato ? <Mail className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
+          <span className={compact ? "hidden" : "hidden sm:inline"}>{contato?.label ?? <T text="Falar no WhatsApp" />}</span>
+          <span className={compact ? "hidden lg:inline" : "hidden"}>{contato?.label ?? "WhatsApp"}</span>
         </a>
         <button
           type="button"
@@ -150,13 +151,12 @@ export function Navbar({ links, actions, showLanguage = true, logoHref = "/#topo
               ))}
             </ul>
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
+              href={contato?.href ?? WHATSAPP_URL}
+              {...(contato ? {} : { target: "_blank", rel: "noreferrer" })}
               onClick={close}
               className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 font-bold text-primary-foreground"
             >
-              <MessageCircle className="h-4 w-4" /><T text="Falar no WhatsApp" />
+              {contato ? <><Mail className="h-4 w-4" />{contato.label}</> : <><MessageCircle className="h-4 w-4" /><T text="Falar no WhatsApp" /></>}
             </a>
           </nav>
         )}
@@ -870,7 +870,8 @@ function FooterSlogan() {
   );
 }
 
-export function Footer() {
+/** `contato`: troca o "Vamos conversar" (WhatsApp) por outro contato. */
+export function Footer({ contato }: { contato?: Contato } = {}) {
   const ref = useRef<HTMLElement>(null);
   useHeroParallax(ref);
   const label = "text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground";
@@ -881,8 +882,8 @@ export function Footer() {
       <div className="relative z-10 mx-auto grid max-w-6xl gap-14 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
         <div className="min-w-0">
           <FooterSlogan />
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="group mt-10 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-wide hover:text-primary">
-            <T text="Vamos conversar" />
+          <a href={contato?.href ?? WHATSAPP_URL} {...(contato ? {} : { target: "_blank", rel: "noreferrer" })} className="group mt-10 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-wide hover:text-primary">
+            {contato?.label ?? <T text="Vamos conversar" />}
             <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </a>
         </div>
