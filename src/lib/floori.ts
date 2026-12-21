@@ -102,8 +102,8 @@ export const FLOORI_EMAIL = {
 
 /** Anúncios UGC verticais (vídeos no próprio site). */
 export const FLOORI_UGC: { src: string; poster: string; alt: string }[] = [
-  { src: m("ugc-jenny.mp4"), poster: m("ugc-jenny.webp"), alt: "Vertical UGC ad: a creator unboxes a flooring sample box and shows each sample, with captions" },
-  { src: m("ugc-kody.mp4"), poster: m("ugc-kody.webp"), alt: "Vertical UGC ad: a creator shows flooring samples from a sample box, with captions" },
+  { src: m("ugc-jenny.mp4"), poster: m("ugc-jenny.webp"), alt: "Vertical UGC ad for Kasa Bono: a creator unboxes a flooring sample box and shows each sample, with captions" },
+  { src: m("ugc-kody.mp4"), poster: m("ugc-kody.webp"), alt: "Vertical UGC ad for Kasa Bono: a creator shows flooring samples from a sample box, with captions" },
 ];
 
 /**
