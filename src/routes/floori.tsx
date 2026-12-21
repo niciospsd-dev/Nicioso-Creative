@@ -491,7 +491,7 @@ function UgcAds() {
       <div>
         <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">UGC <em className="font-serif font-normal italic text-primary">ads.</em></h3>
         <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-          Vertical ads for Kasa Bono, a Floori client, built from creator footage: flooring samples shown up close, with on-screen captions in the brand’s green.
+          Vertical UGC ads I edited for Kasa Bono, a Floori client: creator footage of flooring samples shown up close, with on-screen captions in the brand’s green.
         </p>
       </div>
       <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:gap-6">
