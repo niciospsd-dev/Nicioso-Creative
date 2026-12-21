@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Download, LayoutGrid, Image as ImageIcon, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
-import { FixedLanguage } from "@/components/language-provider";
+import { FixedLanguage, useLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, MoreProjectsButton, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -487,17 +487,19 @@ function YouTube({ id, title, big = false }: { id: string; title: string; big?: 
 function UgcAds() {
   const [comSom, setComSom] = useState<number | null>(null);
   return (
-    <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
-      <div>
+    <div className="mt-20">
+      <div className="mb-8 grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
         <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">UGC <em className="font-serif font-normal italic text-primary">ads.</em></h3>
-        <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-          Vertical UGC ads I edited for Kasa Bono, a Floori client: creator footage of flooring samples shown up close, with on-screen captions in the brand’s green.
+        <p className="leading-relaxed text-muted-foreground">
+          Ads I edited from creator footage, for Floori and for Kasa Bono, a Floori client: UGC talking to rug and flooring businesses, a news-style format and sample-box unboxings.
         </p>
       </div>
-      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:gap-6">
+      {/* Mesma altura para todos; a largura sai da proporção (vertical ou quadrado). Rola de lado quando não cabe. */}
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0 lg:gap-5">
         {FLOORI_UGC.map((v, i) => (
-          <li key={v.src} className="w-[72vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+          <li key={v.src} className={`shrink-0 snap-start ${v.ratio === "1/1" ? "w-[74.6vw] sm:w-[23.1rem]" : "w-[42vw] sm:w-[13rem]"}`}>
             <EditVideo {...v} badge="UGC" som={comSom === i} onSom={(on) => setComSom(on ? i : null)} />
+            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">{v.label}</p>
           </li>
         ))}
       </ul>
@@ -547,7 +549,6 @@ function FlooringRefinement() {
           <input type="range" min={0} max={100} value={Math.round(pos)} onChange={(e) => setPos(Number(e.target.value))} aria-label="Compare simulated before and final image" className="mt-3 w-full accent-[var(--primary)]" />
           <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-display text-xl font-bold">{atual.name}</span>
-            <span className="text-xs text-muted-foreground">{r.note}</span>
           </figcaption>
         </figure>
         <ul className="grid grid-cols-3 content-start gap-2 sm:gap-3">
@@ -908,7 +909,8 @@ function RecentEdits() {
           </li>
         ))}
       </ul>
-      <div className="mt-14 flex flex-col items-center gap-4 text-center">
+      <OutrosTrabalhos />
+      <div className="mt-12 flex flex-col items-center gap-4 text-center">
         <p className="text-muted-foreground">Branding, social media, thumbnails and more.</p>
         <MoreProjectsButton covers={projects.slice(0, 3).map((p) => p.cover)} label="See more projects" />
       </div>
@@ -916,7 +918,35 @@ function RecentEdits() {
   );
 }
 
-function EditVideo({ src, poster, alt, som, onSom, badge = "PT-BR" }: { src: string; poster: string; alt: string; som: boolean; onSom: (on: boolean) => void; badge?: string }) {
+/* Miniaturas de outros projetos do portfólio (capas reais), antes do botão "See more projects". */
+const OUTROS = projects.filter((p) => !p.inProduction).slice(0, 8);
+
+function OutrosTrabalhos() {
+  const { t } = useLanguage();
+  return (
+    <ul className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      {OUTROS.map((p) => (
+        <li key={p.slug}>
+          <a
+            href={p.href ?? `/projetos/${p.slug}`}
+            className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <span className="block overflow-hidden rounded-xl border border-border bg-card">
+              <img src={p.cover} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+            </span>
+            <span className="mt-2 flex items-center justify-between gap-2 text-sm font-bold">
+              <span className="truncate">{t(p.title)}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+            </span>
+            <span className="text-xs text-muted-foreground">{t(p.category)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EditVideo({ src, poster, alt, som, onSom, badge = "PT-BR", ratio = "9/16" }: { src: string; poster: string; alt: string; som: boolean; onSom: (on: boolean) => void; badge?: string; ratio?: "9/16" | "1/1" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [tocando, setTocando] = useState(false);
   useEffect(() => {
@@ -932,7 +962,7 @@ function EditVideo({ src, poster, alt, som, onSom, badge = "PT-BR" }: { src: str
   useEffect(() => { if (ref.current) ref.current.muted = !som; }, [som]);
   const btn = "flex h-10 w-10 items-center justify-center rounded-full bg-background/75 text-foreground backdrop-blur transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
   return (
-    <figure className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-40px] shadow-primary/40">
+    <figure style={{ aspectRatio: ratio }} className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-40px] shadow-primary/40">
       <video
         ref={ref}
         src={src}

@@ -101,9 +101,11 @@ export const FLOORI_EMAIL = {
 };
 
 /** Anúncios UGC verticais (vídeos no próprio site). */
-export const FLOORI_UGC: { src: string; poster: string; alt: string }[] = [
-  { src: m("ugc-jenny.mp4"), poster: m("ugc-jenny.webp"), alt: "Vertical UGC ad for Kasa Bono: a creator unboxes a flooring sample box and shows each sample, with captions" },
-  { src: m("ugc-kody.mp4"), poster: m("ugc-kody.webp"), alt: "Vertical UGC ad for Kasa Bono: a creator shows flooring samples from a sample box, with captions" },
+export const FLOORI_UGC: { src: string; poster: string; alt: string; label: string; ratio: "9/16" | "1/1" }[] = [
+  { src: m("ugc-rugs-online.mp4"), poster: m("ugc-rugs-online.webp"), label: "Floori · Rug businesses", ratio: "9/16", alt: "Vertical UGC ad for Floori: a creator talks to rug businesses about selling rugs online, with captions" },
+  { src: m("ugc-floori-news.mp4"), poster: m("ugc-floori-news.webp"), label: "Floori · News format", ratio: "1/1", alt: "Square ad for Floori in a breaking-news format, aimed at flooring and rug companies" },
+  { src: m("ugc-jenny.mp4"), poster: m("ugc-jenny.webp"), label: "Kasa Bono", ratio: "9/16", alt: "Vertical UGC ad for Kasa Bono: a creator unboxes a flooring sample box and shows each sample, with captions" },
+  { src: m("ugc-kody.mp4"), poster: m("ugc-kody.webp"), label: "Kasa Bono", ratio: "9/16", alt: "Vertical UGC ad for Kasa Bono: a creator shows flooring samples from a sample box, with captions" },
 ];
 
 /**
@@ -114,7 +116,6 @@ export const FLOORI_UGC: { src: string; poster: string; alt: string }[] = [
 export const FLOORI_REFINE = {
   title: "Flooring Image Refinement",
   text: "Nine flooring product images from my time at Floori. I worked on the color adjustments, with attention to color, tonal consistency across the set and how each finish reads as a product.",
-  note: "The original unedited files are no longer available. The before view is simulated by lowering saturation, for illustration only.",
   items: [
     { id: "hot-springs", name: "Hot Springs" },
     { id: "augusta", name: "Augusta" },
