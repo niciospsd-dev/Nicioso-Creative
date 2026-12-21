@@ -34,17 +34,44 @@ export type WorkItem = {
   media?: WorkMedia;
 };
 
-/** Espaços reservados: um por formato, em proporções variadas. Troque/adicione à vontade. */
+const m = (f: string) => `/media/floori/${f}`;
+
+/** VSL em destaque (YouTube, não listado) e o vídeo secundário ao lado. */
+export const FLOORI_FEATURED_VIDEO = { id: "lPnKFUa4PmQ", title: "VSL · 4 Easy Steps", caption: "Video sales letter edited at Floori." };
+export const FLOORI_SECOND_VIDEO = { id: "gHKupHPkPBo", title: "VSL · Brazilian market", caption: "Portuguese-language VSL." };
+
+/**
+ * Peças estáticas da galeria (abrem ampliadas). Sem `media`, o item vira um espaço reservado
+ * ("Coming soon"), útil para formatos que ainda vão chegar (email, landing, UI).
+ */
 export const FLOORI_WORK: WorkItem[] = [
-  { format: "video", ratio: "16/9" },
-  { format: "social", ratio: "4/5" },
-  { format: "landing", ratio: "16/9" },
-  { format: "email", ratio: "9/16" },
-  { format: "ads", ratio: "1/1" },
-  { format: "ui", ratio: "4/5" },
-  { format: "video", ratio: "9/16" },
-  { format: "social", ratio: "1/1" },
+  { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-merced.webp"), alt: "Google display ad: Loved by pets" } },
+  { format: "ads", ratio: "1/1", title: "Meta Ads", media: { kind: "image", src: m("meta-08.webp"), alt: "Meta ad: Designed for pets" } },
+  { format: "social", ratio: "1/1", title: "Social media", media: { kind: "image", src: m("social-thanksgiving.webp"), alt: "Thanksgiving social post: Thanksgiving is always better together" } },
+  { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-ithaca.webp"), alt: "Google display ad: For your family" } },
+  { format: "ads", ratio: "1/1", title: "Meta Ads", media: { kind: "image", src: m("meta-15.webp"), alt: "Meta ad: Redeem your 5% off" } },
+  { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-geneva.webp"), alt: "Google display ad: Install. Enjoy. Repeat." } },
+  { format: "ads", ratio: "1/1", title: "Meta Ads", media: { kind: "image", src: m("meta-04.webp"), alt: "Meta ad: Try before you buy, free shipping on samples" } },
+  { format: "ads", ratio: "1/1", title: "Google Ads", media: { kind: "image", src: m("google-myrtle-beach.webp"), alt: "Google display ad: Flat-rate $199 USA ship" } },
 ];
+
+/** Pesquisa de mercado (deck em PDF, 56 páginas): só as páginas feitas por mim e uma de análise. */
+export const FLOORI_RESEARCH = {
+  title: "Top 50 Rug Ads",
+  subtitle: "A guide to creating high-impact campaigns",
+  text: "A research deck analyzing 50 rug ads across Facebook and Instagram: engagement, audience, the features behind each ad, the top hooks and best practices for carousels.",
+  facts: ["56 pages", "Facebook & Instagram", "Market research"],
+  slides: [
+    { src: m("research-01.webp"), alt: "Cover: Top 50 Rug Ads, a guide to creating high-impact campaigns" },
+    { src: m("research-02.webp"), alt: "Ad analysis page: engagement metrics, audience and ad features" },
+    { src: m("research-03.webp"), alt: "Top hooks: five opening lines used by the best rug ads" },
+    { src: m("research-04.webp"), alt: "Carousel ads: five best practices" },
+    { src: m("research-05.webp"), alt: "Closing page: Floori AI Room Visualizer for rug e-commerce" },
+  ],
+};
+
+/** Fora da Floori: edições recentes, no Instagram (código do post: instagram.com/p/<código>/). */
+export const RECENT_EDITS = ["DbN3Dj8R5SY", "DbqLbm6RepL", "Db5mSFvxS6e"];
 
 /** Áreas de atuação (só o que foi de fato feito na Floori). */
 export const FLOORI_EXPERTISE: { title: string; text: string; tags: string[] }[] = [

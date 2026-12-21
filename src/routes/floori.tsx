@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Image as ImageIcon, Linkedin, Mail, Megaphone, MonitorSmartphone, MousePointerClick, Search, Mails, Play, LayoutTemplate } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, Instagram, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { Button } from "@/components/ui/button";
-import { FLOORI_EXPERTISE, FLOORI_OFFER, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, type WorkFormat, type WorkItem } from "@/lib/floori";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
 
 /*
  * Floori Experience: página oculta (nenhum link do site aponta para cá, noindex), em inglês,
@@ -30,6 +31,7 @@ const SECTIONS = [
   { id: "overview", label: "At Floori" },
   { id: "expertise", label: "What I did" },
   { id: "work", label: "Work" },
+  { id: "recent", label: "Recent edits" },
   { id: "for-you", label: "For your team" },
   { id: "closing", label: "Let's talk" },
 ] as const;
@@ -54,6 +56,7 @@ function FlooriPage() {
           <Overview />
           <Expertise />
           <SelectedWork />
+          <RecentEdits />
           <ForYou />
           <Closing />
         </main>
@@ -339,76 +342,242 @@ const FORMAT_ICON: Record<WorkFormat, typeof ImageIcon> = {
 };
 
 function SelectedWork() {
-  const [filter, setFilter] = useState<WorkFormat | typeof ALL>(ALL);
-  const formats = [...new Set(FLOORI_WORK.map((w) => w.format))];
-  const list = filter === ALL ? FLOORI_WORK : FLOORI_WORK.filter((w) => w.format === filter);
-  const chip = (active: boolean) =>
-    `inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/60 hover:text-foreground"}`;
-  const count = (f: WorkFormat) => FLOORI_WORK.filter((w) => w.format === f).length;
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
-      <Cabeca n="03" forte="Selected" destaque="work." />
-      <div className="-mx-4 mb-10 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap" role="group" aria-label="Filter by format">
-          <button type="button" aria-pressed={filter === ALL} onClick={() => setFilter(ALL)} className={chip(filter === ALL)}>
-            All <span className="text-xs opacity-60">{FLOORI_WORK.length}</span>
-          </button>
-          {formats.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chip(filter === f)}>
-              {FORMAT_LABEL[f]} <span className="text-xs opacity-60">{count(f)}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <ul key={filter} className="tab-panel-in columns-1 gap-4 sm:columns-2 lg:columns-3">
-        {list.map((w, i) => (
-          <li key={i} className="mb-4 break-inside-avoid">
-            <WorkCard item={w} />
-          </li>
-        ))}
-      </ul>
+      <Cabeca n="03" forte="Selected" destaque="work.">
+        Video, ads, social and research I made at Floori.
+      </Cabeca>
+      <FeaturedVideo />
+      <Gallery />
+      <ResearchDeck />
     </section>
   );
 }
 
-function WorkCard({ item }: { item: WorkItem }) {
-  const Icon = FORMAT_ICON[item.format];
-  const ratio = item.ratio.replace("/", ":");
+function FeaturedVideo() {
+  const v = FLOORI_FEATURED_VIDEO;
+  const s = FLOORI_SECOND_VIDEO;
   return (
-    <figure className="group">
-      <div className="relative overflow-hidden rounded-xl border border-border bg-card" style={{ aspectRatio: item.ratio }}>
-        {item.media ? <Media media={item.media} /> : (
-          <div className="floori-slot absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-primary/25 p-6 text-center transition-colors group-hover:border-primary/60">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-primary transition-transform duration-300 group-hover:scale-110 motion-reduce:group-hover:scale-100">
-              <Icon className="h-5 w-5" />
-            </span>
-            <span className="font-display text-lg font-bold">{FORMAT_LABEL[item.format]}</span>
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{ratio} · Coming soon</span>
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:items-end lg:gap-10">
+      <figure className="min-w-0">
+        <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-40px] shadow-primary/40">
+          <YouTube id={v.id} title={v.title} big />
+        </div>
+      </figure>
+      <div className="min-w-0">
+        <p className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />Featured
+        </p>
+        <h3 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl">{v.title}</h3>
+        <p className="mt-2 text-muted-foreground">{v.caption}</p>
+        <figure className="mt-8 border-t border-border pt-6">
+          <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
+            <YouTube id={s.id} title={s.title} />
           </div>
-        )}
-        <span className="absolute left-3 top-3 rounded-full bg-background/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-foreground backdrop-blur">{FORMAT_LABEL[item.format]}</span>
+          <figcaption className="mt-3">
+            <p className="font-display text-lg font-bold">{s.title}</p>
+            <p className="text-sm text-muted-foreground">{s.caption}</p>
+          </figcaption>
+        </figure>
       </div>
-      {(item.title || item.caption) && (
-        <figcaption className="mt-3">
-          {item.title && <p className="font-display text-lg font-bold">{item.title}</p>}
-          {item.caption && <p className="mt-1 text-sm text-muted-foreground">{item.caption}</p>}
-        </figcaption>
-      )}
-    </figure>
+    </div>
   );
 }
 
-function Media({ media }: { media: NonNullable<WorkItem["media"]> }) {
+/** YouTube leve: só a capa até a pessoa clicar. */
+function YouTube({ id, title, big = false }: { id: string; title: string; big?: boolean }) {
   const [play, setPlay] = useState(false);
-  if (media.kind === "image") return <img src={media.src} alt={media.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />;
-  if (media.kind === "video") return <video src={media.src} poster={media.poster} aria-label={media.alt} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 h-full w-full object-cover" />;
-  return play ? (
-    <iframe src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1&rel=0`} title={media.alt} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full" />
-  ) : (
-    <button type="button" onClick={() => setPlay(true)} aria-label={`Play: ${media.alt}`} className="absolute inset-0">
-      <img src={`https://i.ytimg.com/vi/${media.id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
-      <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground"><Play className="h-6 w-6 fill-current" /></span></span>
+  if (play) return <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="absolute inset-0 h-full w-full" />;
+  return (
+    <button type="button" onClick={() => setPlay(true)} aria-label={`Play video: ${title}`} className="group absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+      <span className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" aria-hidden />
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className={`flex items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110 motion-reduce:group-hover:scale-100 ${big ? "h-20 w-20" : "h-12 w-12"}`}>
+          <Play className={`fill-current ${big ? "h-7 w-7" : "h-4 w-4"}`} />
+        </span>
+      </span>
     </button>
+  );
+}
+
+function Gallery() {
+  const [filter, setFilter] = useState<WorkFormat | typeof ALL>(ALL);
+  const [aberta, setAberta] = useState<number | null>(null);
+  const formats = [...new Set(FLOORI_WORK.map((w) => w.format))];
+  const list = filter === ALL ? FLOORI_WORK : FLOORI_WORK.filter((w) => w.format === filter);
+  const comMidia = list.filter((w) => w.media?.kind === "image");
+  const chip = (active: boolean) =>
+    `inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/60 hover:text-foreground"}`;
+  const count = (f: WorkFormat) => FLOORI_WORK.filter((w) => w.format === f).length;
+  return (
+    <div className="mt-20">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h3 className="font-display text-2xl font-bold sm:text-3xl">Ads <em className="text-primary">&amp; social.</em></h3>
+        {formats.length > 1 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by format">
+            <button type="button" aria-pressed={filter === ALL} onClick={() => setFilter(ALL)} className={chip(filter === ALL)}>
+              All <span className="text-xs opacity-60">{FLOORI_WORK.length}</span>
+            </button>
+            {formats.map((f) => (
+              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chip(filter === f)}>
+                {FORMAT_LABEL[f]} <span className="text-xs opacity-60">{count(f)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <ul key={filter} className="tab-panel-in grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        {list.map((w, i) => (
+          <li key={`${w.format}-${i}`}>
+            {w.media?.kind === "image" ? (
+              <button type="button" onClick={() => setAberta(comMidia.indexOf(w))} aria-label={`Open: ${w.media.alt}`} className="group relative block w-full overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" style={{ aspectRatio: w.ratio }}>
+                <img src={w.media.src} alt={w.media.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
+                <span className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
+                <span className="absolute left-2.5 top-2.5 rounded-full bg-background/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">{w.title ?? FORMAT_LABEL[w.format]}</span>
+                <span className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden><Maximize2 className="h-4 w-4" /></span>
+              </button>
+            ) : <WorkCard item={w} />}
+          </li>
+        ))}
+      </ul>
+      <Lightbox items={comMidia} index={aberta} onIndex={setAberta} />
+    </div>
+  );
+}
+
+function Lightbox({ items, index, onIndex }: { items: WorkItem[]; index: number | null; onIndex: (i: number | null) => void }) {
+  const item = index === null ? null : items[index];
+  const media = item?.media?.kind === "image" ? item.media : null;
+  const go = (d: number) => index !== null && onIndex((index + d + items.length) % items.length);
+  const nav = "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
+  return (
+    <Dialog open={!!media} onOpenChange={(o) => !o && onIndex(null)}>
+      <DialogContent
+        className="max-w-[min(92vw,44rem)] border-border bg-background p-3 sm:p-4"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        }}
+      >
+        {media && item && (<>
+          <DialogTitle className="sr-only">{media.alt}</DialogTitle>
+          <div className="relative">
+            <img key={media.src} src={media.src} alt={media.alt} className="tab-panel-in max-h-[78vh] w-full rounded-lg object-contain" />
+            {items.length > 1 && <>
+              <button type="button" onClick={() => go(-1)} aria-label="Previous" className={`${nav} left-2`}><ChevronLeft className="h-5 w-5" /></button>
+              <button type="button" onClick={() => go(1)} aria-label="Next" className={`${nav} right-2`}><ChevronRight className="h-5 w-5" /></button>
+            </>}
+          </div>
+          <p className="px-1 pt-2 font-display text-xl font-bold">{item.title ?? FORMAT_LABEL[item.format]}<span className="ml-3 text-sm font-normal tabular-nums text-muted-foreground">{(index ?? 0) + 1} / {items.length}</span></p>
+        </>)}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** Espaço reservado (item sem `media`). */
+function WorkCard({ item }: { item: WorkItem }) {
+  const Icon = FORMAT_ICON[item.format];
+  return (
+    <div className="group relative overflow-hidden rounded-xl border border-border bg-card" style={{ aspectRatio: item.ratio }}>
+      <div className="floori-slot absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-primary/25 p-6 text-center transition-colors group-hover:border-primary/60">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-primary"><Icon className="h-5 w-5" /></span>
+        <span className="font-display text-lg font-bold">{FORMAT_LABEL[item.format]}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Coming soon</span>
+      </div>
+    </div>
+  );
+}
+
+/* Pesquisa: o deck aparece como um visualizador de slides (setas, miniaturas e teclado). */
+function ResearchDeck() {
+  const r = FLOORI_RESEARCH;
+  const [i, setI] = useState(0);
+  const n = r.slides.length;
+  const slide = r.slides[i] ?? r.slides[0]!;
+  const go = (d: number) => setI((x) => (x + d + n) % n);
+  const nav = "flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
+  return (
+    <div className="mt-24 grid gap-10 border-t border-border pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-12">
+      <div className="min-w-0 lg:pt-4">
+        <h3 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{r.title} <em className="text-primary">research.</em></h3>
+        <p className="mt-2 font-bold">{r.subtitle}</p>
+        <p className="mt-4 leading-relaxed text-muted-foreground">{r.text}</p>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {r.facts.map((f) => <li key={f} className="rounded-full border border-border px-3 py-1 text-xs font-bold text-muted-foreground">{f}</li>)}
+        </ul>
+      </div>
+      <div
+        className="min-w-0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={`${r.title} slides`}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        }}
+      >
+        <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-card">
+          <img key={slide.src} src={slide.src} alt={slide.alt} loading="lazy" className="tab-panel-in absolute inset-0 h-full w-full object-contain" />
+        </div>
+        <div className="mt-4 flex items-center gap-3">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous slide" className={nav}><ChevronLeft className="h-5 w-5" /></button>
+          <ol className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
+            {r.slides.map((s, k) => (
+              <li key={s.src} className="shrink-0">
+                <button type="button" onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} aria-current={k === i ? "true" : undefined} className={`block w-20 overflow-hidden rounded-md border-2 transition-all sm:w-24 ${k === i ? "border-primary" : "border-transparent opacity-50 hover:opacity-100"}`}>
+                  <img src={s.src} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <span className="hidden text-sm font-bold tabular-nums text-muted-foreground sm:inline">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+          <button type="button" onClick={() => go(1)} aria-label="Next slide" className={nav}><ChevronRight className="h-5 w-5" /></button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------ BEYOND FLOORI ---------------------------- */
+/* Edições recentes, fora da Floori, direto do Instagram (o embed.js ajusta a altura de cada post). */
+
+declare global { interface Window { instgrm?: { Embeds: { process: () => void } } } }
+
+function RecentEdits() {
+  useEffect(() => {
+    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+    if (document.getElementById("ig-embed")) return;
+    const s = document.createElement("script");
+    s.id = "ig-embed";
+    s.async = true;
+    s.src = "https://www.instagram.com/embed.js";
+    document.body.appendChild(s);
+  }, []);
+  return (
+    <section id="recent" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
+      <Cabeca n="04" forte="Beyond" destaque="Floori.">
+        Not Floori work: recent videos I edited, in a faster, more current style.
+      </Cabeca>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:mx-0 xl:grid xl:grid-cols-3 xl:overflow-visible xl:px-0">
+        {RECENT_EDITS.map((code) => (
+          <li key={code} className="w-[340px] max-w-[85vw] shrink-0 snap-center xl:w-auto xl:max-w-none">
+            <blockquote
+              className="instagram-media"
+              data-instgrm-permalink={`https://www.instagram.com/p/${code}/`}
+              data-instgrm-version="14"
+              style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, margin: 0, minWidth: 0, maxWidth: 540, width: "100%", padding: 0 }}
+            >
+              <a href={`https://www.instagram.com/p/${code}/`} target="_blank" rel="noopener noreferrer" className="flex aspect-[4/5] flex-col items-center justify-center gap-3 p-6 text-center text-sm font-bold text-muted-foreground hover:text-primary">
+                <Instagram className="h-8 w-8 text-primary" />View this video on Instagram
+              </a>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -418,7 +587,7 @@ function ForYou() {
   return (
     <section id="for-you" className="scroll-mt-24 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
-        <Cabeca n="04" forte="What I can do" destaque="for your team.">
+        <Cabeca n="05" forte="What I can do" destaque="for your team.">
           The same skills, pointed at your product.
         </Cabeca>
         <ol className="border-b border-border">
@@ -462,7 +631,7 @@ function Closing() {
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:py-32">
         <div>
           <div className="flex items-baseline gap-4">
-            <span aria-hidden className="font-serif text-5xl italic leading-none text-primary/70 sm:text-6xl">05</span>
+            <span aria-hidden className="font-serif text-5xl italic leading-none text-primary/70 sm:text-6xl">06</span>
             <Titulo className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl" forte="Let’s make your product" destaque="impossible to ignore." />
           </div>
         </div>
