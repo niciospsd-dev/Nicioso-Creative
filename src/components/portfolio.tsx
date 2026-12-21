@@ -463,32 +463,40 @@ export function ProjectsSection() {
         </div>
         <ProjectCardGrid projects={HOME_PROJECTS} />
         <div className="mt-14 flex justify-center">
-          <Link
-            to="/projetos"
-            className="group relative inline-flex items-center gap-5 overflow-hidden rounded-full border border-primary/50 py-3 pl-4 pr-7 font-bold text-foreground transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
-            <span aria-hidden className="relative block h-10 w-[5.25rem]">
-              {MORE_PROJECTS.slice(0, 3).map((p, k) => (
-                <img
-                  key={p.slug}
-                  src={p.cover}
-                  alt=""
-                  loading="lazy"
-                  className="more-stack absolute left-0 top-0 h-10 w-10 rounded-md object-cover shadow-lg shadow-black/40 ring-1 ring-black/20"
-                  style={{ "--i": k, zIndex: 3 - k } as import("react").CSSProperties}
-                />
-              ))}
-            </span>
-            <span className="relative flex items-baseline gap-2 transition-colors duration-300 group-hover:text-primary-foreground">
-              <T text="Ver mais projetos" />
-              {MORE_PROJECTS.length > 0 && <span className="text-sm font-medium opacity-70 tabular-nums">+{MORE_PROJECTS.length}</span>}
-            </span>
-            <ArrowUpRight aria-hidden className="relative h-5 w-5 text-primary transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-none" />
-          </Link>
+          <MoreProjectsButton covers={MORE_PROJECTS.slice(0, 3).map((p) => p.cover)} extra={MORE_PROJECTS.length} />
         </div>
       </div>
     </section>
+  );
+}
+
+/** Botão "Ver mais projetos" com a pilha de capas que abre em leque no hover/foco. `label` já traduzido
+    (a página em inglês da Floori passa o texto dela); `extra` mostra "+N". */
+export function MoreProjectsButton({ covers, extra, label }: { covers: string[]; extra?: number; label?: string }) {
+  return (
+    <Link
+      to="/projetos"
+      className="group relative inline-flex items-center gap-5 overflow-hidden rounded-full border border-primary/50 py-3 pl-4 pr-7 font-bold text-foreground transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    >
+      <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
+      <span aria-hidden className="relative block h-10 w-[5.25rem]">
+        {covers.slice(0, 3).map((src, k) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            loading="lazy"
+            className="more-stack absolute left-0 top-0 h-10 w-10 rounded-md object-cover shadow-lg shadow-black/40 ring-1 ring-black/20"
+            style={{ "--i": k, zIndex: 3 - k } as import("react").CSSProperties}
+          />
+        ))}
+      </span>
+      <span className="relative flex items-baseline gap-2 transition-colors duration-300 group-hover:text-primary-foreground">
+        {label ?? <T text="Ver mais projetos" />}
+        {!!extra && <span className="text-sm font-medium opacity-70 tabular-nums">+{extra}</span>}
+      </span>
+      <ArrowUpRight aria-hidden className="relative h-5 w-5 text-primary transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-none" />
+    </Link>
   );
 }
 

@@ -3,9 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
-import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
+import { EMAIL, Footer, MoreProjectsButton, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { projects } from "@/lib/projects";
 import { FLOORI_EXPERTISE, FLOORI_FEATURED_VIDEO, FLOORI_OFFER, FLOORI_RESEARCH, FLOORI_SECOND_VIDEO, FLOORI_WHY, FLOORI_WORK, FORMAT_LABEL, RECENT_EDITS, type WorkFormat, type WorkItem } from "@/lib/floori";
 
 /*
@@ -538,11 +539,9 @@ function RecentEdits() {
           </li>
         ))}
       </ul>
-      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-8">
+      <div className="mt-14 flex flex-col items-center gap-4 text-center">
         <p className="text-muted-foreground">Branding, social media, thumbnails and more.</p>
-        <Button asChild size="lg" variant="outline" className="group h-auto rounded-full px-6 py-3 font-bold hover:border-primary sm:ml-auto">
-          <Link to="/projetos">See more projects<ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
-        </Button>
+        <MoreProjectsButton covers={projects.slice(0, 3).map((p) => p.cover)} label="See more projects" />
       </div>
     </section>
   );
