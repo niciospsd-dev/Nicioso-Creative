@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ChevronsLeftRight, Clapperboard, Image as ImageIcon, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clapperboard, Image as ImageIcon, LayoutTemplate, Linkedin, Mail, Mails, Maximize2, Megaphone, MonitorSmartphone, MousePointerClick, Play, Search, Volume2, VolumeX } from "lucide-react";
 import { Asterisk } from "@/components/asterisk";
 import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText } from "@/components/portfolio";
@@ -92,7 +92,7 @@ function FlooriHero() {
             </a>
           </div>
         </div>
-        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"><RoomVisual /></div>
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"><HeroStack /></div>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-6 text-sm sm:grid-cols-4 lg:col-start-1 lg:row-start-2 lg:grid-cols-2 lg:self-end">
           <Fato rotulo="Role" valor="Graphic Designer" />
           <Fato rotulo="Period" valor="Apr 2024 – Feb 2025" />
@@ -113,220 +113,91 @@ function Fato({ rotulo, valor }: { rotulo: string; valor: string }) {
   );
 }
 
-/* ----------------------------- ROOM VISUAL ------------------------------ */
-/* Ilustração (não é peça da Floori): um cômodo em perspectiva, em antes e depois, como um
-   visualizador de ambientes. */
+/* ------------------------------- HERO STACK ------------------------------ */
+/* Pilha com as peças reais da Floori (anúncios e post). A da frente sai a cada poucos segundos e
+   revela a próxima; arrastar para o lado, clicar ou usar as setas também passa. Para ao passar o
+   mouse. Sem animação para quem pediu menos movimento (só troca). */
 
-const MATERIALS = [
-  { key: "hardwood", label: "Hardwood" },
-  { key: "tile", label: "Tile" },
-  { key: "paint", label: "Paint" },
-] as const;
-type Material = (typeof MATERIALS)[number]["key"];
+const PILHA = FLOORI_WORK.filter((w) => w.media?.kind === "image");
+const GIRO = [0, -5, 4, -8];
 
-/* O cômodo pronto é claro e iluminado, para contrastar com a planta escura do "antes". */
-const FILLS: Record<Material, { floor: string; back: string; side: string; ceil: string }> = {
-  hardwood: { floor: "fill-primary/60", back: "fill-foreground/90", side: "fill-foreground/75", ceil: "fill-foreground/60" },
-  tile: { floor: "fill-foreground/55", back: "fill-foreground/90", side: "fill-foreground/75", ceil: "fill-foreground/60" },
-  paint: { floor: "fill-foreground/45", back: "fill-primary", side: "fill-primary/80", ceil: "fill-foreground/60" },
-};
-
-/** Ponto na linha `k` de `n` do piso, na profundidade `d` (0 = fundo, 1 = frente). */
-const px = (k: number, n: number, d: number) => (80 + (240 * k) / n) * (1 - d) + ((400 * k) / n) * d;
-const py = (d: number) => 190 + 110 * d;
-
-function floorLines(n: number) {
-  return Array.from({ length: n - 1 }, (_, i) => ({ x1: px(i + 1, n, 0), x2: px(i + 1, n, 1) }));
-}
-const PLANKS = floorLines(9);
-const PLANK_JOINTS = Array.from({ length: 9 }, (_, k) => {
-  const d = (((k * 37) % 9) / 9) * 0.8 + 0.1;
-  return { x1: px(k, 9, d), x2: px(k + 1, 9, d), y: py(d) };
-});
-const TILE_COLS = floorLines(6);
-const TILE_ROWS = [0.09, 0.22, 0.39, 0.6, 0.86].map((d) => ({ x1: px(0, 1, d), x2: px(1, 1, d), y: py(d) }));
-
-/* Antes e depois: o mesmo cômodo em planta (linhas verdes, cotas) e pronto (piso, parede, luz,
-   móveis). A linha verde anda sozinha até a pessoa arrastar, tocar ou usar as setas do teclado. */
-function RoomVisual() {
-  const [material, setMaterial] = useState<Material>("hardwood");
-  const [pos, setPos] = useState(50);
-  const [auto, setAuto] = useState(true);
-  const stage = useRef<HTMLDivElement>(null);
-  const arrastando = useRef(false);
+function HeroStack() {
+  const n = PILHA.length;
+  const [topo, setTopo] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  const [mexeu, setMexeu] = useState(false);
+  const inicioX = useRef<number | null>(null);
+  const ir = (d: number) => setTopo((t) => (t + d + n) % n);
 
   useEffect(() => {
-    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = (t: number) => {
-      setPos(50 + 30 * Math.sin((t - t0) / 1700));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    // Enquanto anda sozinha, o acabamento do "depois" também troca de tempos em tempos.
-    const id = window.setInterval(() => {
-      setMaterial((m) => MATERIALS[(MATERIALS.findIndex((x) => x.key === m) + 1) % MATERIALS.length]?.key ?? "hardwood");
-    }, 5300);
-    return () => { cancelAnimationFrame(raf); window.clearInterval(id); };
-  }, [auto]);
+    if (pausa || mexeu || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => ir(1), 3200);
+    return () => window.clearInterval(id);
+  }, [pausa, mexeu]);
 
-  const moverPara = (clientX: number) => {
-    const r = stage.current?.getBoundingClientRect();
-    if (!r) return;
-    setPos(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
-  };
-  const f = FILLS[material];
-  const fill = "transition-[fill] duration-700 ease-out";
-  const layer = (on: boolean) => `transition-opacity duration-700 ${on ? "opacity-100" : "opacity-0"}`;
-  const corte = (pos / 100) * 400;
-
+  const atual = PILHA[topo];
+  const btn = "flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-primary";
   return (
-    <figure className="relative min-w-0">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card/60 shadow-[0_40px_100px_-50px] shadow-primary/50">
-        <div className="flex items-center gap-2 border-b border-border px-4 py-3 text-xs text-muted-foreground">
-          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" aria-hidden />
-          <span className="font-bold uppercase tracking-[0.18em]">Room preview</span>
-          <span className="ml-auto font-bold text-foreground">{MATERIALS.find((m) => m.key === material)?.label}</span>
-        </div>
-        <div
-          ref={stage}
-          role="slider"
-          tabIndex={0}
-          aria-label="Before and after: drag to compare the empty room with the finished room"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(pos)}
-          aria-valuetext={`${Math.round(100 - pos)}% finished`}
-          onPointerDown={(e) => { setAuto(false); arrastando.current = true; e.currentTarget.setPointerCapture(e.pointerId); moverPara(e.clientX); }}
-          onPointerMove={(e) => { if (arrastando.current) moverPara(e.clientX); }}
-          onPointerUp={() => { arrastando.current = false; }}
-          onPointerCancel={() => { arrastando.current = false; }}
-          onKeyDown={(e) => {
-            const passo = e.shiftKey ? 20 : 5;
-            if (e.key === "ArrowLeft") { e.preventDefault(); setAuto(false); setPos((p) => Math.max(0, p - passo)); }
-            if (e.key === "ArrowRight") { e.preventDefault(); setAuto(false); setPos((p) => Math.min(100, p + passo)); }
-          }}
-          className="relative cursor-ew-resize touch-pan-y select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
-        >
-          <svg viewBox="0 0 400 300" className="block w-full" aria-hidden>
-            <defs>
-              <clipPath id="room-depois"><rect x={corte} y="0" width={400 - corte} height="300" /></clipPath>
-              <linearGradient id="room-luz" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="var(--foreground)" stopOpacity="0.16" />
-                <stop offset="1" stopColor="var(--foreground)" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-
-            {/* ANTES: planta em linhas, com grade no piso e cotas */}
-            <g>
-              <rect width="400" height="300" className="fill-background" />
-              <g className="stroke-primary/20" strokeWidth="0.75">
-                {floorLines(8).map((l, i) => <line key={i} x1={l.x1} y1={190} x2={l.x2} y2={300} />)}
-                {[0.12, 0.28, 0.48, 0.74].map((d) => <line key={d} x1={px(0, 1, d)} y1={py(d)} x2={px(1, 1, d)} y2={py(d)} />)}
-              </g>
-              <g className="fill-none stroke-primary" strokeWidth="1.25">
-                <polygon points="80,40 320,40 320,190 80,190" />
-                <line x1="0" y1="0" x2="80" y2="40" /><line x1="400" y1="0" x2="320" y2="40" />
-                <line x1="0" y1="300" x2="80" y2="190" /><line x1="400" y1="300" x2="320" y2="190" />
-              </g>
-              <rect x="196" y="68" width="92" height="84" className="fill-none stroke-primary/70" strokeWidth="1" strokeDasharray="4 3" />
-              <polygon points="28,252 28,96 58,82 58,208" className="fill-none stroke-primary/70" strokeWidth="1" strokeDasharray="4 3" />
-              <g className="stroke-primary/60" strokeWidth="0.75">
-                <line x1="80" y1="28" x2="320" y2="28" /><line x1="80" y1="24" x2="80" y2="32" /><line x1="320" y1="24" x2="320" y2="32" />
-                <line x1="334" y1="40" x2="334" y2="190" /><line x1="330" y1="40" x2="338" y2="40" /><line x1="330" y1="190" x2="338" y2="190" />
-              </g>
-              <text x="200" y="23" textAnchor="middle" className="fill-primary font-sans" fontSize="8" fontWeight="700" letterSpacing="1">4.80 M</text>
-              <text x="342" y="118" className="fill-primary font-sans" fontSize="8" fontWeight="700" letterSpacing="1">2.70 M</text>
-              <text x="92" y="182" className="fill-primary/70 font-sans" fontSize="7" fontWeight="700" letterSpacing="1.5">ROOM 01 · EMPTY</text>
-            </g>
-
-            {/* DEPOIS: acabamentos, luz e móveis */}
-            <g clipPath="url(#room-depois)">
-              <rect width="400" height="300" className="fill-background" />
-              <polygon points="0,0 400,0 320,40 80,40" className={`${f.ceil} ${fill}`} />
-              <polygon points="0,0 80,40 80,190 0,300" className={`${f.side} ${fill}`} />
-              <polygon points="400,0 320,40 320,190 400,300" className={`${f.side} ${fill}`} />
-              <polygon points="80,40 320,40 320,190 80,190" className={`${f.back} ${fill}`} />
-              <polygon points="80,190 320,190 400,300 0,300" className={`${f.floor} ${fill}`} />
-              <g className={`stroke-background/45 ${layer(material === "hardwood")}`} strokeWidth="1">
-                {PLANKS.map((l, i) => <line key={i} x1={l.x1} y1={190} x2={l.x2} y2={300} />)}
-                {PLANK_JOINTS.map((l, i) => <line key={`j${i}`} x1={l.x1} y1={l.y} x2={l.x2} y2={l.y} />)}
-              </g>
-              <g className={`stroke-background/35 ${layer(material === "tile")}`} strokeWidth="1.5">
-                {TILE_COLS.map((l, i) => <line key={i} x1={l.x1} y1={190} x2={l.x2} y2={300} />)}
-                {TILE_ROWS.map((l, i) => <line key={`r${i}`} x1={l.x1} y1={l.y} x2={l.x2} y2={l.y} />)}
-              </g>
-              {/* sombra nos cantos, janela, porta e rodapé */}
-              <polygon points="80,40 80,190 0,300 0,0" className="fill-background/10" />
-              <rect x="196" y="68" width="92" height="84" rx="2" className="fill-background/45 stroke-background" strokeWidth="3" />
-              <line x1="242" y1="68" x2="242" y2="152" className="stroke-background" strokeWidth="3" />
-              <polygon points="28,252 28,96 58,82 58,208" className="fill-background/40" />
-              <circle cx="52" cy="168" r="2" className="fill-foreground/80" />
-              <line x1="80" y1="187" x2="320" y2="187" className="stroke-background/25" strokeWidth="3" />
-              {/* luz da janela */}
-              <polygon points="196,152 288,152 340,300 190,300" fill="url(#room-luz)" />
-              {/* tapete */}
-              <ellipse cx="190" cy="248" rx="92" ry="22" className="fill-background/30" />
-              <ellipse cx="190" cy="248" rx="80" ry="17" className="fill-none stroke-foreground/40" strokeWidth="1.5" />
-              {/* sofá */}
-              <ellipse cx="140" cy="190" rx="56" ry="5" className="fill-background/25" />
-              <rect x="96" y="150" width="88" height="22" rx="5" className="fill-card" />
-              <rect x="90" y="166" width="100" height="22" rx="6" className="fill-secondary" />
-              <rect x="88" y="160" width="12" height="28" rx="5" className="fill-card" />
-              <rect x="180" y="160" width="12" height="28" rx="5" className="fill-card" />
-              <rect x="104" y="154" width="22" height="14" rx="4" className="fill-primary/80" />
-              {/* planta */}
-              <path d="M300 186 l-4 -20 h20 l-4 20 z" className="fill-card" />
-              <g className="fill-secondary">
-                <ellipse cx="300" cy="150" rx="6" ry="16" transform="rotate(-25 300 150)" />
-                <ellipse cx="314" cy="146" rx="6" ry="18" transform="rotate(20 314 146)" />
-                <ellipse cx="307" cy="140" rx="5" ry="20" />
-              </g>
-              <text x="392" y="292" textAnchor="end" className="fill-background/80 font-sans" fontSize="7" fontWeight="700" letterSpacing="1.5">ROOM 01 · FINISHED</text>
-            </g>
-          </svg>
-
-          {/* rótulos e alça */}
-          <span className={`pointer-events-none absolute left-3 top-3 rounded-full border border-primary/40 bg-background/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary backdrop-blur transition-opacity ${pos < 14 ? "opacity-0" : "opacity-100"}`}>Before</span>
-          <span className={`pointer-events-none absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-foreground transition-opacity ${pos > 86 ? "opacity-0" : "opacity-100"}`}>After</span>
-          <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-primary shadow-[0_0_18px] shadow-primary" style={{ left: `${pos}%` }}>
-            <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background/60">
-              <ChevronsLeftRight className="h-5 w-5" />
-            </span>
-          </div>
-          {auto && (
-            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-background/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground backdrop-blur">Drag to compare</span>
-          )}
-        </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-border p-3" role="group" aria-label="Finish">
-          {MATERIALS.map((m) => (
-            <button
-              key={m.key}
-              type="button"
-              aria-pressed={material === m.key}
-              onClick={() => { setAuto(false); setMaterial(m.key); setPos((p) => Math.min(p, 35)); }}
-              className={`group inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${material === m.key ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/60 hover:text-foreground"}`}
+    <figure
+      className="relative mx-auto w-full max-w-[34rem] min-w-0"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setPausa(true); }}
+      onPointerLeave={() => setPausa(false)}
+    >
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Work made at Floori"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") { e.preventDefault(); setMexeu(true); ir(-1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); setMexeu(true); ir(1); }
+        }}
+        onPointerDown={(e) => { inicioX.current = e.clientX; }}
+        onPointerUp={(e) => {
+          if (inicioX.current === null) return;
+          const dx = e.clientX - inicioX.current;
+          inicioX.current = null;
+          setMexeu(true);
+          ir(Math.abs(dx) > 40 ? (dx < 0 ? 1 : -1) : 1);
+        }}
+        className="relative mx-auto aspect-square w-[86%] cursor-grab touch-pan-y select-none rounded-2xl sm:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:cursor-grabbing"
+      >
+        <span aria-hidden className="absolute -inset-6 rounded-[2rem] bg-primary/15 blur-3xl" />
+        {PILHA.map((w, i) => {
+          const d = (i - topo + n) % n;
+          const saindo = d === n - 1;
+          const visivel = d < GIRO.length;
+          const style: CSSProperties = saindo
+            ? { transform: "translate(-115%, 6%) rotate(-16deg)", opacity: 0, zIndex: 20 }
+            : {
+                transform: `translate(${Math.min(d, 3) * 14}px, ${Math.min(d, 3) * -12}px) rotate(${GIRO[Math.min(d, 3)]}deg) scale(${1 - Math.min(d, 3) * 0.05})`,
+                opacity: visivel ? 1 : 0,
+                zIndex: 10 - Math.min(d, 9),
+              };
+          return (
+            <div
+              key={w.media?.kind === "image" ? w.media.src : i}
+              aria-hidden={d !== 0}
+              style={style}
+              className="absolute inset-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none"
             >
-              <Swatch material={m.key} />
-              {m.label}
-            </button>
-          ))}
-        </div>
+              {w.media?.kind === "image" && <img src={w.media.src} alt={d === 0 ? w.media.alt : ""} draggable={false} loading={d < 3 ? "eager" : "lazy"} className="h-full w-full object-cover" />}
+            </div>
+          );
+        })}
       </div>
+      <figcaption className="mt-8 flex items-center gap-3">
+        <button type="button" onClick={() => { setMexeu(true); ir(-1); }} aria-label="Previous piece" className={btn}><ChevronLeft className="h-5 w-5" /></button>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-display text-lg font-bold">{atual?.title ?? "Floori"} <span className="ml-1 text-sm font-normal tabular-nums text-muted-foreground">{String(topo + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span></p>
+          <div className="mt-2 flex gap-1" aria-hidden>
+            {PILHA.map((w, i) => <span key={i} className={`h-0.5 flex-1 rounded-full transition-colors duration-500 ${i === topo ? "bg-primary" : "bg-border"}`} />)}
+          </div>
+        </div>
+        <button type="button" onClick={() => { setMexeu(true); ir(1); }} aria-label="Next piece" className={btn}><ChevronRight className="h-5 w-5" /></button>
+      </figcaption>
     </figure>
   );
-}
-
-function Swatch({ material }: { material: Material }) {
-  const base = "h-4 w-4 shrink-0 rounded-full border border-current/30";
-  const style: CSSProperties =
-    material === "hardwood"
-      ? { background: "repeating-linear-gradient(90deg, color-mix(in oklch, var(--primary) 45%, var(--card)) 0 4px, color-mix(in oklch, var(--primary) 25%, var(--card)) 4px 6px)" }
-      : material === "tile"
-        ? { background: "conic-gradient(var(--foreground) 25%, var(--muted-foreground) 0 50%, var(--foreground) 0 75%, var(--muted-foreground) 0) 0 0 / 8px 8px" }
-        : { background: "var(--primary)" };
-  return <span aria-hidden className={base} style={style} />;
 }
 
 /* ---------------------------- SECTION HEADER ----------------------------- */
