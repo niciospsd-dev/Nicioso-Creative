@@ -218,70 +218,121 @@ function Cabeca({ n, forte, destaque, children }: { n: string; forte: string; de
 
 /* -------------------------------- OVERVIEW ------------------------------- */
 
+/* Tópico 1 como história de rolagem: cada frase acende quando chega ao centro da tela, o visual
+   ao lado troca para uma peça real e a barra do período avança junto. Fatos do próprio guia. */
+const STORY: { forte: string; destaque: string; resto?: string; texto: string; img: string; alt: string }[] = [
+  {
+    forte: "Shoppers can't picture",
+    destaque: "a floor from a swatch.",
+    texto: "Choosing flooring, surfaces or paint online means guessing how they'll look at home. That doubt stalls sales and drives returns.",
+    img: "meta-08.webp",
+    alt: "Floori ad: Designed for pets",
+  },
+  {
+    forte: "Floori shows it",
+    destaque: "in their own room.",
+    texto: "An AI Room Visualizer for flooring, surfaces and paint, plugged straight into WooCommerce and Shopify stores.",
+    img: "meta-04.webp",
+    alt: "Floori ad: Try before you buy",
+  },
+  {
+    forte: "Retailers sell more,",
+    destaque: "with fewer returns.",
+    texto: "That's the promise: maximize sales and minimize returns, by letting people see the finish before they buy it.",
+    img: "meta-15.webp",
+    alt: "Floori ad: Redeem your 5% off",
+  },
+  {
+    forte: "I designed the marketing",
+    destaque: "that told that story.",
+    texto: "As Graphic Designer: social media, email marketing, landing pages and ads; video from short ads to VSLs; UI focused on engagement and conversion; and market and trend research for the team.",
+    img: "vsl-cover.webp",
+    alt: "Cover of a Floori video sales letter",
+  },
+];
+
 function Overview() {
+  const [ativo, setAtivo] = useState(0);
+  const refs = useRef<(HTMLLIElement | null)[]>([]);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) if (e.isIntersecting) setAtivo(Number((e.target as HTMLElement).dataset["i"]));
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    for (const el of refs.current) if (el) io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const progresso = (ativo + 1) / STORY.length;
+
   return (
     <section id="overview" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6 lg:py-32">
       <Cabeca n="01" forte="At Floori," destaque="and my role." />
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-display text-3xl font-bold leading-tight sm:text-4xl">
-            Floori builds <em className="text-primary">room visualization</em> technology.
-          </p>
-          <p className="mt-6 leading-relaxed text-muted-foreground">
-            A SaaS company focused on visualizing spaces with flooring, surfaces and paint, helping people see a finish in a room before they choose it.
-          </p>
-        </div>
-        <div className="space-y-10">
-          <p className="text-lg leading-relaxed">
-            As Graphic Designer, I worked across the formats that marketing runs on: social media, email marketing, landing pages and ads. I also edited video, from short ads to VSLs, designed UI elements focused on engagement and conversion, and supported the team with market and trend research.
-          </p>
-          <FlooriGlance />
+      <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <ol className="lg:py-[12vh]">
+          {STORY.map((s, i) => {
+            const on = i === ativo;
+            return (
+              <li
+                key={s.forte}
+                ref={(el) => { refs.current[i] = el; }}
+                data-i={i}
+                className="flex flex-col justify-center py-10 lg:min-h-[42vh] lg:py-0"
+              >
+                <div className="flex items-start gap-5 sm:gap-8">
+                <span aria-hidden className={`mt-1 font-serif text-2xl italic transition-colors duration-500 sm:text-3xl ${on ? "text-primary" : "text-muted-foreground/30"}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className={`transition-[opacity,transform,filter] duration-700 motion-reduce:transition-none ${on ? "opacity-100 blur-0" : "opacity-25 blur-[1.5px] lg:translate-x-2"}`}>
+                  <p className="font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+                    {s.forte} <em className="font-serif font-normal italic text-primary">{s.destaque}</em>
+                  </p>
+                  <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground sm:text-lg">{s.texto}</p>
+                  <img src={`/media/floori/${s.img}`} alt={s.alt} loading="lazy" className="mt-6 aspect-square w-40 rounded-xl border border-border object-cover lg:hidden" />
+                </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="hidden lg:block">
+          <div className="sticky top-28 space-y-6">
+            <div className="relative aspect-square overflow-hidden rounded-3xl border border-border bg-card shadow-[0_30px_80px_-30px] shadow-primary/30">
+              {STORY.map((s, i) => (
+                <img
+                  key={s.img}
+                  src={`/media/floori/${s.img}`}
+                  alt={i === ativo ? s.alt : ""}
+                  aria-hidden={i !== ativo}
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-700 motion-reduce:transition-none ${i === ativo ? "scale-100 opacity-100 blur-0" : i < ativo ? "-translate-y-6 scale-105 opacity-0 blur-sm" : "translate-y-6 scale-105 opacity-0 blur-sm"}`}
+                />
+              ))}
+              <span className="absolute left-4 top-4 rounded-full bg-background/80 px-3 py-1 text-xs font-bold tabular-nums backdrop-blur">
+                {String(ativo + 1).padStart(2, "0")} / {String(STORY.length).padStart(2, "0")}
+              </span>
+            </div>
+            <Periodo progresso={progresso} />
+          </div>
         </div>
       </div>
+      <div className="mt-6 lg:hidden"><Periodo progresso={1} /></div>
     </section>
   );
 }
 
-/* Painel "Floori at a glance": o que a empresa vende (dados da própria página final do guia) e
-   a linha do tempo do período na Floori, que se preenche ao aparecer na tela. */
-const GLANCE: [string, string][] = [
-  ["Product", "AI Room Visualizer"],
-  ["Built for", "Flooring, surfaces and paint retailers"],
-  ["Integrations", "WooCommerce · Shopify"],
-  ["Promise", "Maximize sales, minimize returns"],
-];
-const MESES = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
-
-function FlooriGlance() {
-  const ref = useRef<HTMLDivElement>(null);
-  const p = useCountUp(ref, 1600);
+/* Barra do período na Floori (abr/2024 a fev/2025), que avança com a história. */
+function Periodo({ progresso }: { progresso: number }) {
   return (
-    <div ref={ref} className="group relative overflow-hidden rounded-2xl border border-border bg-card">
-      <img src="/media/floori/research-05.webp" alt="" aria-hidden loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-right opacity-30 blur-[8px] transition-[filter,opacity] duration-700 group-hover:opacity-45 group-hover:blur-[3px] motion-reduce:transition-none" />
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card via-card/90 to-card/60" />
-      <div className="relative p-6 sm:p-8">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />Floori at a glance</p>
-        <dl className="mt-5 divide-y divide-border/70">
-          {GLANCE.map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 py-3.5 sm:grid-cols-[9rem_1fr]">
-              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{k}</dt>
-              <dd className="font-display text-lg font-bold leading-snug sm:text-xl">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-6 border-t border-border/70 pt-6">
-          <div className="flex items-baseline justify-between gap-4">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">My time there</p>
-            <p className="font-display text-lg font-bold"><span className="text-primary tabular-nums">{Math.max(1, Math.round(11 * p))}</span> months · remote</p>
-          </div>
-          <div className="relative mt-4 h-1.5 rounded-full bg-border" aria-hidden>
-            <span className="absolute inset-y-0 left-0 rounded-full bg-primary shadow-[0_0_12px] shadow-primary/60" style={{ width: `${p * 100}%` }} />
-          </div>
-          <ol className="mt-2 flex justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground" aria-hidden>
-            {MESES.map((m, i) => <li key={m} className={`${i === 0 || i === MESES.length - 1 ? "text-foreground" : "hidden sm:block"} ${p * 11 > i ? "" : "opacity-40"}`}>{m}</li>)}
-          </ol>
-          <p className="sr-only">April 2024 to February 2025, 11 months, remote.</p>
-        </div>
+    <div>
+      <div className="flex items-baseline justify-between gap-4 text-sm">
+        <span className="font-bold">Apr 2024 <span className="text-muted-foreground">→</span> Feb 2025</span>
+        <span className="text-muted-foreground"><span className="font-bold text-primary">11 months</span> · remote</span>
+      </div>
+      <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
+        <span className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-700 ease-out motion-reduce:transition-none" style={{ width: `${progresso * 100}%` }} />
       </div>
     </div>
   );
