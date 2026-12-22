@@ -174,7 +174,7 @@ function HeroStack() {
         }}
         className="relative mx-auto aspect-square w-[86%] cursor-grab touch-pan-y select-none rounded-2xl sm:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:cursor-grabbing"
       >
-        <span aria-hidden className="absolute -inset-6 rounded-[2rem] bg-primary/15 blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-primary/15 blur-3xl" />
         {PILHA.map((w, i) => {
           const d = (i - topo + n) % n;
           const saindo = d === n - 1;
@@ -191,7 +191,9 @@ function HeroStack() {
               key={w.media?.kind === "image" ? w.media.src : i}
               aria-hidden={d !== 0}
               style={style}
-              className="absolute inset-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none"
+              // Cartas não recebem clique (quem recebe é o palco): a que sai desliza invisível para a
+              // esquerda e, antes, ficava por cima dos botões do hero, "roubando" o clique do currículo.
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none"
             >
               {w.media?.kind === "image" && <img src={w.media.src} alt={d === 0 ? w.media.alt : ""} draggable={false} loading={d < 3 ? "eager" : "lazy"} className="h-full w-full object-cover" />}
             </div>
