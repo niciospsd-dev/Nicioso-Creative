@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { findProject } from "./projects";
-import { SPORTS_COPY, sportsLang } from "./sports";
+import { existsSync } from "node:fs";
+import { GALLERIES, SPORTS_COPY, sportsLang, TREND_TAGS } from "./sports";
 
 describe("Sports design page", () => {
   it("opens in Spanish unless the link asks for another language", () => {
@@ -9,10 +9,11 @@ describe("Sports design page", () => {
     expect(sportsLang("?lang=en-US")).toBe("en");
     expect(sportsLang("?lang=fr")).toBe("es");
   });
-  it("names every gallery group in every language", () => {
-    for (const copy of Object.values(SPORTS_COPY)) {
-      expect(copy.goias.groups).toHaveLength(findProject("goias")!.blocks!.length);
-      expect(copy.cruzeiro.groups).toHaveLength(findProject("blog-da-raposa")!.blocks!.length);
-    }
+  it("points every gallery art to a real file, once", () => {
+    const files = Object.values(GALLERIES).flatMap((gallery) => Object.values(gallery).flat());
+    expect(files.filter((file) => !existsSync(`public/media/${file}.webp`))).toEqual([]);
+    expect(new Set(files).size).toBe(files.length);
+    expect(Object.keys(TREND_TAGS).sort()).toEqual([...GALLERIES.goias.trends, ...GALLERIES.cruzeiro.trends].sort());
+    expect(Object.keys(SPORTS_COPY.es.groups)).toEqual(Object.keys(SPORTS_COPY.pt.groups));
   });
 });

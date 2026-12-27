@@ -6,8 +6,8 @@ import { FixedLanguage } from "@/components/language-provider";
 import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightText, WHATSAPP_URL } from "@/components/portfolio";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { findProject, type ProjectImage } from "@/lib/projects";
-import { SPORTS_COPY, SPORTS_LANGS, sportsLang, type SportsCopy, type SportsLang } from "@/lib/sports";
+import { projects } from "@/lib/projects";
+import { GALLERIES, SPORTS_COPY, SPORTS_LANGS, sportsLang, TREND_TAGS, type SportsCopy, type SportsLang } from "@/lib/sports";
 
 /*
  * Design esportivo: página oculta (nenhum link do site aponta para cá, noindex), para candidaturas
@@ -27,11 +27,15 @@ export const Route = createFileRoute("/sports")({
 
 const HTML_LANG: Record<SportsLang, string> = { es: "es", en: "en-US", pt: "pt-BR" };
 const LANG_NAME: Record<SportsLang, string> = { es: "Español", en: "English (US)", pt: "Português (BR)" };
+const RESUME: Record<SportsLang, string> = { es: "/cv/Vinicios-Alexander-CV-ES.pdf", en: "/cv/Vinicios-Alexander-Resume.pdf", pt: "/media/vinicios-alexander-curriculo.pdf" };
 const art = (file: string) => `/media/${file}.webp`;
 
-type Group = { title: string; images: ProjectImage[] };
-const groupsOf = (slug: string, titles: string[]): Group[] =>
-  (findProject(slug)?.blocks ?? []).map((b, i) => ({ title: titles[i] ?? "", images: b.images }));
+type Group = { key: string; title: string; files: string[] };
+const groupsOf = (id: keyof typeof GALLERIES, c: SportsCopy): Group[] =>
+  Object.entries(GALLERIES[id]).map(([key, files]) => ({ key, title: c.groups[key as keyof SportsCopy["groups"]], files }));
+/* Proporção de cada arte já usada nos projetos: o que não é 4:5 aparece inteiro, sem corte. */
+const RATIOS = new Map(projects.flatMap((p) => p.blocks ?? []).flatMap((b) => b.images).map((i) => [i.src, i.w / i.h]));
+const fits45 = (src: string) => Math.abs((RATIOS.get(src) ?? 0.8) - 0.8) < 0.03;
 
 function SportsPage() {
   const [lang, setLang] = useState<SportsLang>("es");
@@ -51,9 +55,8 @@ function SportsPage() {
   };
 
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(c.subject)}`;
-  const resume = lang === "pt" ? "/media/vinicios-alexander-curriculo.pdf" : "/cv/Vinicios-Alexander-Resume.pdf";
-  // "Formação" fica fora do menu: com cinco itens, os rótulos em espanhol não cabem em telas médias.
-  const links = Object.entries(c.nav).filter(([id]) => id !== "training").map(([id, label]) => ({ key: id, href: `#${id}`, label: <span className="whitespace-nowrap">{label}</span> }));
+  const resume = RESUME[lang];
+    const links = Object.entries(c.nav).map(([id, label]) => ({ key: id, href: `#${id}`, label: <span className="whitespace-nowrap">{label}</span> }));
   const toggle = (
     <div className="inline-flex shrink-0 items-center rounded-full border border-border p-0.5" role="group" aria-label="Idioma / Language">
       {SPORTS_LANGS.map((l) => (
@@ -72,8 +75,9 @@ function SportsPage() {
           <Hero c={c} mail={mail} resume={resume} />
           <StatsMarquee key={lang} items={c.marquee} />
           <Did c={c} />
-          <Art key={`goias-${lang}`} id="goias" n="02" head={c.goias} groups={groupsOf("goias", c.goias.groups)} labels={c.gallery} />
-          <Art key={`cruzeiro-${lang}`} id="cruzeiro" n="03" head={c.cruzeiro} groups={groupsOf("blog-da-raposa", c.cruzeiro.groups)} labels={c.gallery} tinted />
+          <Art key={`goias-${lang}`} id="goias" n="02" head={c.goias} groups={groupsOf("goias", c)} lang={lang} labels={c.gallery} />
+          <Art key={`cruzeiro-${lang}`} id="cruzeiro" n="03" head={c.cruzeiro} groups={groupsOf("cruzeiro", c)} lang={lang} labels={c.gallery} tinted />
+          <Art key={`fx442-${lang}`} id="fx442" n="04" head={c.fx442} groups={groupsOf("fx442", c)} lang={lang} labels={c.gallery} />
           <Training c={c} />
           <Closing c={c} mail={mail} resume={resume} />
         </main>
@@ -202,13 +206,13 @@ function Did({ c }: { c: SportsCopy }) {
 const LIMIT = 8;
 
 /* Galeria de um clube: filtros por tema, "ver todas" e ampliação no próprio site. */
-function Art({ id, n, head, groups, labels, tinted = false }: { id: string; n: string; head: { strong: string; accent: string; text: string }; groups: Group[]; labels: SportsCopy["gallery"]; tinted?: boolean }) {
+function Art({ id, n, head, groups, lang, labels, tinted = false }: { id: string; n: string; head: { strong: string; accent: string; text: string; trends?: string }; groups: Group[]; lang: SportsLang; labels: SportsCopy["gallery"]; tinted?: boolean }) {
   const [filter, setFilter] = useState(-1);
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
-  const items = groups.flatMap((g, gi) => g.images.map((img, k) => ({ img, gi, name: `${g.title} ${k + 1}` })));
-  // "Todas" intercala os temas, para a primeira tela mostrar um pouco de cada.
-  const list = filter < 0 ? [...items].sort((a, b) => Number(a.name.split(" ").pop()) - Number(b.name.split(" ").pop())) : items.filter((i) => i.gi === filter);
+  const items = groups.flatMap((g, gi) => g.files.map((file, k) => ({ file, src: art(file), gi, k, name: TREND_TAGS[file]?.[lang] ?? TREND_TAGS[file]?.en ?? `${g.title} ${k + 1}`, tag: TREND_TAGS[file]?.[lang] ?? TREND_TAGS[file]?.en })));
+  // "Todas" intercala os tipos, para a primeira tela mostrar um pouco de cada.
+  const list = filter < 0 ? [...items].sort((a, b) => a.k - b.k) : items.filter((i) => i.gi === filter);
   const shown = all ? list : list.slice(0, LIMIT);
   const current = open === null ? null : list[open];
   const step = (d: number) => setOpen((o) => (o === null ? o : (o + d + list.length) % list.length));
@@ -218,18 +222,20 @@ function Art({ id, n, head, groups, labels, tinted = false }: { id: string; n: s
   return (
     <section id={id} className={`scroll-mt-24 ${tinted ? "border-y border-border bg-card/40" : ""}`}>
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <Head n={n} {...head} />
+        <Head n={n} strong={head.strong} accent={head.accent} text={head.text} />
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label={labels.filter}>
           <button type="button" aria-pressed={filter < 0} onClick={() => select(-1)} className={chip(filter < 0)}>{labels.all} <span className="text-xs opacity-60">{items.length}</span></button>
           {groups.map((g, i) => (
-            <button key={g.title} type="button" aria-pressed={filter === i} onClick={() => select(i)} className={chip(filter === i)}>{g.title} <span className="text-xs opacity-60">{g.images.length}</span></button>
+            <button key={g.key} type="button" aria-pressed={filter === i} onClick={() => select(i)} className={chip(filter === i)}>{g.title} <span className="text-xs opacity-60">{g.files.length}</span></button>
           ))}
         </div>
+        {groups[filter]?.key === "trends" && <p className="tab-panel-in mb-6 max-w-2xl font-display text-xl font-bold leading-snug text-primary">{head.trends}</p>}
         <ul key={filter} className="tab-panel-in grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {shown.map((it, i) => (
-            <li key={it.img.src}>
+            <li key={it.file}>
               <button type="button" onClick={() => setOpen(i)} aria-label={`${labels.open}: ${it.name}`} className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                <img src={it.img.src} alt={it.name} width={it.img.w} height={it.img.h} loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none ${Math.abs(it.img.w / it.img.h - 0.8) < 0.03 ? "object-cover" : "object-contain"}`} />
+                <img src={it.src} alt={it.name} loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none ${fits45(it.src) ? "object-cover" : "object-contain"}`} />
+                {it.tag && <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-background/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary backdrop-blur sm:text-[11px]">{it.tag}</span>}
                 <span aria-hidden className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100"><Maximize2 className="h-4 w-4" /></span>
               </button>
             </li>
@@ -253,11 +259,11 @@ function Art({ id, n, head, groups, labels, tinted = false }: { id: string; n: s
           {current && (<>
             <DialogTitle className="sr-only">{current.name}</DialogTitle>
             <div className="relative">
-              <img key={current.img.src} src={current.img.src} alt={current.name} className="max-h-[78vh] w-full rounded-lg object-contain" />
+              <img key={current.src} src={current.src} alt={current.name} className="max-h-[78vh] w-full rounded-lg object-contain" />
               <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className={`${nav} left-2`}><ChevronLeft className="h-5 w-5" /></button>
               <button type="button" onClick={() => step(1)} aria-label={labels.next} className={`${nav} right-2`}><ChevronRight className="h-5 w-5" /></button>
             </div>
-            <p className="px-1 pt-2 font-display text-lg font-bold">{groups[current.gi]?.title}<span className="ml-3 text-sm font-normal tabular-nums text-muted-foreground">{(open ?? 0) + 1} / {list.length}</span></p>
+            <p className="px-1 pt-2 font-display text-lg font-bold">{groups[current.gi]?.title}{current.tag && <span className="text-primary"> · {current.tag}</span>}<span className="ml-3 text-sm font-normal tabular-nums text-muted-foreground">{(open ?? 0) + 1} / {list.length}</span></p>
           </>)}
         </DialogContent>
       </Dialog>
@@ -268,8 +274,8 @@ function Art({ id, n, head, groups, labels, tinted = false }: { id: string; n: s
 function Training({ c }: { c: SportsCopy }) {
   const t = c.training;
   return (
-    <section id="training" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6">
-      <Head n="04" strong={t.strong} accent={t.accent} text={t.degree} />
+    <section id="training" className="border-t border-border mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-6">
+      <Head n="05" strong={t.strong} accent={t.accent} text={t.degree} />
       <div className="grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <h3 className="mb-5 font-display text-2xl font-bold">{t.courses}</h3>

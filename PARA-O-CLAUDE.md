@@ -47,4 +47,4 @@ Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imag
 - Maracayá (/p/maracaya-dez26): site, Essencial R$ 700 (cheio R$ 1.000), Completo R$ 1.050, manutenção R$ 60/mês, 50/50 via Pix, prazo 2 semanas. Valores sugeridos pelo Claude a partir de "uns R$ 700"; confirmar com o dono antes de publicar.
 
 ## Design esportivo (/sports) — dez/2026
-Página oculta (noindex, sem link no site) para candidaturas em clubes, em ES (padrão), EN e PT; `?lang=pt|en|es` escolhe o idioma do link. Textos em `src/lib/sports.ts`; artes vêm dos projetos `goias` e `blog-da-raposa`. O seletor do resto do site segue só PT/EN.
+Página oculta (noindex, sem link no site) para candidaturas em clubes, em ES (padrão), EN e PT; `?lang=pt|en|es` escolhe o idioma do link. Textos em `src/lib/sports.ts`; galerias por tipo em `GALLERIES` (Goiás, Cruzeiro e 442FX; "trends" primeiro), com recortes do mídia kit em `public/media/sports/`. CVs em `public/cv` (ES e EN) e `public/media` (PT). O seletor do resto do site segue só PT/EN.
