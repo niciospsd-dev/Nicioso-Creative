@@ -20,7 +20,7 @@ const m = (names: string) => names.split(" ").map((n) => `sports/${n}`);
 const f = (names: string) => names.split(" ").map((n) => `442fx/${n}`);
 
 /** Artes da pilha do topo. */
-export const PILE = ["goias/campeao", "blog-da-raposa/cruzeiro-x-pattico2", "goias/vitoria-gta-vi", "blog-da-raposa/finalssima", "goias/como-treinar-seu-dragao", "blog-da-raposa/palmeiras-x-cruzeiro", "goias/minecraft"];
+export const PILE = ["sports/kaiki-100-jogos", "goias/campeao", "blog-da-raposa/cruzeiro-x-pattico2", "goias/vitoria-gta-vi", "blog-da-raposa/finalssima", "goias/como-treinar-seu-dragao", "blog-da-raposa/palmeiras-x-cruzeiro", "goias/minecraft"];
 
 export const GALLERIES = {
   goias: {
@@ -36,14 +36,16 @@ export const GALLERIES = {
     matchday: [
       ...r("cruzeiro-x-pattico2 finalssima cruxcor cruzeiro-x-bocajr alianza-x-cruzeiro1 cruzeiroxcuiab cold-pereira-blog cru-x-gremio2 cruxflu cruzeiro-x-juventude cruzeiro-x-universidad-catlica-quito cruzeiro-x-internacional"),
       ...m("vitoria-leao"),
+      ...m("jogos-com-profexo"),
       ...r("cruzeiro-x-bahia crufla-blog crugre2 cru-x-athletic cruzeiro-x-amrica capito-bolasie-x-amrica2"),
       ...m("pogba"),
       ...r("cru-zei-ro"),
     ],
     lineup: [...m("escalacao-botafogo"), ...r("matheus-pereira"), ...m("escalacao-lanus"), ...r("escala-cruxlibertad aa")],
+    special: m("kaiki-100-jogos maestro-pereira camisas-2013-2025 prof-jardim"),
     phases: m("bola-em-jogo segundo-tempo fim-de-jogo"),
     goal: [...r("lvaro-barreal-azul"), ...m("gol-cold-pereira gol-contra")],
-    signings: [...r("jonathan-jesus compra-do-professor anncio-lautarodaz dia-do-fico diniz"), ...m("cassio"), ...r("anncio-kaiojorge")],
+    signings: [...r("jonathan-jesus compra-do-professor anncio-lautarodaz dia-do-fico diniz"), ...m("cassio"), ...r("anncio-kaiojorge"), ...m("chico-da-costa gerson-ja-pensou")],
   },
   fx442: {
     worldcup: f("grande-final escalacao brasil-x-noruega hoje-tem-brasil craque-do-jogo alerta-brasil placar-final espanha-x-belgica franca-x-espanha"),
@@ -106,7 +108,7 @@ const pt = {
   cruzeiro: {
     strong: "Cruzeiro,",
     accent: "pela torcida.",
-    text: "Artes para o Blog da Raposa (2024–2025) e para a Central La Bestia, projeto meu e de um amigo. São páginas independentes de torcedores, sem vínculo oficial com o clube.",
+    text: "Artes para o Blog da Raposa (2024–2025) e para a Central La Bestia, projeto meu e de um amigo. Há também peças para Pedro Reis. Nenhum é canal oficial do clube.",
     trends: "Artes que surfaram em assuntos do momento, tiveram bom alcance e mostram o peso das tendências.",
   },
   fx442: {
@@ -114,7 +116,7 @@ const pt = {
     accent: "esporte e eSports.",
     text: "Sou cofundador da 442FX e crio os posts do perfil: Copa do Mundo, futebol, eSports e a Coluna 442.",
   },
-  groups: { trends: "Trends", matchday: "Matchday", wins: "Vitórias e conquistas", lineup: "Escalação e MVP", phases: "Tempos da partida", goal: "Arte de gol", signings: "Contratações", squad: "Elenco e chegadas", sponsors: "Patrocinadores", dates: "Datas e causas", worldcup: "Copa do Mundo", sports: "Futebol e ídolos", esports: "eSports", column: "Coluna 442" },
+  groups: { trends: "Trends", matchday: "Matchday", wins: "Vitórias e conquistas", lineup: "Escalação e MVP", special: "Especiais", phases: "Tempos da partida", goal: "Arte de gol", signings: "Contratações", squad: "Elenco e chegadas", sponsors: "Patrocinadores", dates: "Datas e causas", worldcup: "Copa do Mundo", sports: "Futebol e ídolos", esports: "eSports", column: "Coluna 442" },
   training: {
     strong: "Formação",
     accent: "e ferramentas.",
@@ -171,7 +173,7 @@ const en: SportsCopy = {
   cruzeiro: {
     strong: "Cruzeiro,",
     accent: "for the fans.",
-    text: "Artwork for Blog da Raposa (2024–2025) and for Central La Bestia, a project I run with a friend. Both are independent fan pages, not official club channels.",
+    text: "Artwork for Blog da Raposa (2024–2025) and for Central La Bestia, a project I run with a friend. There are also pieces for Pedro Reis. None of these are official club channels.",
     trends: "Artwork that rode the topics of the moment, reached well and shows how much trends matter.",
   },
   fx442: {
@@ -179,7 +181,7 @@ const en: SportsCopy = {
     accent: "sports and esports.",
     text: "I co-founded 442FX and create its posts: World Cup, football, esports and the Coluna 442 features.",
   },
-  groups: { trends: "Trends", matchday: "Matchday", wins: "Wins and titles", lineup: "Lineup and MVP", phases: "Match phases", goal: "Goal graphics", signings: "Signings", squad: "Squad and arrivals", sponsors: "Sponsors", dates: "Dates and causes", worldcup: "World Cup", sports: "Football and idols", esports: "Esports", column: "Coluna 442" },
+  groups: { trends: "Trends", matchday: "Matchday", wins: "Wins and titles", lineup: "Lineup and MVP", special: "Specials", phases: "Match phases", goal: "Goal graphics", signings: "Signings", squad: "Squad and arrivals", sponsors: "Sponsors", dates: "Dates and causes", worldcup: "World Cup", sports: "Football and idols", esports: "Esports", column: "Coluna 442" },
   training: {
     strong: "Training",
     accent: "and tools.",
@@ -234,7 +236,7 @@ const es: SportsCopy = {
   cruzeiro: {
     strong: "Cruzeiro,",
     accent: "desde la hinchada.",
-    text: "Piezas para Blog da Raposa (2024–2025) y para Central La Bestia, un proyecto mío y de un amigo. Son páginas independientes de hinchas, sin vínculo oficial con el club.",
+    text: "Piezas para Blog da Raposa (2024–2025) y para Central La Bestia, un proyecto mío y de un amigo. También hay piezas para Pedro Reis. Ninguno es un canal oficial del club.",
     trends: "Piezas que aprovecharon temas del momento, tuvieron buen alcance y muestran el peso de las tendencias.",
   },
   fx442: {
@@ -242,7 +244,7 @@ const es: SportsCopy = {
     accent: "deporte y eSports.",
     text: "Soy cofundador de 442FX y creo las publicaciones del perfil: Mundial, fútbol, eSports y los reportajes de la Coluna 442.",
   },
-  groups: { trends: "Tendencias", matchday: "Día de partido", wins: "Victorias y títulos", lineup: "Alineación y MVP", phases: "Momentos del partido", goal: "Piezas de gol", signings: "Fichajes", squad: "Plantel y llegadas", sponsors: "Patrocinadores", dates: "Fechas y causas", worldcup: "Mundial", sports: "Fútbol e ídolos", esports: "eSports", column: "Coluna 442" },
+  groups: { trends: "Tendencias", matchday: "Día de partido", wins: "Victorias y títulos", lineup: "Alineación y MVP", special: "Especiales", phases: "Momentos del partido", goal: "Piezas de gol", signings: "Fichajes", squad: "Plantel y llegadas", sponsors: "Patrocinadores", dates: "Fechas y causas", worldcup: "Mundial", sports: "Fútbol e ídolos", esports: "eSports", column: "Coluna 442" },
   training: {
     strong: "Formación",
     accent: "y herramientas.",
