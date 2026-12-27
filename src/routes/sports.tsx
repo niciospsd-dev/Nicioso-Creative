@@ -7,6 +7,7 @@ import { EMAIL, Footer, Navbar, StatsMarquee, Titulo, useRevealOnScroll, WeightT
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { projects } from "@/lib/projects";
+import { listFor } from "@/lib/sports-order";
 import { GALLERIES, SPORTS_COPY, SPORTS_LANGS, sportsLang, TREND_TAGS, type SportsCopy, type SportsLang } from "@/lib/sports";
 
 /*
@@ -32,7 +33,7 @@ const art = (file: string) => `/media/${file}.webp`;
 
 type Group = { key: string; title: string; files: string[] };
 const groupsOf = (id: keyof typeof GALLERIES, c: SportsCopy): Group[] =>
-  Object.entries(GALLERIES[id]).map(([key, files]) => ({ key, title: c.groups[key as keyof SportsCopy["groups"]], files }));
+  Object.keys(GALLERIES[id]).map((key) => ({ key, title: c.groups[key as keyof SportsCopy["groups"]], files: listFor(`${id}.${key}`) }));
 /* Proporção de cada arte já usada nos projetos: o que não é 4:5 aparece inteiro, sem corte. */
 const RATIOS = new Map(projects.flatMap((p) => p.blocks ?? []).flatMap((b) => b.images).map((i) => [i.src, i.w / i.h]));
 const fits45 = (src: string) => Math.abs((RATIOS.get(src) ?? 0.8) - 0.8) < 0.03;
@@ -87,11 +88,11 @@ function SportsPage() {
   );
 }
 
-const PILE = ["goias/campeao", "blog-da-raposa/cruzeiro-x-pattico2", "goias/vitoria-gta-vi", "blog-da-raposa/finalssima", "goias/como-treinar-seu-dragao", "blog-da-raposa/palmeiras-x-cruzeiro", "goias/minecraft"];
 const TILT = [0, -5, 4, -8];
 
 /* Pilha de artes: a da frente passa sozinha; clicar ou usar as setas também passa. */
 function Pile({ c }: { c: SportsCopy }) {
+  const PILE = listFor("capa");
   const n = PILE.length;
   const [top, setTop] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -206,13 +207,12 @@ function Did({ c }: { c: SportsCopy }) {
 const LIMIT = 8;
 
 /* Galeria de um clube: filtros por tema, "ver todas" e ampliação no próprio site. */
-function Art({ id, n, head, groups, lang, labels, tinted = false }: { id: string; n: string; head: { strong: string; accent: string; text: string; trends?: string }; groups: Group[]; lang: SportsLang; labels: SportsCopy["gallery"]; tinted?: boolean }) {
+function Art({ id, n, head, groups, lang, labels, tinted = false }: { id: keyof typeof GALLERIES; n: string; head: { strong: string; accent: string; text: string; trends?: string }; groups: Group[]; lang: SportsLang; labels: SportsCopy["gallery"]; tinted?: boolean }) {
   const [filter, setFilter] = useState(-1);
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const items = groups.flatMap((g, gi) => g.files.map((file, k) => ({ file, src: art(file), gi, k, name: TREND_TAGS[file]?.[lang] ?? TREND_TAGS[file]?.en ?? `${g.title} ${k + 1}`, tag: TREND_TAGS[file]?.[lang] ?? TREND_TAGS[file]?.en })));
-  // "Todas" intercala os tipos, para a primeira tela mostrar um pouco de cada.
-  const list = filter < 0 ? [...items].sort((a, b) => a.k - b.k) : items.filter((i) => i.gi === filter);
+  const list = filter < 0 ? listFor(`${id}.all`).flatMap((file) => items.filter((i) => i.file === file)) : items.filter((i) => i.gi === filter);
   const shown = all ? list : list.slice(0, LIMIT);
   const current = open === null ? null : list[open];
   const step = (d: number) => setOpen((o) => (o === null ? o : (o + d + list.length) % list.length));

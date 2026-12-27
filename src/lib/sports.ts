@@ -19,6 +19,9 @@ const r = (names: string) => names.split(" ").map((n) => `blog-da-raposa/${n}`);
 const m = (names: string) => names.split(" ").map((n) => `sports/${n}`);
 const f = (names: string) => names.split(" ").map((n) => `442fx/${n}`);
 
+/** Artes da pilha do topo. */
+export const PILE = ["goias/campeao", "blog-da-raposa/cruzeiro-x-pattico2", "goias/vitoria-gta-vi", "blog-da-raposa/finalssima", "goias/como-treinar-seu-dragao", "blog-da-raposa/palmeiras-x-cruzeiro", "goias/minecraft"];
+
 export const GALLERIES = {
   goias: {
     trends: g("vitoria-gta-vi one-piece vitoria-the-last minecraft como-treinar-seu-dragao vitoria-supernatural"),

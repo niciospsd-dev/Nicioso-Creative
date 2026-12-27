@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FlooriRouteImport } from './routes/floori'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as SportsEditorRouteImport } from './routes/sports-editor'
 import { Route as ThumbnailsRouteImport } from './routes/thumbnails'
 import { Route as JornalismoIndexRouteImport } from './routes/jornalismo.index'
 import { Route as JornalismoSlugRouteImport } from './routes/jornalismo.$slug'
@@ -33,6 +34,11 @@ const FlooriRoute = FlooriRouteImport.update({
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SportsEditorRoute = SportsEditorRouteImport.update({
+  id: '/sports-editor',
+  path: '/sports-editor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThumbnailsRoute = ThumbnailsRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/floori': typeof FlooriRoute
   '/sports': typeof SportsRoute
+  '/sports-editor': typeof SportsEditorRoute
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/floori': typeof FlooriRoute
   '/sports': typeof SportsRoute
+  '/sports-editor': typeof SportsEditorRoute
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/floori': typeof FlooriRoute
   '/sports': typeof SportsRoute
+  '/sports-editor': typeof SportsEditorRoute
   '/thumbnails': typeof ThumbnailsRoute
   '/jornalismo/$slug': typeof JornalismoSlugRoute
   '/logos/$slug': typeof LogosSlugRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/floori'
     | '/sports'
+    | '/sports-editor'
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/floori'
     | '/sports'
+    | '/sports-editor'
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/floori'
     | '/sports'
+    | '/sports-editor'
     | '/thumbnails'
     | '/jornalismo/$slug'
     | '/logos/$slug'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FlooriRoute: typeof FlooriRoute
   SportsRoute: typeof SportsRoute
+  SportsEditorRoute: typeof SportsEditorRoute
   ThumbnailsRoute: typeof ThumbnailsRoute
   JornalismoSlugRoute: typeof JornalismoSlugRoute
   LogosSlugRoute: typeof LogosSlugRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/sports'
       fullPath: '/sports'
       preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sports-editor': {
+      id: '/sports-editor'
+      path: '/sports-editor'
+      fullPath: '/sports-editor'
+      preLoaderRoute: typeof SportsEditorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thumbnails': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FlooriRoute: FlooriRoute,
   SportsRoute: SportsRoute,
+  SportsEditorRoute: SportsEditorRoute,
   ThumbnailsRoute: ThumbnailsRoute,
   JornalismoSlugRoute: JornalismoSlugRoute,
   LogosSlugRoute: LogosSlugRoute,

@@ -48,3 +48,4 @@ Faça somente as mudanças que eu pedir a partir daqui e teste navegação, imag
 
 ## Design esportivo (/sports) — dez/2026
 Página oculta (noindex, sem link no site) para candidaturas em clubes, em ES (padrão), EN e PT; `?lang=pt|en|es` escolhe o idioma do link. Textos em `src/lib/sports.ts`; galerias por tipo em `GALLERIES` (Goiás, Cruzeiro e 442FX; "trends" primeiro), com recortes do mídia kit em `public/media/sports/`. CVs em `public/cv` (ES e EN) e `public/media` (PT). O seletor do resto do site segue só PT/EN.
+Ordem das artes: o dono edita em `/sports-editor` (grava `src/lib/sports-order.json` direto na main com o token dele). Antes de mexer no repositório, `git pull`.
