@@ -1,4 +1,18 @@
-export type Language = "pt" | "en";
+export type Language = "pt" | "en" | "es";
+
+/** Espanhol só existe na página de design esportivo (/sports): aqui ficam os textos das peças
+    compartilhadas (menu e rodapé). O seletor do resto do site continua PT/EN. */
+export const SPANISH: Record<string, string> = {
+  "Abrir menu": "Abrir menú",
+  "Fechar menu": "Cerrar menú",
+  "Menu": "Menú",
+  "Início": "Inicio",
+  "Projetos": "Proyectos",
+  "Contato": "Contacto",
+  "Mande um salve!": "¡Escríbeme!",
+  "Onde estou": "Dónde estoy",
+  "Brasil": "Brasil",
+};
 
 export const ENGLISH: Record<string, string> = {
   "Ver mais projetos": "See more projects",
@@ -331,6 +345,10 @@ export const ENGLISH: Record<string, string> = {
 export function translate(text: string, language: Language): string {
   if (language === "pt") return text;
   const key = text.trim().replace(/\s+/g, " ");
+  if (language === "es") {
+    const es = SPANISH[key];
+    return es ? text.replace(text.trim(), es) : text;
+  }
   const value = ENGLISH[key];
   if (value) return text.replace(text.trim(), value);
   return text.replace(/^Projeto (\d+)$/, "Project $1");

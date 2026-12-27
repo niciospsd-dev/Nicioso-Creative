@@ -37,10 +37,10 @@ export function ViewsHighlight() {
   const likes = countAtProgress(progress, THUMBNAIL_STATS.likes);
   const size = "text-[24vw] tracking-[-0.05em] sm:text-[12vw] lg:text-[10rem]";
   return (
-    <section ref={ref} aria-label={statsLabel(t, language)}>
+    <section ref={ref} aria-label={statsLabel(t, language === "en" ? "en" : "pt")}>
       <div aria-hidden className="grid gap-10 sm:grid-cols-2 sm:gap-8">
         <div>
-          <StatNumber text={compactViews(views, language)} className={size} />
+          <StatNumber text={compactViews(views, language === "en" ? "en" : "pt")} className={size} />
           <p className="mt-5 max-w-sm text-lg text-muted-foreground sm:text-xl"><T text="visualizações em vídeos que levam minhas thumbnails." /></p>
         </div>
         <div>

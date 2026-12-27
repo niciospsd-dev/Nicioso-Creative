@@ -844,7 +844,7 @@ const FOOTER_LINKS: { label: import("react").ReactNode; key: string; to?: "/" | 
 ];
 
 /* Slogan: palavras em negrito (Bricolage, peso seguindo o cursor) intercaladas com itálico (Instrument Serif). */
-const SLOGAN: Record<"pt" | "en", [string, "b" | "i"][][]> = {
+const SLOGAN: Record<"pt" | "en" | "es", [string, "b" | "i"][][]> = {
   pt: [
     [["Se eu não", "b"], ["for além,", "i"]],
     [["não vou", "i"], ["ser melhor", "b"]],
@@ -854,6 +854,11 @@ const SLOGAN: Record<"pt" | "en", [string, "b" | "i"][][]> = {
     [["If I don't", "b"], ["go further,", "i"]],
     [["I won't", "i"], ["be better", "b"]],
     [["than", "b"], ["I am today.", "i"]],
+  ],
+  es: [
+    [["Si no voy", "b"], ["más allá,", "i"]],
+    [["no seré", "i"], ["mejor", "b"]],
+    [["de lo que", "b"], ["soy hoy.", "i"]],
   ],
 };
 

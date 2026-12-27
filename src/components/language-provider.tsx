@@ -12,7 +12,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try { setLanguage(resolveLanguage(sessionStorage.getItem("nicioso-language"))); } catch { /* Storage may be blocked. */ }
   }, []);
   useEffect(() => {
-    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+    document.documentElement.lang = language === "pt" ? "pt-BR" : language;
   }, [language]);
 
   const changeLanguage = (next: Language) => {

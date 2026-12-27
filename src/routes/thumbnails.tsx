@@ -38,8 +38,8 @@ function ThumbnailsPage() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"><T text="Thumbnails com personalidade para streamers e criadores que levam seu conteúdo a sério." /></p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <div className="flex flex-wrap items-end gap-x-10 gap-y-4" role="img" aria-label={statsLabel(t, language)}>
-              <Stat value={compactViews(THUMBNAIL_STATS.views, language)} label="Visualizações" size="text-5xl sm:text-6xl" />
+            <div className="flex flex-wrap items-end gap-x-10 gap-y-4" role="img" aria-label={statsLabel(t, language === "en" ? "en" : "pt")}>
+              <Stat value={compactViews(THUMBNAIL_STATS.views, language === "en" ? "en" : "pt")} label="Visualizações" size="text-5xl sm:text-6xl" />
               <Stat value={compactLikes(THUMBNAIL_STATS.likes)} label="Curtidas" size="text-5xl sm:text-6xl" />
               <Stat value={String(THUMBNAIL_STATS.videos)} label="Vídeos" size="text-5xl sm:text-6xl" />
             </div>
