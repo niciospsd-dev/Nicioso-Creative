@@ -98,7 +98,7 @@ const pt = {
     strong: "Goiás",
     accent: "Esporte Clube.",
     text: "Seleção das artes que criei para o perfil oficial do clube, separadas por tipo.",
-    trends: "Artes que pegam carona em filmes, séries e games para falar a língua da torcida.",
+    trends: "Artes que pegaram carona em filmes, séries e games, falaram a língua da torcida e tiveram bom desempenho.",
   },
   cruzeiro: {
     strong: "Cruzeiro,",
@@ -163,7 +163,7 @@ const en: SportsCopy = {
     strong: "Goiás",
     accent: "Esporte Clube.",
     text: "A selection of the artwork I created for the club’s official profile, sorted by type.",
-    trends: "Artwork that rides on films, series and games to speak the fans’ language.",
+    trends: "Artwork that rode on films, series and games, spoke the fans’ language and performed well.",
   },
   cruzeiro: {
     strong: "Cruzeiro,",
@@ -226,7 +226,7 @@ const es: SportsCopy = {
     strong: "Goiás",
     accent: "Esporte Clube.",
     text: "Una selección de las piezas que creé para el perfil oficial del club, ordenadas por tipo.",
-    trends: "Piezas que se apoyan en películas, series y videojuegos para hablar el idioma de la hinchada.",
+    trends: "Piezas que se apoyaron en películas, series y videojuegos, hablaron el idioma de la hinchada y tuvieron buen rendimiento.",
   },
   cruzeiro: {
     strong: "Cruzeiro,",
