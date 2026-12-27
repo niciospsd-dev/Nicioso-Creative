@@ -484,7 +484,6 @@ const allProjects: Project[] = [
         layout: "feed",
         caption: "Mercado da bola",
         images: [
-          { src: media("pedro-reis/gersonsantos-jpensou.webp"), w: 1080, h: 1350, alt: "Já pensou? Gerson Santos" },
           { src: media("pedro-reis/j-pensou-jhonarias.webp"), w: 1080, h: 1350, alt: "Já pensou? Jhon Arias" },
           { src: media("pedro-reis/kenyarroyo.webp"), w: 1080, h: 1350, alt: "Possível transferência: Keny Arroyo" },
           { src: media("pedro-reis/luissinisterra.webp"), w: 1080, h: 1350, alt: "Possível transferência: Luis Sinisterra" },
