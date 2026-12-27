@@ -45,7 +45,7 @@ export const GALLERIES = {
     special: m("kaiki-100-jogos maestro-pereira camisas-2013-2025 prof-jardim"),
     phases: m("bola-em-jogo segundo-tempo fim-de-jogo"),
     goal: [...r("lvaro-barreal-azul"), ...m("gol-cold-pereira gol-contra")],
-    signings: [...r("jonathan-jesus compra-do-professor anncio-lautarodaz dia-do-fico diniz"), ...m("cassio"), ...r("anncio-kaiojorge"), ...m("chico-da-costa gerson-ja-pensou")],
+    signings: [...r("jonathan-jesus compra-do-professor anncio-lautarodaz dia-do-fico diniz"), ...m("cassio"), ...r("anncio-kaiojorge"), ...m("chico-da-costa")],
   },
   fx442: {
     worldcup: f("grande-final escalacao brasil-x-noruega hoje-tem-brasil craque-do-jogo alerta-brasil placar-final espanha-x-belgica franca-x-espanha"),
