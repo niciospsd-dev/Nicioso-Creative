@@ -79,8 +79,7 @@ export function ThumbnailGrid({ initialCreator }: { initialCreator?: string | un
             return (
               <>
                 {p.test && <span className="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-foreground ring-1 ring-border"><T text="Teste · não foi ao ar" /></span>}
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-background/85 px-4 py-3 text-left font-display text-lg font-bold transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none">{p.creator}</span>
-              </>
+                </>
             );
           }}
         />
