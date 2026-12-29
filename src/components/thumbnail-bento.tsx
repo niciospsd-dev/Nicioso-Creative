@@ -41,7 +41,7 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
             </button>
           </li>
         ))}
-        <li className="flex items-center rounded-xl border border-border bg-background/60 p-6 sm:col-span-2 sm:p-7 lg:col-span-2 print:col-span-2">
+        <li className="views-card flex items-center overflow-hidden rounded-xl border border-border bg-background/60 p-6 sm:col-span-2 sm:p-7 lg:col-span-2 print:col-span-2 has-[[data-placa]]:border-primary has-[[data-placa]]:bg-primary">
           <ViewsCounter />
         </li>
       </ul>

@@ -61,27 +61,86 @@ export function Stat({ value, label, size, labelClassName = "" }: { value: strin
   );
 }
 
-/** Bloco de números da home: visualizações e curtidas, lado a lado, contando juntas. */
+/** Contador mecânico: cada dígito rola de 0 até o valor final quando o bloco aparece. */
+function Odometer({ text, start, className = "" }: { text: string; start: boolean; className?: string }) {
+  return (
+    <span aria-hidden className={`inline-flex font-display leading-none tracking-tight tabular-nums ${className}`}>
+      {Array.from(text).map((ch, i) => {
+        const d = Number.parseInt(ch, 10);
+        if (Number.isNaN(d)) return <span key={i}>{ch}</span>;
+        return (
+          <span key={i} className="relative inline-block h-[1em] overflow-hidden">
+            <span
+              className="flex flex-col transition-transform duration-[2200ms] ease-[cubic-bezier(.2,.9,.1,1)] motion-reduce:transition-none"
+              style={{ transform: `translateY(-${start ? d + 10 : 0}em)`, transitionDelay: `${i * 120}ms` }}
+            >
+              {Array.from({ length: 20 }, (_, k) => <span key={k} className="h-[1em]">{k % 10}</span>)}
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Bloco de números da home. Variantes em teste (?views=a|b|c): placa verde, contador mecânico, letreiro. */
 export function ViewsCounter() {
   const { t, language } = useLanguage();
   const element = useRef<HTMLDivElement>(null);
   const progress = useCountUp(element);
-  const views = countAtProgress(progress, THUMBNAIL_STATS.views);
-  const likes = countAtProgress(progress, THUMBNAIL_STATS.likes);
+  const [variante, setVariante] = useState("a");
+  useEffect(() => setVariante(new URLSearchParams(location.search).get("views") ?? "a"), []);
   const lang = language === "en" ? "en" : "pt";
+  const s = THUMBNAIL_STATS;
+  const viewsFinal = compactViews(s.views, lang);
+  const likesFinal = compactLikes(s.likes);
+  const data = lang === "en" ? s.asOf.en : s.asOf.pt;
 
-  // Visualizações são o número principal: maior e mais pesado. Curtidas e vídeos ficam de apoio.
-  return (
-    <div ref={element} className="relative w-full" role="img" aria-label={statsLabel(t, lang)}>
-      <div aria-hidden className="pointer-events-none absolute -left-6 top-6 h-48 w-80 rounded-full bg-primary/25 blur-3xl" />
-      <div aria-hidden className="relative">
-        <StatNumber heavy text={compactViews(views, lang)} className="text-[4.75rem] sm:text-8xl lg:text-[8.5rem]" />
-        <p className="mt-3 text-sm font-bold uppercase tracking-[0.16em] text-foreground sm:text-base"><T text="Visualizações" /></p>
-        <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4 border-t border-border pt-5">
-          <Stat value={compactLikes(likes)} label="Curtidas" size="text-3xl sm:text-4xl" labelClassName="mt-1.5" />
-          <Stat value={String(Math.round(progress * THUMBNAIL_STATS.videos))} label="Vídeos" size="text-3xl sm:text-4xl" labelClassName="mt-1.5" />
-          <p className="pb-1 text-xs text-muted-foreground sm:ml-auto">{lang === "en" ? `With my thumbnails · ${THUMBNAIL_STATS.asOf.en}` : `Com minhas thumbnails · ${THUMBNAIL_STATS.asOf.pt}`}</p>
+  if (variante === "b") {
+    // contador mecânico + frase editorial
+    return (
+      <div ref={element} className="relative w-full" role="img" aria-label={statsLabel(t, lang)}>
+        <div aria-hidden className="pointer-events-none absolute -left-6 top-4 h-48 w-80 rounded-full bg-primary/20 blur-3xl" />
+        <div aria-hidden className="relative">
+          <p className="text-lg text-muted-foreground sm:text-xl">{lang === "en" ? "My thumbnails have already added up to" : "Minhas thumbnails já somam"}</p>
+          <Odometer start={progress > 0} text={viewsFinal} className="mt-2 text-[5rem] font-extrabold text-foreground sm:text-8xl lg:text-[8.5rem] [&>span:last-child]:text-primary" />
+          <p className="mt-2 font-serif text-3xl italic text-primary sm:text-4xl">{lang === "en" ? "views" : "de visualizações"}</p>
+          <p className="mt-5 text-sm text-muted-foreground">{lang === "en" ? `${likesFinal} likes · ${s.videos} videos · ${data}` : `${likesFinal} curtidas · ${s.videos} vídeos · ${data}`}</p>
         </div>
+      </div>
+    );
+  }
+
+  if (variante === "c") {
+    // letreiro: o número corre pela faixa, sem parar
+    const item = (
+      <span className="flex shrink-0 items-center gap-6 pr-6">
+        <span className="font-display text-7xl font-extrabold text-primary sm:text-8xl">{viewsFinal}</span>
+        <span className="font-display text-7xl font-extrabold text-transparent [-webkit-text-stroke:1.5px_var(--color-primary)] sm:text-8xl">{lang === "en" ? "VIEWS" : "VIEWS"}</span>
+        <span className="text-5xl text-primary">✱</span>
+      </span>
+    );
+    return (
+      <div ref={element} className="relative w-full overflow-hidden" role="img" aria-label={statsLabel(t, lang)}>
+        <div aria-hidden className="-mx-6 sm:-mx-7">
+          <div className="flex w-max animate-[marquee_14s_linear_infinite] motion-reduce:animate-none">{item}{item}{item}{item}</div>
+        </div>
+        <div aria-hidden className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <p className="text-sm font-bold uppercase tracking-[0.16em]">{lang === "en" ? "Views on videos with my thumbnails" : "Visualizações em vídeos com minhas thumbnails"}</p>
+          <p className="text-sm text-muted-foreground">{lang === "en" ? `${likesFinal} likes · ${s.videos} videos · ${data}` : `${likesFinal} curtidas · ${s.videos} vídeos · ${data}`}</p>
+        </div>
+      </div>
+    );
+  }
+
+  // placa verde: o bloco inteiro vira o destaque, número escuro sobre o verde
+  const views = countAtProgress(progress, s.views);
+  return (
+    <div ref={element} data-placa className="relative w-full" role="img" aria-label={statsLabel(t, lang)}>
+      <div aria-hidden className="relative">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-foreground/70">{lang === "en" ? "Views on videos with my thumbnails" : "Visualizações em vídeos com minhas thumbnails"}</p>
+        <StatNumber heavy text={compactViews(views, lang)} className="mt-3 text-[5rem] !text-primary-foreground sm:text-8xl lg:text-[8.5rem]" />
+        <p className="mt-4 text-sm font-medium text-primary-foreground/75">{lang === "en" ? `${likesFinal} likes · ${s.videos} videos · ${data}` : `${likesFinal} curtidas · ${s.videos} vídeos · ${data}`}</p>
       </div>
     </div>
   );
