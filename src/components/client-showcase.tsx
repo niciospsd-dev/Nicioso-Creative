@@ -43,7 +43,7 @@ function logoBox(ratio = 1): import("react").CSSProperties {
   return { width: `calc(var(--logo-s) * ${k.toFixed(3)})`, height: `calc(var(--logo-s) / ${k.toFixed(3)})` };
 }
 
-function ClientMark({ client, people = false }: { client: PortfolioClient; people?: boolean }) {
+function ClientMark({ client, people = false, copia = false }: { client: PortfolioClient; people?: boolean; copia?: boolean }) {
   const { t } = useLanguage();
   const hasThumbs = people && (GALLERY_CREATORS as readonly string[]).includes(client.name);
   const content = (
@@ -78,6 +78,8 @@ function ClientMark({ client, people = false }: { client: PortfolioClient; peopl
       to="/thumbnails"
       search={{ criador: client.name }}
       aria-label={`${t("Ver thumbnails de")} ${client.name}`}
+      // cópias da roleta: funcionam com o mouse, mas ficam fora do Tab (o leitor de tela já as ignora)
+      tabIndex={copia ? -1 : undefined}
       className={`${box} rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
     >
       {content}
@@ -112,12 +114,12 @@ export function LogoMarquee({ clients, label, reverse = false, people = false }:
         style={{ animationDuration: `${set.length * (people ? 5.5 : 4.5)}s`, animationDirection: reverse ? "reverse" : "normal" }}
       >
         {[0, 1].map((copy) => (
-          <ul key={copy} aria-label={copy === 0 ? label : undefined} aria-hidden={copy > 0 || undefined} inert={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="flex shrink-0">
+          <ul key={copy} aria-label={copy === 0 ? label : undefined} aria-hidden={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="flex shrink-0">
             {set.map((client, i) => {
               const extra = copy === 0 && i >= clients.length;
               return (
-                <li key={i} aria-hidden={extra || undefined} inert={extra || undefined} data-copy={i >= clients.length || undefined} className={`relative shrink-0 hover:z-20 focus-within:z-20 ${people ? "w-44 sm:w-56" : "w-40 sm:w-48"}`}>
-                  <ClientMark client={client} people={people} />
+                <li key={i} aria-hidden={extra || undefined} data-copy={i >= clients.length || undefined} className={`relative shrink-0 hover:z-20 focus-within:z-20 ${people ? "w-44 sm:w-56" : "w-40 sm:w-48"}`}>
+                  <ClientMark client={client} people={people} copia={copy > 0 || extra} />
                 </li>
               );
             })}
