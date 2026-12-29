@@ -722,7 +722,7 @@ function ToolIcons() {
           >
             {tool.sigla ??
               (tool.name === "CapCut" ? (
-                <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.3} strokeLinejoin="round"><path d={CAPCUT_PATH} /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinejoin="round"><path d={CAPCUT_PATH} /></svg>
               ) : (
                 <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5 fill-current"><path d={BLENDER_PATH} /></svg>
               ))}
