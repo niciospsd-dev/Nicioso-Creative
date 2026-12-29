@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { ProjectBlock, ProjectImage } from "@/lib/projects";
 
 /*
@@ -81,23 +81,35 @@ export function trechos(images: ProjectImage[], layout: ProjectBlock["layout"]):
   return out;
 }
 
-export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar" }: { block: ProjectBlock; eager?: boolean; onOpen?: (k: number) => void; ampliar?: string }) {
+export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar", sobre, alternar = false, eagerAte = 0 }: {
+  block: ProjectBlock;
+  eager?: boolean;
+  onOpen?: (k: number) => void;
+  ampliar?: string;
+  /** Conteúdo extra por cima de cada peça (ex.: nome do criador ao passar o mouse). */
+  sobre?: (k: number) => ReactNode;
+  /** Alterna o lado das peças em destaque (esquerda, direita, esquerda...). */
+  alternar?: boolean;
+  /** Carrega já as primeiras N peças (as de cima da página). */
+  eagerAte?: number;
+}) {
   const peca = (img: ProjectImage, k: number, extra = "") => (
     <button
       type="button"
       onClick={() => onOpen?.(k)}
       aria-label={`${ampliar}: ${img.alt}`}
-      className={`group block w-full cursor-zoom-in overflow-hidden bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${extra}`}
+      className={`group relative block w-full cursor-zoom-in overflow-hidden bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${extra}`}
     >
       <img
         src={img.src}
         alt={img.alt}
         width={img.w}
         height={img.h}
-        loading={eager ? "eager" : "lazy"}
+        loading={eager || k < eagerAte ? "eager" : "lazy"}
         decoding="async"
         className={`block w-full transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none ${block.layout === "tiles" ? "h-full object-contain p-[18%]" : "h-auto"}`}
       />
+      {sobre?.(k)}
     </button>
   );
 
@@ -110,7 +122,7 @@ export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar
   }
 
   const fmt = (k: number) => block.images[k]!.w / block.images[k]!.h;
-  let linhaCel = 0, linhaTela = 0;
+  let linhaCel = 0, linhaTela = 0, trios = 0;
   return (
     <div>
       {trechos(block.images, block.layout).map((t) => {
@@ -123,7 +135,8 @@ export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar
               {t.lado.map((j) => <div key={block.images[j]!.src}>{peca(block.images[j]!, j)}</div>)}
             </div>
           );
-          return <div key={`t${t.destaque}`} className="flex">{t.destaqueAntes ? [destaque, lado] : [lado, destaque]}</div>;
+          const antes = alternar ? t.destaqueAntes === (trios++ % 2 === 0) : t.destaqueAntes;
+          return <div key={`t${t.destaque}`} className="flex">{antes ? [destaque, lado] : [lado, destaque]}</div>;
         }
         const formatos = t.idx.map(fmt);
         const cel = larguras(formatos, PADRAO[block.layout].celular, linhaCel);
