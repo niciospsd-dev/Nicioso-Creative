@@ -41,9 +41,9 @@ export function statsLabel(_t: (s: string) => string, language: "pt" | "en") {
 }
 
 /** Número de estatística: letras que engordam perto do cursor, como o título do topo. */
-export function StatNumber({ text, className = "" }: { text: string; className?: string }) {
+export function StatNumber({ text, className = "", heavy = false }: { text: string; className?: string; heavy?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
-  useCursorWeight(ref);
+  useCursorWeight(ref, heavy ? 650 : 200, 800);
   return (
     <span ref={ref} aria-hidden className={`block whitespace-nowrap font-display leading-none tracking-tight text-primary tabular-nums ${className}`}>
       {Array.from(text).map((ch, i) => <span key={i} data-c className="hero-char inline-block">{ch}</span>)}
@@ -68,18 +68,21 @@ export function ViewsCounter() {
   const progress = useCountUp(element);
   const views = countAtProgress(progress, THUMBNAIL_STATS.views);
   const likes = countAtProgress(progress, THUMBNAIL_STATS.likes);
-  const size = "text-5xl sm:text-6xl lg:text-7xl";
+  const lang = language === "en" ? "en" : "pt";
 
+  // Visualizações são o número principal: maior e mais pesado. Curtidas e vídeos ficam de apoio.
   return (
-    <div ref={element} className="relative w-full" role="img" aria-label={statsLabel(t, language === "en" ? "en" : "pt")}>
-      <div aria-hidden className="pointer-events-none absolute left-0 top-1/2 h-40 w-64 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl" />
-      <div aria-hidden className="relative grid grid-cols-2 gap-6">
-        <Stat value={compactViews(views, language === "en" ? "en" : "pt")} label="Visualizações" size={size} />
-        <Stat value={compactLikes(likes)} label="Curtidas" size={size} />
+    <div ref={element} className="relative w-full" role="img" aria-label={statsLabel(t, lang)}>
+      <div aria-hidden className="pointer-events-none absolute -left-6 top-6 h-48 w-80 rounded-full bg-primary/25 blur-3xl" />
+      <div aria-hidden className="relative">
+        <StatNumber heavy text={compactViews(views, lang)} className="text-[4.75rem] sm:text-8xl lg:text-[8.5rem]" />
+        <p className="mt-3 text-sm font-bold uppercase tracking-[0.16em] text-foreground sm:text-base"><T text="Visualizações" /></p>
+        <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4 border-t border-border pt-5">
+          <Stat value={compactLikes(likes)} label="Curtidas" size="text-3xl sm:text-4xl" labelClassName="mt-1.5" />
+          <Stat value={String(Math.round(progress * THUMBNAIL_STATS.videos))} label="Vídeos" size="text-3xl sm:text-4xl" labelClassName="mt-1.5" />
+          <p className="pb-1 text-xs text-muted-foreground sm:ml-auto">{lang === "en" ? `With my thumbnails · ${THUMBNAIL_STATS.asOf.en}` : `Com minhas thumbnails · ${THUMBNAIL_STATS.asOf.pt}`}</p>
+        </div>
       </div>
-      <p aria-hidden className="relative mt-4 text-xs text-muted-foreground">
-        {language === "en" ? `On ${THUMBNAIL_STATS.videos} videos with my thumbnails · ${THUMBNAIL_STATS.asOf.en}` : `Em ${THUMBNAIL_STATS.videos} vídeos com minhas thumbnails · ${THUMBNAIL_STATS.asOf.pt}`}
-      </p>
     </div>
   );
 }
