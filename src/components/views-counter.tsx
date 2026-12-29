@@ -41,9 +41,9 @@ export function statsLabel(_t: (s: string) => string, language: "pt" | "en") {
 }
 
 /** Número de estatística: letras que engordam perto do cursor, como o título do topo. */
-export function StatNumber({ text, className = "" }: { text: string; className?: string }) {
+export function StatNumber({ text, className = "", heavy = false }: { text: string; className?: string; heavy?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
-  useCursorWeight(ref);
+  useCursorWeight(ref, heavy ? 650 : 200, 800);
   return (
     <span ref={ref} aria-hidden className={`block whitespace-nowrap font-display leading-none tracking-tight text-primary tabular-nums ${className}`}>
       {Array.from(text).map((ch, i) => <span key={i} data-c className="hero-char inline-block">{ch}</span>)}
@@ -61,25 +61,48 @@ export function Stat({ value, label, size, labelClassName = "" }: { value: strin
   );
 }
 
-/** Bloco de números da home: visualizações e curtidas, lado a lado, contando juntas. */
+/** Bloco de números da home, como um placar: visualizações em destaque, curtidas e vídeos embaixo.
+    Os números contam rápido (1,2 s) quando o bloco aparece; dígitos de largura fixa para não tremer. */
 export function ViewsCounter() {
   const { t, language } = useLanguage();
   const element = useRef<HTMLDivElement>(null);
-  const progress = useCountUp(element);
-  const views = countAtProgress(progress, THUMBNAIL_STATS.views);
-  const likes = countAtProgress(progress, THUMBNAIL_STATS.likes);
-  const size = "text-5xl sm:text-6xl lg:text-7xl";
+  const progress = useCountUp(element, 1200);
+  const lang = language === "en" ? "en" : "pt";
+  const s = THUMBNAIL_STATS;
+  const views = compactViews(countAtProgress(progress, s.views), lang);
+  const likes = compactLikes(countAtProgress(progress, s.likes));
+  const videos = String(countAtProgress(progress, s.videos));
+  const data = s.asOf[lang].replace(/^(dados de|as of)\s*/i, "");
+  const etiqueta = "flex items-center gap-2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-[11px]";
+  const placar = "font-display font-extrabold leading-[0.8] tracking-[-0.02em] tabular-nums [font-stretch:75%]";
 
   return (
-    <div ref={element} className="relative w-full" role="img" aria-label={statsLabel(t, language === "en" ? "en" : "pt")}>
-      <div aria-hidden className="pointer-events-none absolute left-0 top-1/2 h-40 w-64 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl" />
-      <div aria-hidden className="relative grid grid-cols-2 gap-6">
-        <Stat value={compactViews(views, language === "en" ? "en" : "pt")} label="Visualizações" size={size} />
-        <Stat value={compactLikes(likes)} label="Curtidas" size={size} />
+    <div ref={element} className="flex h-full w-full flex-col" role="img" aria-label={statsLabel(t, lang)}>
+      <div aria-hidden className="flex h-full flex-col">
+        {/* faixa de cima, como a barra de um placar de transmissão */}
+        <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 sm:px-7">
+          <span className={etiqueta}><span className="h-1.5 w-1.5 bg-primary" /><span>Thumbnails<span className="hidden sm:inline"> · YouTube</span></span></span>
+          <span className={`${etiqueta} tabular-nums`}><span className="hidden sm:inline">{lang === "en" ? "Updated " : "Atualizado "}</span>{data}</span>
+        </div>
+
+        <div className="flex flex-1 flex-col justify-end px-5 pb-5 pt-6 sm:px-7 sm:pt-7">
+          <span className={etiqueta}>{lang === "en" ? "Total views" : "Visualizações"}</span>
+          <span className={`${placar} mt-3 block text-[clamp(5.5rem,30vw,7.5rem)] text-primary sm:text-[10rem] lg:text-[12.5rem]`}>{views}</span>
+        </div>
+
+        {/* indicadores de apoio: menores, brancos, separados por fios */}
+        <dl className="grid grid-cols-2 border-t border-border">
+          {[
+            { label: lang === "en" ? "Likes" : "Curtidas", value: likes },
+            { label: lang === "en" ? "Videos" : "Vídeos", value: videos },
+          ].map((item, i) => (
+            <div key={item.label} className={`flex flex-col-reverse items-start gap-2 px-5 py-4 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between sm:px-7 ${i ? "border-l border-border" : ""}`}>
+              <dt className={etiqueta}>{item.label}</dt>
+              <dd className={`${placar} text-4xl text-foreground sm:text-5xl`}>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <p aria-hidden className="relative mt-4 text-xs text-muted-foreground">
-        {language === "en" ? `On ${THUMBNAIL_STATS.videos} videos with my thumbnails · ${THUMBNAIL_STATS.asOf.en}` : `Em ${THUMBNAIL_STATS.videos} vídeos com minhas thumbnails · ${THUMBNAIL_STATS.asOf.pt}`}
-      </p>
     </div>
   );
 }
