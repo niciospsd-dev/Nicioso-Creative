@@ -48,11 +48,12 @@ export function ThumbnailGrid({ initialCreator }: { initialCreator?: string | un
           </button>
         ))}
       </div>
-      {/* Mosaico igual ao das páginas de projeto: thumbs coladas, sem corte; a cada 7, uma em destaque. */}
+      {/* Mosaico igual ao das páginas de projeto, sem corte; a cada 7, uma em destaque. Em "Todas" há um respiro entre as thumbs; no filtro de cada criador, ficam coladas. */}
       <ProjectMosaic
         block={{ layout: "feed", images: thumbs.slice(0, visible).map((p, i) => ({ src: p.imageUrl, w: 1280, h: 720, alt: `Thumbnail — ${p.creator}`, ...(i % 7 === 0 ? { destaque: true } : {}) })) }}
         eagerAte={3}
         alternar
+        espaco={filter === ALL ? 6 : 0}
         onOpen={setOpen}
         ampliar={t("Ampliar")}
         sobre={(i) => {

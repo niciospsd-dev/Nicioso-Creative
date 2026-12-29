@@ -20,7 +20,7 @@ const PADRAO: Record<ProjectBlock["layout"], { celular: number[]; tela: number[]
 const pct = (n: number) => Math.floor(n * 1000) / 1000;
 
 /** Larguras (%) das peças de um trecho sem destaques, em linhas que seguem o padrão. */
-function larguras(formatos: number[], padrao: number[], linhaInicial: number): { w: number[]; linhas: number } {
+function larguras(formatos: number[], padrao: number[], linhaInicial: number): { w: number[]; n: number[]; linhas: number } {
   const linhas: number[][] = [];
   let i = 0, linha = linhaInicial;
   while (i < formatos.length) {
@@ -34,12 +34,12 @@ function larguras(formatos: number[], padrao: number[], linhaInicial: number): {
   if (linhas.length > 1 && linhas.at(-1)!.length === 1 && Math.max(...padrao) > 1) {
     const ultima = linhas.pop()!; linhas.at(-1)!.push(...ultima);
   }
-  const w: number[] = [];
+  const w: number[] = [], n: number[] = [];
   for (const l of linhas) {
     const soma = l.reduce((t, k) => t + (formatos[k] ?? 1), 0);
-    for (const k of l) w[k] = pct(((formatos[k] ?? 1) / soma) * 100);
+    for (const k of l) { w[k] = pct(((formatos[k] ?? 1) / soma) * 100); n[k] = l.length; }
   }
-  return { w, linhas: linhas.length };
+  return { w, n, linhas: linhas.length };
 }
 
 type Trecho =
@@ -81,7 +81,7 @@ export function trechos(images: ProjectImage[], layout: ProjectBlock["layout"]):
   return out;
 }
 
-export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar", sobre, alternar = false, eagerAte = 0 }: {
+export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar", sobre, alternar = false, eagerAte = 0, espaco = 0 }: {
   block: ProjectBlock;
   eager?: boolean;
   onOpen?: (k: number) => void;
@@ -92,6 +92,8 @@ export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar
   alternar?: boolean;
   /** Carrega já as primeiras N peças (as de cima da página). */
   eagerAte?: number;
+  /** Espaço entre as peças, em px (0 = coladas). As larguras descontam o espaço, então as alturas continuam batendo. */
+  espaco?: number;
 }) {
   const peca = (img: ProjectImage, k: number, extra = "") => (
     <button
@@ -123,29 +125,36 @@ export function ProjectMosaic({ block, eager = false, onOpen, ampliar = "Ampliar
 
   const fmt = (k: number) => block.images[k]!.w / block.images[k]!.h;
   let linhaCel = 0, linhaTela = 0, trios = 0;
+  const g = espaco;
+  // largura de uma peça numa linha de n peças: desconta os (n − 1) espaços
+  const largura = (w: number, n: number) => (g ? `calc((100% - ${(n - 1) * g}px) * ${w / 100})` : `${w}%`);
   return (
-    <div>
+    <div className="flex flex-col" style={{ gap: g }}>
       {trechos(block.images, block.layout).map((t) => {
         if (t.tipo === "trio") {
-          // coluna lateral S e destaque (100 − S) com a mesma altura
-          const s = (100 / fmt(t.destaque)) / (t.lado.reduce((soma, j) => soma + 1 / fmt(j), 0) + 1 / fmt(t.destaque));
-          const destaque = <div key="d" className="min-w-0" style={{ width: `${pct(100 - s)}%` }}>{peca(block.images[t.destaque]!, t.destaque)}</div>;
+          // coluna lateral (largura s) e destaque (o resto) com a mesma altura, contando os espaços:
+          // s·Σ(1/aᵢ) + (m − 1)·g = (100% − s − g)/a_d
+          const ad = fmt(t.destaque);
+          const K = t.lado.reduce((soma, j) => soma + 1 / fmt(j), 0) + 1 / ad;
+          const m = t.lado.length;
+          const larguraLado = g ? `calc((100% - ${g}px) * ${1 / (ad * K)} - ${((m - 1) * g) / K}px)` : `${pct((100 / ad) / K)}%`;
+          const destaque = <div key="d" className="min-w-0 flex-1">{peca(block.images[t.destaque]!, t.destaque)}</div>;
           const lado = (
-            <div key="l" className="min-w-0" style={{ width: `${pct(s)}%` }}>
+            <div key="l" className="flex min-w-0 shrink-0 flex-col" style={{ width: larguraLado, gap: g }}>
               {t.lado.map((j) => <div key={block.images[j]!.src}>{peca(block.images[j]!, j)}</div>)}
             </div>
           );
           const antes = alternar ? t.destaqueAntes === (trios++ % 2 === 0) : t.destaqueAntes;
-          return <div key={`t${t.destaque}`} className="flex">{antes ? [destaque, lado] : [lado, destaque]}</div>;
+          return <div key={`t${t.destaque}`} className="flex items-start" style={{ gap: g }}>{antes ? [destaque, lado] : [lado, destaque]}</div>;
         }
         const formatos = t.idx.map(fmt);
         const cel = larguras(formatos, PADRAO[block.layout].celular, linhaCel);
         const tela = larguras(formatos, PADRAO[block.layout].tela, linhaTela);
         linhaCel += cel.linhas; linhaTela += tela.linhas;
         return (
-          <ul key={`l${t.idx[0]}`} className="flex flex-wrap">
+          <ul key={`l${t.idx[0]}`} className="flex flex-wrap" style={{ gap: g }}>
             {t.idx.map((k, j) => (
-              <li key={block.images[k]!.src} className="w-[var(--wc)] min-w-0 sm:w-[var(--wt)]" style={{ "--wc": `${cel.w[j]}%`, "--wt": `${tela.w[j]}%` } as CSSProperties}>
+              <li key={block.images[k]!.src} className="w-[var(--wc)] min-w-0 sm:w-[var(--wt)]" style={{ "--wc": largura(cel.w[j]!, cel.n[j]!), "--wt": largura(tela.w[j]!, tela.n[j]!) } as CSSProperties}>
                 {peca(block.images[k]!, k)}
               </li>
             ))}
