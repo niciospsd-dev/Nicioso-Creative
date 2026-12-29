@@ -72,20 +72,14 @@ export function ViewsCounter() {
   const views = compactViews(countAtProgress(progress, s.views), lang);
   const likes = compactLikes(countAtProgress(progress, s.likes));
   const videos = String(countAtProgress(progress, s.videos));
-  const data = s.asOf[lang].replace(/^(dados de|as of)\s*/i, "");
   const etiqueta = "flex items-center gap-2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-[11px]";
   const placar = "font-display font-extrabold leading-[0.8] tracking-[-0.02em] tabular-nums [font-stretch:75%]";
 
   return (
     <div ref={element} className="flex h-full w-full flex-col" role="img" aria-label={statsLabel(t, lang)}>
       <div aria-hidden className="flex h-full flex-col">
-        {/* faixa de cima, como a barra de um placar de transmissão */}
-        <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 sm:px-7">
-          <span className={etiqueta}><span className="h-1.5 w-1.5 bg-primary" /><span>Thumbnails<span className="hidden sm:inline"> · YouTube</span></span></span>
-          <span className={`${etiqueta} tabular-nums`}><span className="hidden sm:inline">{lang === "en" ? "Updated " : "Atualizado "}</span>{data}</span>
-        </div>
 
-        <div className="flex flex-1 flex-col justify-end px-5 pb-5 pt-6 sm:px-7 sm:pt-7">
+        <div className="flex flex-1 flex-col justify-end px-5 pb-5 pt-6 sm:px-7 sm:pt-8">
           <span className={etiqueta}>{lang === "en" ? "Total views" : "Visualizações"}</span>
           <span className={`${placar} mt-3 block text-[clamp(5.5rem,30vw,7.5rem)] text-primary sm:text-[10rem] lg:text-[12.5rem]`}>{views}</span>
         </div>
