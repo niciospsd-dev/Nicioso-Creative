@@ -101,22 +101,26 @@ export default function ClientShowcase({ clients, label = "Clientes", people = f
 
 /* Logos em rotação: a faixa repete o grupo até passar da largura da tela e anda metade por ciclo,
    então o laço é contínuo. Para ao passar o mouse; com "reduzir movimento", vira uma grade parada. */
-export function LogoMarquee({ clients, label, reverse = false }: { clients: PortfolioClient[]; label: string; reverse?: boolean }) {
+export function LogoMarquee({ clients, label, reverse = false, people = false }: { clients: PortfolioClient[]; label: string; reverse?: boolean; people?: boolean }) {
   const repeat = Math.max(2, Math.ceil(12 / clients.length));
   const set = Array.from({ length: repeat }, () => clients).flat();
   return (
-    <div className="logo-marquee group/marquee relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+    // Influenciadores: espaço extra em cima (compensado com margem negativa) para o leque de thumbs não ser cortado.
+    <div className={`logo-marquee group/marquee relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] ${people ? "-mt-28 pt-28 sm:-mt-32 sm:pt-32" : ""}`}>
       <div
-        className="marquee-track flex w-max group-hover/marquee:[animation-play-state:paused]"
-        style={{ animationDuration: `${set.length * 4.5}s`, animationDirection: reverse ? "reverse" : "normal" }}
+        className="marquee-track flex w-max group-hover/marquee:[animation-play-state:paused] has-[:focus-visible]:[animation-play-state:paused]"
+        style={{ animationDuration: `${set.length * (people ? 5.5 : 4.5)}s`, animationDirection: reverse ? "reverse" : "normal" }}
       >
         {[0, 1].map((copy) => (
-          <ul key={copy} aria-label={copy === 0 ? label : undefined} aria-hidden={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="flex shrink-0">
-            {set.map((client, i) => (
-              <li key={i} aria-hidden={(copy === 0 && i >= clients.length) || undefined} data-copy={i >= clients.length || undefined} className="w-40 shrink-0 sm:w-48">
-                <ClientMark client={client} />
-              </li>
-            ))}
+          <ul key={copy} aria-label={copy === 0 ? label : undefined} aria-hidden={copy > 0 || undefined} inert={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="flex shrink-0">
+            {set.map((client, i) => {
+              const extra = copy === 0 && i >= clients.length;
+              return (
+                <li key={i} aria-hidden={extra || undefined} inert={extra || undefined} data-copy={i >= clients.length || undefined} className={`relative shrink-0 hover:z-10 focus-within:z-10 ${people ? "w-44 sm:w-56" : "w-40 sm:w-48"}`}>
+                  <ClientMark client={client} people={people} />
+                </li>
+              );
+            })}
           </ul>
         ))}
       </div>

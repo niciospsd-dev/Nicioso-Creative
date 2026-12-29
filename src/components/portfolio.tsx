@@ -28,7 +28,7 @@ import { ThumbStats } from "@/components/views-counter";
 import { ProjectCardGrid } from "@/components/project-cards";
 import { projects } from "@/lib/projects";
 import { LogoCarousel } from "@/components/logo-carousel";
-import ClientShowcase, { LogoMarquee } from "@/components/client-showcase";
+import { LogoMarquee } from "@/components/client-showcase";
 import { NiciosoBolt } from "@/components/nicioso-bolt";
 import { Asterisk } from "@/components/asterisk";
 import { marcaVia, portfolioClients, portfolioInfluencers, portfolioTeams, VIA_NOTAS } from "@/lib/clients";
@@ -843,7 +843,7 @@ export function ClientsSection() {
         <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Empresas e agências" /></h3>
         <div className="mt-4"><LogoMarquee clients={portfolioClients} label="Empresas e agências" reverse /></div>
         <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Influenciadores" /></h3>
-        <ClientShowcase clients={portfolioInfluencers} label="Influenciadores" people />
+        <div className="mt-4"><LogoMarquee clients={portfolioInfluencers} label="Influenciadores" people /></div>
       </div>
     </section>
   );
