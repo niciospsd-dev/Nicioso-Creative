@@ -1,5 +1,5 @@
 import { Image as ImageIcon } from "lucide-react";
-import type { PortfolioClient } from "@/lib/clients";
+import { marcaVia, type PortfolioClient } from "@/lib/clients";
 import { GALLERY_CREATORS, previewThumbs } from "@/lib/thumbnail-gallery";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
@@ -62,7 +62,7 @@ function ClientMark({ client, people = false }: { client: PortfolioClient; peopl
       </div>
       <span className="transition-colors group-hover:text-primary text-center text-xs font-bold leading-snug text-foreground sm:text-sm">
         {client.name}
-        {client.via && <span aria-hidden className="ml-0.5 text-primary">*</span>}
+        {client.via && <span aria-hidden className="ml-0.5 text-primary">{marcaVia(client.via)}</span>}
         {client.via && <span className="sr-only"> (via {client.via})</span>}
       </span>
       {hasThumbs && (

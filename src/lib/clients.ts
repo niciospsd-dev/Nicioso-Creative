@@ -9,12 +9,25 @@ export interface PortfolioClient {
   via?: string;
 }
 
-// Times. Escudos oficiais (Wikimedia Commons) convertidos para branco, com os detalhes vazados.
+// Times. Escudos oficiais (Wikimedia Commons e arquivos enviados pelo dono) convertidos para branco, com os detalhes vazados.
 export const portfolioTeams: PortfolioClient[] = [
   { name: "Goiás Esporte Clube", logoUrl: "/media/clientes/goias-esporte-clube.webp", ratio: 1.003 },
   { name: "Atlético Goianiense", logoUrl: "/media/clientes/atletico-goianiense.webp", ratio: 0.597, via: "Ingresso S.A" },
   { name: "Vila Nova", logoUrl: "/media/clientes/vila-nova.webp", ratio: 0.848, via: "Ingresso S.A" },
+  { name: "Remo", logoUrl: "/media/clientes/remo.webp", ratio: 0.906, via: "Ingresso S.A" },
+  { name: "Gama", logoUrl: "/media/clientes/gama.webp", ratio: 0.629, via: "Dia a Dia Atacadista" },
 ];
+
+/** Notas dos trabalhos feitos por meio de outra empresa: um * por nota, na ordem em que aparecem. */
+export const VIA_NOTAS = [
+  { via: "Ingresso S.A", texto: "Via agência Ingresso S.A." },
+  { via: "Dia a Dia Atacadista", texto: "Via Dia a Dia Atacadista" },
+] as const;
+
+export function marcaVia(via?: string): string {
+  const i = VIA_NOTAS.findIndex((n) => n.via === via);
+  return i < 0 ? "" : "*".repeat(i + 1);
+}
 
 // Logos recortados das artes originais (public/media/*-cliente-*), sem margem transparente.
 export const portfolioClients: PortfolioClient[] = [

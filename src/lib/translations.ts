@@ -315,6 +315,7 @@ export const ENGLISH: Record<string, string> = {
   "Times": "Teams",
   "Empresas e agências": "Companies and agencies",
   "Via agência Ingresso S.A.": "Through the Ingresso S.A. agency",
+  "Via Dia a Dia Atacadista": "Through Dia a Dia Atacadista",
   "Influenciadores": "Creators",
   "Seu próximo projeto": "Your next project",
   "começa aqui!": "starts here!",

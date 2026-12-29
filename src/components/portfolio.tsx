@@ -31,7 +31,7 @@ import { LogoCarousel } from "@/components/logo-carousel";
 import ClientShowcase, { LogoMarquee } from "@/components/client-showcase";
 import { NiciosoBolt } from "@/components/nicioso-bolt";
 import { Asterisk } from "@/components/asterisk";
-import { portfolioClients, portfolioInfluencers, portfolioTeams } from "@/lib/clients";
+import { marcaVia, portfolioClients, portfolioInfluencers, portfolioTeams, VIA_NOTAS } from "@/lib/clients";
 import { THUMBNAIL_PROJECTS } from "@/lib/thumbnail-projects";
 
 export const WHATSAPP_URL = "https://wa.me/5562992178210";
@@ -835,7 +835,11 @@ export function ClientsSection() {
         <SectionHeader title={<><T text="Quem confia" /> <em><T text="no meu trabalho" /></em></>} description="Marcas e criadores que fazem parte dessa história." />
         <h3 className="font-display text-2xl font-bold text-primary"><T text="Times" /></h3>
         <div className="mt-4"><LogoMarquee clients={portfolioTeams} label="Times" /></div>
-        <p className="mt-2 text-xs text-muted-foreground"><span className="text-primary">*</span> <T text="Via agência Ingresso S.A." /></p>
+        <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+          {VIA_NOTAS.map((n) => (
+            <span key={n.via}><span className="text-primary">{marcaVia(n.via)}</span> <T text={n.texto} /></span>
+          ))}
+        </p>
         <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Empresas e agências" /></h3>
         <div className="mt-4"><LogoMarquee clients={portfolioClients} label="Empresas e agências" reverse /></div>
         <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Influenciadores" /></h3>

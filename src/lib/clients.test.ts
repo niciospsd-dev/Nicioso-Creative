@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
-import { portfolioClients, portfolioInfluencers, portfolioTeams } from "./clients";
+import { marcaVia, portfolioClients, portfolioInfluencers, portfolioTeams } from "./clients";
 
-it("lists the teams, marking the ones made through Ingresso S.A.", () => {
-  expect(portfolioTeams.map((client) => client.name)).toEqual(["Goiás Esporte Clube", "Atlético Goianiense", "Vila Nova"]);
-  expect(portfolioTeams.filter((client) => client.via).map((client) => client.via)).toEqual(["Ingresso S.A", "Ingresso S.A"]);
+it("lists the teams, marking the ones made through another company", () => {
+  expect(portfolioTeams.map((client) => client.name)).toEqual(["Goiás Esporte Clube", "Atlético Goianiense", "Vila Nova", "Remo", "Gama"]);
+  expect(portfolioTeams.map((client) => marcaVia(client.via))).toEqual(["", "*", "*", "*", "**"]);
 });
 
 it("preserves the eight companies and agencies in the owner's requested order", () => {
