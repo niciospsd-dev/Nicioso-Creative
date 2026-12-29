@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import { T, useLanguage } from "@/components/language-provider";
 import { Footer, Navbar, WeightText } from "@/components/portfolio";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
@@ -82,8 +82,10 @@ function ProjectPage() {
     { label: "Ano", value: project.year },
     { label: "Categoria", value: project.category },
     { label: "Função", value: project.role },
-    { label: "Prêmio", value: project.award },
+    { label: "Peças", value: all.length > 1 ? String(all.length) : undefined },
   ].filter((f): f is { label: string; value: string } => !!f.value);
+  // Atalhos: os blocos que têm título viram links para a própria seção.
+  const secoes = (project.blocks ?? []).flatMap((b, i) => (b.caption && b.layout === "feed" ? [{ id: `parte-${i + 1}`, caption: b.caption }] : []));
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -91,27 +93,49 @@ function ProjectPage() {
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6">
         <Link to="/projetos" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /><T text="Projetos" /></Link>
 
-        <header className="mt-10 grid gap-10 border-b border-border pb-12 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="min-w-0">
-            <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text={project.title} /></h1>
-            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
-              {(project.paragraphs ?? [project.summary]).map((p) => <p key={p}><T text={p} /></p>)}
+        {/* Topo: título e texto à esquerda, capa do projeto à direita; abaixo, faixa de informações e atalhos. */}
+        <header className="mt-10">
+          <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
+            <div className="min-w-0">
+              <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text={project.title} heavy /></h1>
+              <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
+                {(project.paragraphs ?? [project.summary]).map((p) => <p key={p}><T text={p} /></p>)}
+              </div>
+              {project.more && (
+                <Link to={project.more.to} className="mt-6 inline-flex items-center gap-2 font-bold text-primary hover:underline">
+                  <T text={project.more.label} /><ArrowUpRight className="h-4 w-4" />
+                </Link>
+              )}
             </div>
-            {project.more && (
-              <Link to={project.more.to} className="mt-6 inline-flex items-center gap-2 font-bold text-primary hover:underline">
-                <T text={project.more.label} /><ArrowUpRight className="h-4 w-4" />
-              </Link>
-            )}
+            <img src={project.cover} alt={project.coverAlt} width={900} height={900} decoding="async" fetchPriority="high" className="aspect-square w-full max-w-md object-cover lg:max-w-none" />
           </div>
+
           {facts.length > 0 && (
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start rounded-2xl border border-border bg-card/60 p-6 lg:grid-cols-1">
+            <dl className="mt-12 grid grid-cols-2 border-y border-border sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
               {facts.map((f) => (
-                <div key={f.label}>
+                <div key={f.label} className="border-border py-5 pr-4 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
                   <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground"><T text={f.label} /></dt>
-                  <dd className="mt-1 font-display text-lg font-bold"><T text={f.value} /></dd>
+                  <dd className="mt-1.5 font-display text-lg font-bold leading-snug"><T text={f.value} /></dd>
                 </div>
               ))}
             </dl>
+          )}
+
+          {project.award && (
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-bold text-primary">
+              <Trophy aria-hidden className="h-4 w-4 shrink-0" /><T text={project.award} />
+            </p>
+          )}
+
+          {secoes.length > 1 && (
+            <nav aria-label={t("Partes do projeto")} className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-sm text-muted-foreground"><T text="Neste projeto:" /></span>
+              {secoes.map((sec) => (
+                <a key={sec.id} href={`#${sec.id}`} className="rounded-full border border-border px-3 py-1.5 text-sm font-bold transition-colors hover:border-primary hover:text-primary">
+                  <T text={sec.caption} />
+                </a>
+              ))}
+            </nav>
           )}
         </header>
 
@@ -137,7 +161,7 @@ function ProjectPage() {
           {(project.blocks ?? []).map((block, bi) => {
             const offset = (project.blocks ?? []).slice(0, bi).reduce((n, b) => n + b.images.length, 0);
             return (
-              <figure key={bi} className={block.layout === "feed" ? "pt-10 first:pt-0" : block.caption ? "pb-6" : ""}>
+              <figure key={bi} id={`parte-${bi + 1}`} className={`scroll-mt-24 ${block.layout === "feed" ? "pt-10 first:pt-0" : block.caption ? "pb-6" : ""}`}>
                 {block.layout === "feed" && block.caption && (
                   <h2 className="mb-5 font-display text-2xl font-bold sm:text-3xl"><T text={block.caption} /> <span className="text-base font-medium text-muted-foreground">{block.images.length}</span></h2>
                 )}
