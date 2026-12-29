@@ -234,6 +234,8 @@ export const ENGLISH: Record<string, string> = {
   "Trabalhos selecionados · 2026": "Selected work · 2026",
   "Design": "Design",
   "que conta": "that tells",
+  "Design que": "Design that",
+  "conta": "tells",
   "histórias.": "stories.",
   "Eu sou": "I'm",
   ", designer gráfico e diretor criativo. Trabalho na fronteira entre o design e o jornalismo — às vezes com uma arte, às vezes com uma reportagem.": ", a graphic designer and creative director. I work at the intersection of design and journalism — sometimes through visuals, sometimes through reporting.",

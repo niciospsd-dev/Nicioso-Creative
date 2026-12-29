@@ -347,15 +347,26 @@ export function PortraitFigure({ className = "mx-auto max-w-sm md:max-w-none" }:
 export function Hero({ title, intro, actions, footnote, figure, mobileFloaters = true }: HeroProps = {}) {
   const heroRef = useRef<HTMLElement>(null);
   useHeroParallax(heroRef);
-  const lines = title ?? ["Design", "que conta", "histórias."];
+  // Título padrão em duas linhas: "Design que / conta histórias." (o destaque fecha a segunda linha).
+  const lines = title ?? ["Design que", "conta", "histórias."];
+  const juntaFinal = !title;
   return (
     <section ref={heroRef} id="topo" className="grain relative overflow-hidden pt-16">
       <HeroFloaters layer="back" mobileExtras={mobileFloaters} />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16 print:grid-cols-[1.2fr_1fr]">
         <div className="relative z-10">
           <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl print:text-7xl">
-            {lines.slice(0, -1).map((l) => <span key={l} className="block"><WeightText text={l} /></span>)}
-            <em className="block text-primary"><T text={lines[lines.length - 1] ?? ""} /></em>
+            {juntaFinal ? (
+              <>
+                {lines.slice(0, -2).map((l) => <span key={l} className="block"><WeightText text={l} /></span>)}
+                <span className="block"><WeightText text={lines[lines.length - 2] ?? ""} /> <em className="text-primary"><T text={lines[lines.length - 1] ?? ""} /></em></span>
+              </>
+            ) : (
+              <>
+                {lines.slice(0, -1).map((l) => <span key={l} className="block"><WeightText text={l} /></span>)}
+                <em className="block text-primary"><T text={lines[lines.length - 1] ?? ""} /></em>
+              </>
+            )}
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             {intro ?? <><T text="Sou formado em Jornalismo e trabalho como designer. No fim, faço a mesma coisa:" />{" "}
