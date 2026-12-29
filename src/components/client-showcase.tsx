@@ -116,7 +116,7 @@ export function LogoMarquee({ clients, label, reverse = false, people = false }:
             {set.map((client, i) => {
               const extra = copy === 0 && i >= clients.length;
               return (
-                <li key={i} aria-hidden={extra || undefined} inert={extra || undefined} data-copy={i >= clients.length || undefined} className={`relative shrink-0 hover:z-10 focus-within:z-10 ${people ? "w-44 sm:w-56" : "w-40 sm:w-48"}`}>
+                <li key={i} aria-hidden={extra || undefined} inert={extra || undefined} data-copy={i >= clients.length || undefined} className={`relative shrink-0 hover:z-20 focus-within:z-20 ${people ? "w-44 sm:w-56" : "w-40 sm:w-48"}`}>
                   <ClientMark client={client} people={people} />
                 </li>
               );
