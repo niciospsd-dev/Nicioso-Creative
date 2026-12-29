@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import { T, useLanguage } from "@/components/language-provider";
@@ -86,19 +86,10 @@ function SeloPremio({ texto, className = "" }: { texto: string; className?: stri
   );
 }
 
-/** Artes de abertura: até 3 peças do próprio projeto (formatos de feed). Variantes em teste: leque, colagem, faixa. */
-function TopoArtes({ imagens, variante }: { imagens: ProjectImage[]; variante: string }) {
+/** Artes de abertura: até 3 peças do próprio projeto (formatos de feed). Em leque: três peças sobrepostas que se abrem ao passar o mouse. */
+function TopoArtes({ imagens }: { imagens: ProjectImage[] }) {
   const [a, b, c] = imagens;
   if (!a) return null;
-  if (variante === "b") {
-    return (
-      <div className="grid grid-cols-[1.25fr_1fr]">
-        <img src={a.src} alt={a.alt} width={a.w} height={a.h} className="row-span-2 h-full w-full object-cover" />
-        {b && <img src={b.src} alt={b.alt} width={b.w} height={b.h} className="aspect-[4/5] h-full w-full object-cover" />}
-        {c && <img src={c.src} alt={c.alt} width={c.w} height={c.h} className="aspect-[4/5] h-full w-full object-cover" />}
-      </div>
-    );
-  }
   // leque: três peças sobrepostas, que se abrem ao passar o mouse
   const pecas = [b, a, c].filter(Boolean) as ProjectImage[];
   const pos = pecas.length === 3
@@ -130,8 +121,6 @@ function ProjectPage() {
     for (const im of all) if (out.length < 3 && !out.includes(im) && im.w / im.h <= 1.01) out.push(im);
     return out;
   }, [project, all]);
-  const [variante, setVariante] = useState("a");
-  useEffect(() => setVariante(new URLSearchParams(location.search).get("topo") ?? "a"), []);
   const current: ProjectImage | undefined = open === null ? undefined : all[open];
   const facts = [
     { label: "Cliente", value: project.client },
@@ -151,7 +140,7 @@ function ProjectPage() {
 
         {/* Topo: título e texto à esquerda, capa do projeto à direita; abaixo, faixa de informações e atalhos. */}
         <header className="mt-10">
-          <div className={`grid items-center gap-12 lg:gap-16 ${variante === "c" ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]"}`}>
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
             <div className="min-w-0">
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl"><WeightText text={project.title} heavy /></h1>
               <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
@@ -163,29 +152,17 @@ function ProjectPage() {
                 </Link>
               )}
             </div>
-            {variante !== "c" && (
-              <div className="relative">
-                <TopoArtes imagens={destaques} variante={variante} />
-                {project.award && <SeloPremio texto={t(project.award)} className={`absolute z-20 ${variante === "b" ? "-bottom-6 -left-2 sm:-bottom-8 sm:-left-8" : "-bottom-4 left-0 sm:-left-6"}`} />}
-              </div>
-            )}
-            {variante === "c" && project.award && <SeloPremio texto={t(project.award)} className="justify-self-start lg:justify-self-end" />}
-          </div>
-          {variante === "c" && destaques.length > 0 && (
-            <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 overflow-hidden" aria-hidden>
-              <div className="flex w-max animate-[marquee_60s_linear_infinite] motion-reduce:animate-none">
-                {[...all.filter((i) => i.w / i.h <= 1.01).slice(0, 12), ...all.filter((i) => i.w / i.h <= 1.01).slice(0, 12)].map((im, i) => (
-                  <img key={i} src={im.src} alt="" width={im.w} height={im.h} loading="lazy" className="h-56 w-auto sm:h-72" />
-                ))}
-              </div>
+            <div className="relative">
+              <TopoArtes imagens={destaques} />
+              {project.award && <SeloPremio texto={t(project.award)} className="absolute -bottom-4 left-0 z-20 sm:-left-6" />}
             </div>
-          )}
+          </div>
 
           {facts.length > 0 && (
-            <dl className="mt-14 grid grid-cols-2 bg-primary px-5 text-primary-foreground sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:px-0">
+            <dl className="mt-14 grid grid-cols-2 border-b border-t-2 border-b-border border-t-primary sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
               {facts.map((f) => (
-                <div key={f.label} className="border-primary-foreground/20 py-5 pr-4 sm:border-l sm:px-6 sm:first:border-l-0">
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/65"><T text={f.label} /></dt>
+                <div key={f.label} className="border-border py-5 pr-4 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
+                  <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary"><T text={f.label} /></dt>
                   <dd className="mt-1.5 font-display text-lg font-bold leading-snug"><T text={f.value} /></dd>
                 </div>
               ))}
