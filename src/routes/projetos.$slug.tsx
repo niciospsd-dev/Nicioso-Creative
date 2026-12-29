@@ -87,9 +87,16 @@ function SeloPremio({ texto, className = "" }: { texto: string; className?: stri
 }
 
 /** Artes de abertura: até 3 peças do próprio projeto (formatos de feed). Em leque: três peças sobrepostas que se abrem ao passar o mouse. */
-function TopoArtes({ imagens }: { imagens: ProjectImage[] }) {
+function TopoArtes({ imagens, capa }: { imagens: ProjectImage[]; capa: ProjectImage }) {
   const [a, b, c] = imagens;
-  if (!a) return null;
+  // Sem três peças em formato de feed: mostra a capa do projeto, inclinada como uma carta.
+  if (!a || !b || !c) {
+    return (
+      <div className="relative mx-auto w-[80%] max-w-sm">
+        <img src={capa.src} alt={capa.alt} width={capa.w} height={capa.h} className="aspect-square w-full rotate-3 object-cover shadow-[0_24px_50px_-16px_rgba(0,0,0,0.85)] transition-transform duration-500 ease-out hover:rotate-0" />
+      </div>
+    );
+  }
   // leque: três peças sobrepostas, que se abrem ao passar o mouse
   const pecas = [b, a, c].filter(Boolean) as ProjectImage[];
   const pos = pecas.length === 3
@@ -126,7 +133,7 @@ function ProjectPage() {
     { label: "Cliente", value: project.client !== project.title ? project.client : undefined },
     { label: "Ano", value: project.year },
     { label: "Categoria", value: project.category },
-    { label: "Função", value: project.role },
+    { label: "Função", value: project.role !== project.category ? project.role : undefined },
     { label: "Peças", value: all.length > 1 ? String(all.length) : undefined },
   ].filter((f): f is { label: string; value: string } => !!f.value);
   // Atalhos: os blocos que têm título viram links para a própria seção.
@@ -163,7 +170,7 @@ function ProjectPage() {
               )}
             </div>
             <div className="relative">
-              <TopoArtes imagens={destaques} />
+              <TopoArtes imagens={destaques} capa={{ src: project.cover, alt: project.coverAlt, w: 900, h: 900 }} />
               {project.award && <SeloPremio texto={t(project.award)} className="absolute -bottom-4 left-0 z-20 sm:-left-6" />}
             </div>
           </div>
