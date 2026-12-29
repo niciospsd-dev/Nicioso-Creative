@@ -24,6 +24,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ProjectGrid } from "@/components/project-gallery";
 import { ThumbnailBento } from "@/components/thumbnail-bento";
+import { ThumbStats } from "@/components/views-counter";
 import { ProjectCardGrid } from "@/components/project-cards";
 import { projects } from "@/lib/projects";
 import { LogoCarousel } from "@/components/logo-carousel";
@@ -602,10 +603,15 @@ export function HandmadeBadge({ className = "" }: { className?: string }) {
 }
 
 export function ThumbnailsSection() {
+  const [numeros, setNumeros] = useState("a");
+  useEffect(() => setNumeros(new URLSearchParams(location.search).get("numeros") ?? "a"), []);
+  const header = <SectionHeader title={<><T text="Histórias" /> <em><T text="à primeira vista" /></em></>} description="Uma imagem, um convite. Thumbnails para criadores de conteúdo de games e eSports." />;
   return (
     <section id="thumbnails" className="scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <SectionHeader title={<><T text="Histórias" /> <em><T text="à primeira vista" /></em></>} description="Uma imagem, um convite. Thumbnails para criadores de conteúdo de games e eSports." />
+        {numeros === "b" ? (
+          <div className="mb-10 grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] [&>div:first-child]:mb-0">{header}<ThumbStats variante="b" /></div>
+        ) : (<>{header}<ThumbStats variante="a" /></>)}
         <ThumbnailBento projects={THUMBNAIL_PROJECTS} />
       </div>
     </section>

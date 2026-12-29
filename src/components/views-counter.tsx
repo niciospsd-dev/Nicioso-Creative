@@ -61,9 +61,10 @@ export function Stat({ value, label, size, labelClassName = "" }: { value: strin
   );
 }
 
-/** Bloco de números da home, como um placar: visualizações em destaque, curtidas e vídeos embaixo.
-    Os números contam rápido (1,2 s) quando o bloco aparece; dígitos de largura fixa para não tremer. */
-export function ViewsCounter() {
+/** Números das thumbnails na home, fora da grade. Variantes em teste (?numeros=a|b):
+    a = faixa de colunas entre o título e a grade (como placar, com fios finos);
+    b = no cabeçalho da seção, ao lado do título. Contagem rápida quando aparece na tela. */
+export function ThumbStats({ variante }: { variante: string }) {
   const { t, language } = useLanguage();
   const element = useRef<HTMLDivElement>(null);
   const progress = useCountUp(element, 1200);
@@ -72,31 +73,40 @@ export function ViewsCounter() {
   const views = compactViews(countAtProgress(progress, s.views), lang);
   const likes = compactLikes(countAtProgress(progress, s.likes));
   const videos = String(countAtProgress(progress, s.videos));
-  const etiqueta = "flex items-center gap-2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-[11px]";
   const placar = "font-display font-extrabold leading-[0.8] tracking-[-0.02em] tabular-nums [font-stretch:75%]";
+  const rotulo = "text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground";
+  const L = (pt: string, en: string) => (lang === "en" ? en : pt);
 
-  return (
-    <div ref={element} className="flex h-full w-full flex-col" role="img" aria-label={statsLabel(t, lang)}>
-      <div aria-hidden className="flex h-full flex-col">
-
-        <div className="flex flex-1 flex-col justify-end px-5 pb-5 pt-6 sm:px-7 sm:pt-8">
-          <span className={etiqueta}>{lang === "en" ? "Total views" : "Visualizações"}</span>
-          <span className={`${placar} mt-3 block text-[clamp(5.5rem,30vw,7.5rem)] text-primary sm:text-[10rem] lg:text-[12.5rem]`}>{views}</span>
+  if (variante === "b") {
+    return (
+      <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="lg:text-right">
+        <div aria-hidden>
+          <span className={`${placar} block text-[6.5rem] text-primary sm:text-[8rem]`}>{views}</span>
+          <p className={`${rotulo} mt-3`}>{L("Visualizações", "Views")}</p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            <span className="font-bold text-foreground">{likes}</span> {L("curtidas", "likes")} <span className="mx-2 text-border">|</span>
+            <span className="font-bold text-foreground">{videos}</span> {L("vídeos", "videos")}
+          </p>
         </div>
-
-        {/* indicadores de apoio: menores, brancos, separados por fios */}
-        <dl className="grid grid-cols-2 border-t border-border">
-          {[
-            { label: lang === "en" ? "Likes" : "Curtidas", value: likes },
-            { label: lang === "en" ? "Videos" : "Vídeos", value: videos },
-          ].map((item, i) => (
-            <div key={item.label} className={`flex flex-col-reverse items-start gap-2 px-5 py-4 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between sm:px-7 ${i ? "border-l border-border" : ""}`}>
-              <dt className={etiqueta}>{item.label}</dt>
-              <dd className={`${placar} text-4xl text-foreground sm:text-5xl`}>{item.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
+    );
+  }
+
+  const itens = [
+    { valor: views, rotulo: L("Visualizações", "Views"), principal: true },
+    { valor: likes, rotulo: L("Curtidas", "Likes"), principal: false },
+    { valor: videos, rotulo: L("Vídeos", "Videos"), principal: false },
+  ];
+  return (
+    <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="mb-10">
+      <dl aria-hidden className="grid grid-cols-2 border-y border-border sm:grid-cols-[2fr_1fr_1fr]">
+        {itens.map((it, i) => (
+          <div key={it.rotulo} className={`flex flex-col justify-end py-6 ${it.principal ? "col-span-2 border-b border-border sm:col-span-1 sm:border-b-0 sm:pr-8" : "px-0 sm:px-8"} ${i === 2 ? "border-l border-border pl-6" : ""} ${i === 1 ? "sm:border-l sm:border-border" : ""}`}>
+            <dd className={`${placar} ${it.principal ? "text-[6.5rem] text-primary sm:text-[8rem] lg:text-[10rem]" : "text-6xl text-foreground lg:text-7xl"}`}>{it.valor}</dd>
+            <dt className={`${rotulo} mt-4`}>{it.rotulo}</dt>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

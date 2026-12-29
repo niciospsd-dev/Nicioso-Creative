@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { T, useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
-import { ViewsCounter } from "@/components/views-counter";
 import type { ThumbnailProject } from "@/lib/thumbnail-projects";
 
 /* Destaque grande + grade: a primeira thumb ocupa 2×2, as demais ficam ao lado,
@@ -17,7 +16,7 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
     <>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5 print:grid-cols-3">
         {items.map((p, i) => (
-          <li key={p.name} className={i === 0 ? "sm:col-span-2 lg:row-span-2 print:row-span-2" : i === 3 ? "sm:col-span-2 lg:col-span-1 print:col-span-1" : ""}>
+          <li key={p.name} className={i === 0 ? "sm:col-span-2 lg:col-span-3 print:col-span-3" : i === 3 ? "sm:col-span-2 lg:col-span-1 print:col-span-1" : ""}>
             <button
               type="button"
               onClick={() => setOpen(p)}
@@ -41,9 +40,6 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
             </button>
           </li>
         ))}
-        <li className="views-card flex overflow-hidden rounded-xl border border-border bg-background/60 sm:col-span-2 lg:col-span-2 print:col-span-2">
-          <ViewsCounter />
-        </li>
       </ul>
       <div className="mt-8 flex justify-center sm:justify-end print:hidden">
         <Button asChild size="lg" className="rounded-full px-7 py-6 text-base font-bold">
