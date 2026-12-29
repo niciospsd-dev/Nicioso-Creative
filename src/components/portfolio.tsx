@@ -245,7 +245,7 @@ const FLOATERS: Floater[] = [
   // Celular: nos espaços livres ao lado do título, acima e ao redor do retrato.
   { kind: "bolt", pos: { right: "17%", top: "24%" }, size: "30px", blur: 0, opacity: 0.9, spin: 18, bob: 6, depth: 0, mobileOnly: true },
   { kind: "asterisk", pos: { right: "-7%", top: "55%" }, size: "76px", blur: 6, opacity: 0.3, spin: -26, bob: 8, depth: 0, mobileOnly: true },
-  { kind: "asterisk", pos: { left: "5%", top: "62%" }, size: "26px", blur: 0, opacity: 1, spin: 12, bob: 5.5, depth: 0, front: true, mobileOnly: true },
+  { kind: "asterisk", pos: { left: "13%", top: "15%" }, size: "26px", blur: 0, opacity: 1, spin: 12, bob: 5.5, depth: 0, front: true, mobileOnly: true },
   { kind: "bolt", pos: { right: "3%", bottom: "16%" }, size: "44px", blur: 5, opacity: 0.4, spin: -20, bob: 7, depth: 0, mobileOnly: true },
 ];
 
@@ -318,7 +318,8 @@ type HeroProps = {
 };
 
 /** Retrato no arco, com nome e legenda (topo do site; na proposta comercial, na trajetória). */
-export function PortraitFigure({ className = "mx-auto max-w-sm md:max-w-none" }: { className?: string }) {
+/** `mobileCompact`: no celular, o rosto fica centrado no arco e a legenda sai de cima da foto (vai para baixo, fora da figura). */
+export function PortraitFigure({ className = "mx-auto max-w-sm md:max-w-none", mobileCompact = false }: { className?: string; mobileCompact?: boolean }) {
   return (
     <figure className={`relative aspect-square w-full ${className}`}>
       <div className="absolute inset-x-8 bottom-0 top-12 overflow-hidden rounded-t-full border border-primary/30 bg-primary/[0.04]" aria-hidden="true">
@@ -331,11 +332,11 @@ export function PortraitFigure({ className = "mx-auto max-w-sm md:max-w-none" }:
         height={848}
         fetchPriority="high"
         decoding="async"
-        className="portrait-in absolute inset-x-0 bottom-0 w-full select-none"
+        className={`portrait-in absolute inset-x-0 bottom-0 w-full select-none ${mobileCompact ? "max-md:left-[9%] max-md:[mask-image:linear-gradient(to_right,#000_72%,transparent_97%)]" : ""}`}
         draggable={false}
       />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent" aria-hidden="true" />
-      <figcaption className="absolute bottom-6 left-2 right-2 border-b border-primary/40 pb-4">
+      <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent ${mobileCompact ? "max-md:-right-[15%]" : ""}`} aria-hidden="true" />
+      <figcaption className={`absolute bottom-6 left-2 right-2 border-b border-primary/40 pb-4 ${mobileCompact ? "max-md:hidden" : ""}`}>
         <p className="font-display text-xl font-bold">Vinicios <span className="font-serif italic text-primary">“Nicioso”</span></p>
         <p className="mt-1 text-xs text-muted-foreground"><T text="Design & Jornalismo · Brasília, DF" /></p>
       </figcaption>
@@ -353,7 +354,7 @@ export function Hero({ title, intro, actions, footnote, figure, mobileFloaters =
   return (
     <section ref={heroRef} id="topo" className="grain relative overflow-hidden pt-16">
       <HeroFloaters layer="back" mobileExtras={mobileFloaters} />
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:pt-16 print:grid-cols-[1.2fr_1fr]">
+      <div className={`mx-auto grid max-w-6xl items-center px-4 pb-12 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 md:pt-12 lg:pt-16 print:grid-cols-[1.2fr_1fr] ${figure ? "gap-10 pt-12" : "gap-7 pt-6"}`}>
         <div className="relative z-10">
           <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl print:text-7xl">
             {juntaFinal ? (
@@ -387,7 +388,16 @@ export function Hero({ title, intro, actions, footnote, figure, mobileFloaters =
           </div>
           {footnote}
         </div>
-        {figure ?? <PortraitFigure />}
+        {/* No celular o retrato vem primeiro e menor, para a foto e o título caberem juntos na primeira tela. */}
+        {figure ?? (
+          <div className="order-first md:order-none">
+            <PortraitFigure mobileCompact className="mx-auto max-w-[15rem] md:max-w-none" />
+            <p className="mt-3 text-center md:hidden">
+              <span className="font-display text-lg font-bold">Vinicios <span className="font-serif italic text-primary">“Nicioso”</span></span>
+              <span className="block text-xs text-muted-foreground"><T text="Design & Jornalismo · Brasília, DF" /></span>
+            </p>
+          </div>
+        )}
       </div>
       <HeroFloaters layer="front" mobileExtras={mobileFloaters} />
     </section>
