@@ -593,12 +593,84 @@ export function ThumbnailsSection() {
 
 /* -------------------------------- SOBRE -------------------------------- */
 
-const CAREER: { period: string; company: string; role: string; location: string; award?: string }[] = [
-  { period: "jan/2026 — hoje", company: "442fx", role: "Diretor criativo e jornalista", location: "Remoto" },
-  { period: "jan/2026 — hoje", company: "Dia a Dia Atacadista", role: "Designer gráfico", location: "Brasília" },
-  { period: "fev/2025 — fev/2026", company: "Goiás Esporte Clube", role: "Designer gráfico", location: "Goiânia", award: "Melhor Social Media de Clube · Brand Bola Awards 2025" },
-  { period: "abr/2024 — fev/2025", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto" },
+type CareerEntry = {
+  year: string; period: string; duration?: string; company: string; role: string; location: string;
+  summary: string; tags: string[]; award?: string;
+};
+
+// Textos a partir do currículo. "duration" só nos trabalhos encerrados, para não envelhecer.
+const CAREER: CareerEntry[] = [
+  {
+    year: "2026", period: "jan/2026 — hoje", company: "442fx", role: "Diretor criativo e jornalista", location: "Remoto",
+    summary: "Cofundei a 442fx, onde crio conteúdo visual e editorial para esporte e eSports: identidades visuais, thumbnails, campanhas e peças para redes sociais. Também pauto, entrevisto e escrevo reportagens.",
+    tags: ["Direção criativa", "Jornalismo", "Thumbnails", "Identidade visual"],
+  },
+  {
+    year: "2026", period: "jan/2026 — hoje", company: "Dia a Dia Atacadista", role: "Designer gráfico", location: "Brasília",
+    summary: "Crio peças para campanhas sazonais e promoções do varejo: key visuals, posts, encartes e comunicação interna, adaptados para o digital e o impresso. Também apoio a produção de animações.",
+    tags: ["Varejo", "Campanhas", "Encartes", "Motion"],
+  },
+  {
+    year: "2025", period: "fev/2025 — fev/2026", duration: "1 ano e 1 mês", company: "Goiás Esporte Clube", role: "Designer gráfico", location: "Goiânia",
+    summary: "Criei peças para o digital e o impresso, de identidades visuais a campanhas de sócio-torcedor e venda de ingressos. Nos dias de jogo, produzia conteúdo e operava os telões do estádio.",
+    tags: ["Futebol", "Sócio-torcedor", "Dia de jogo", "Impresso"],
+    award: "Melhor Social Media de Clube · Brand Bola Awards 2025",
+  },
+  {
+    year: "2024", period: "abr/2024 — fev/2025", duration: "11 meses", company: "Floori.io", role: "Designer gráfico", location: "Delaware (EUA) · Remoto",
+    summary: "Criei peças para redes sociais, e-mail marketing e comunicação da empresa, entre imagens, vídeos e GIFs. Desenhei elementos de interface pensados para engajamento e editei anúncios e VSLs.",
+    tags: ["SaaS", "Anúncios", "E-mail marketing", "Vídeo"],
+  },
+  {
+    year: "2020", period: "jan/2020 — hoje", company: "Nicioso", role: "Designer gráfico freelancer", location: "Remoto",
+    summary: "Atendo clientes como Sofia Espanha, Clayver, Jovirone, Abelha e Nicole Diretora, com identidades visuais para negócios e eventos, criativos de anúncio e peças para redes sociais.",
+    tags: ["Freelance", "Identidade visual", "Anúncios", "Redes sociais"],
+  },
 ];
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/viniciosalexander/";
+
+/** Experiência em linhas: ano | cargo, empresa e período | o que fiz e áreas. */
+function CareerRows() {
+  return (
+    <div>
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
+        <h3 className="font-display text-3xl font-bold sm:text-4xl"><T text="Experiência" /></h3>
+        <p className="max-w-xl leading-relaxed text-muted-foreground"><T text="Design, vídeo e jornalismo em esporte, eSports, varejo e tecnologia, sempre com cuidado em cada detalhe da entrega." /></p>
+      </div>
+      <ol className="mt-10 border-t border-border">
+        {CAREER.map((e) => (
+          <li key={e.company} className="group grid gap-x-8 gap-y-4 border-b border-border py-8 transition-colors hover:bg-card/40 sm:grid-cols-[4.5rem_1fr] lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.25fr)] lg:px-3 print:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.25fr)] print:py-5">
+            <p className="font-display text-sm font-bold text-muted-foreground transition-colors group-hover:text-primary sm:pt-1.5">{e.year}</p>
+            <div>
+              <h4 className="font-display text-2xl font-bold leading-tight"><T text={e.role} /></h4>
+              <p className="mt-1.5 font-bold text-primary">{e.company}</p>
+              <p className="mt-3 text-sm text-muted-foreground"><T text={e.period} />{e.duration && <> · <T text={e.duration} /></>}</p>
+              <p className="mt-1 text-sm text-muted-foreground"><T text={e.location} /></p>
+            </div>
+            <div className="sm:col-start-2 lg:col-start-auto">
+              <p className="leading-relaxed text-foreground/85"><T text={e.summary} /></p>
+              {e.award && (
+                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
+                  <Trophy aria-hidden className="h-3.5 w-3.5 shrink-0" /><T text={e.award} />
+                </p>
+              )}
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Áreas">
+                {e.tags.map((tag) => (
+                  <li key={tag} className="rounded-full border border-border px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wide text-muted-foreground"><T text={tag} /></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-6 text-sm text-muted-foreground print:hidden">
+        <T text="Histórico completo" />{" "}
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-foreground underline-offset-4 hover:text-primary hover:underline"><T text="ver perfil no LinkedIn" /><ArrowUpRight className="h-3.5 w-3.5" /></a>
+      </p>
+    </div>
+  );
+}
 
 function AboutIntro() {
   return (
@@ -621,12 +693,12 @@ export function AboutSection({ compact = false, portrait = false, animatedTitle 
         </div>
         {portrait ? <PortraitFigure className="mx-auto max-w-sm md:max-w-none print:mr-0 print:max-w-[22rem]" /> : <div className="max-w-xl"><AboutIntro /></div>}
       </div>
-      <div className={`grid gap-12 border-t border-border pt-10 lg:gap-20 print:gap-20 print:pt-6 ${compact ? "" : "lg:grid-cols-[1.2fr_1fr] print:grid-cols-[1.2fr_1fr]"}`}>
-        <div>
+      {compact ? (
+        <div className="border-t border-border pt-10 print:pt-6">
           <h3 className="mb-6 font-display text-2xl font-bold"><T text="Experiência" /></h3>
-          <ol className={compact ? "grid gap-x-12 sm:grid-cols-2 print:grid-cols-2" : ""}>
-            {CAREER.map((entry) => (
-              <li key={entry.company} className={`relative border-l border-primary/30 pb-8 pl-7 ${compact ? "" : "last:pb-0"}`}>
+          <ol className="grid gap-x-12 sm:grid-cols-2 print:grid-cols-2">
+            {CAREER.slice(0, 4).map((entry) => (
+              <li key={entry.company} className="relative border-l border-primary/30 pb-8 pl-7">
                 <span className="absolute -left-1 top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                 <p className="text-sm text-primary"><T text={entry.period} /></p>
                 <h4 className="mt-2 font-display text-2xl font-bold">{entry.company}</h4>
@@ -640,25 +712,29 @@ export function AboutSection({ compact = false, portrait = false, animatedTitle 
             ))}
           </ol>
         </div>
-        {!compact && <div className="space-y-8">
-          <div>
-            <h3 className="mb-4 font-display text-2xl font-bold"><T text="Formação" /></h3>
-            <p className="font-bold"><T text="Universidade de Brasília" /></p>
-            <p className="mt-2 text-sm text-muted-foreground"><T text="Jornalismo · 2021–2025" /></p>
+      ) : (
+        <>
+          <CareerRows />
+          <div className="mt-14 grid gap-10 border-t border-border pt-10 sm:grid-cols-3 sm:gap-12">
+            <div>
+              <h3 className="mb-4 font-display text-2xl font-bold"><T text="Formação" /></h3>
+              <p className="font-bold"><T text="Universidade de Brasília" /></p>
+              <p className="mt-2 text-sm text-muted-foreground"><T text="Jornalismo · 2021–2025" /></p>
+            </div>
+            <div>
+              <h3 className="mb-4 font-display text-2xl font-bold"><T text="Ferramentas" /></h3>
+              <p className="text-sm leading-7 text-muted-foreground">Photoshop · Illustrator · After Effects<br />Premiere · CapCut · Blender</p>
+            </div>
+            <div>
+              <h3 className="mb-4 font-display text-2xl font-bold"><T text="Idiomas" /></h3>
+              <dl className="space-y-2 text-sm">
+                <div className="flex justify-between gap-4"><dt><T text="Português" /></dt><dd className="text-muted-foreground"><T text="Nativo" /></dd></div>
+                <div className="flex justify-between gap-4"><dt><T text="Inglês" /></dt><dd className="text-muted-foreground"><T text="Fluente" /></dd></div>
+              </dl>
+            </div>
           </div>
-          <div className="border-t border-border pt-6">
-            <h3 className="mb-4 font-display text-2xl font-bold"><T text="Ferramentas" /></h3>
-            <p className="text-sm leading-7 text-muted-foreground">Photoshop · Illustrator · After Effects<br />Premiere · CapCut · Blender</p>
-          </div>
-          <div className="border-t border-border pt-6">
-            <h3 className="mb-4 font-display text-2xl font-bold"><T text="Idiomas" /></h3>
-            <dl className="space-y-2 text-sm">
-              <div className="flex justify-between gap-4"><dt><T text="Português" /></dt><dd className="text-muted-foreground"><T text="Nativo" /></dd></div>
-              <div className="flex justify-between gap-4"><dt><T text="Inglês" /></dt><dd className="text-muted-foreground"><T text="Fluente" /></dd></div>
-            </dl>
-          </div>
-        </div>}
-      </div>
+        </>
+      )}
           <div className="mt-12 border-t border-border pt-8 print:hidden">
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-auto whitespace-normal px-5 py-3 font-bold">
