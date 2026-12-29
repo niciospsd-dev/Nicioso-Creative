@@ -1,1 +1,219 @@
-{}
+{
+  "goias.0": {
+    "ordem": [
+      "/media/goias/minecraft.webp",
+      "/media/goias/hoje-tem-verdao.webp",
+      "/media/goias/hoje-tem.webp",
+      "/media/goias/hoje-tem-verdao-torcida.webp",
+      "/media/goias/criciuma-x-goias.webp",
+      "/media/goias/volta-redonda-x-goias.webp",
+      "/media/goias/goias-x-novorizontino.webp",
+      "/media/goias/amanha-tem-verdao.webp",
+      "/media/goias/one-piece.webp"
+    ],
+    "destaques": [
+      "/media/goias/minecraft.webp",
+      "/media/goias/one-piece.webp"
+    ]
+  },
+  "goias.1": {
+    "ordem": [
+      "/media/goias/campeao.webp",
+      "/media/goias/vitoria-esmeraldina.webp",
+      "/media/goias/vitoria-gta-vi.webp",
+      "/media/goias/vitoria-the-last.webp",
+      "/media/goias/vitoria-supernatural.webp",
+      "/media/goias/olha-o-trem.webp"
+    ],
+    "destaques": [
+      "/media/goias/olha-o-trem.webp"
+    ]
+  },
+  "goias.2": {
+    "ordem": [
+      "/media/goias/anselmo-ramon.webp",
+      "/media/goias/bem-vindo-carille.webp",
+      "/media/goias/caito.webp",
+      "/media/goias/moraes.webp",
+      "/media/goias/tadeu.webp",
+      "/media/goias/como-treinar-seu-dragao.webp"
+    ],
+    "destaques": [
+      "/media/goias/moraes.webp"
+    ]
+  },
+  "dia-a-dia-atacadista.0": {
+    "ordem": [
+      "/media/dia-a-dia/convocacao.webp",
+      "/media/dia-a-dia/camisa-10.webp",
+      "/media/dia-a-dia/xerife.webp",
+      "/media/dia-a-dia/muralha.webp",
+      "/media/dia-a-dia/dez-a-zero.webp",
+      "/media/dia-a-dia/brasilia.webp",
+      "/media/dia-a-dia/cara-de-brasilia.webp",
+      "/media/dia-a-dia/regulamento.webp",
+      "/media/dia-a-dia/cerveja-gratis.webp"
+    ],
+    "destaques": [
+      "/media/dia-a-dia/brasilia.webp",
+      "/media/dia-a-dia/cara-de-brasilia.webp",
+      "/media/dia-a-dia/regulamento.webp"
+    ]
+  },
+  "dia-a-dia-atacadista.2": {
+    "ordem": [
+      "/media/dia-a-dia/funcionamento-feriado.webp",
+      "/media/dia-a-dia/acai.webp",
+      "/media/dia-a-dia/pizza-1999.webp",
+      "/media/dia-a-dia/novo-horario.webp",
+      "/media/dia-a-dia/ressaca.webp",
+      "/media/dia-a-dia/margaritas.webp",
+      "/media/dia-a-dia/pescados.webp",
+      "/media/dia-a-dia/novidade.webp",
+      "/media/dia-a-dia/fanta.webp",
+      "/media/dia-a-dia/menos-preparo.webp",
+      "/media/dia-a-dia/proxima-loja.webp",
+      "/media/dia-a-dia/dia-do-nordestino.webp",
+      "/media/dia-a-dia/anuidade-zero.webp",
+      "/media/dia-a-dia/pizza-oficial.webp"
+    ],
+    "destaques": [
+      "/media/dia-a-dia/funcionamento-feriado.webp",
+      "/media/dia-a-dia/novo-horario.webp",
+      "/media/dia-a-dia/anuidade-zero.webp"
+    ]
+  },
+  "queimada-dos-publicitarios.0": {
+    "ordem": [
+      "/media/queimada/slide-1.webp",
+      "/media/queimada/slide-2.webp",
+      "/media/queimada/slide-3.webp"
+    ],
+    "destaques": [
+      "/media/queimada/slide-1.webp",
+      "/media/queimada/slide-2.webp",
+      "/media/queimada/slide-3.webp"
+    ]
+  },
+  "queimada-dos-publicitarios.1": {
+    "ordem": [
+      "/media/queimada/slide-4.webp",
+      "/media/queimada/slide-5.webp",
+      "/media/queimada/slide-6.webp",
+      "/media/queimada/slide-7.webp",
+      "/media/queimada/slide-8.webp",
+      "/media/queimada/slide-9.webp"
+    ],
+    "destaques": [
+      "/media/queimada/slide-5.webp"
+    ]
+  },
+  "queimada-dos-publicitarios.3": {
+    "ordem": [
+      "/media/queimada/evento-01.webp",
+      "/media/queimada/evento-02.webp",
+      "/media/queimada/evento-03.webp",
+      "/media/queimada/evento-04.webp",
+      "/media/queimada/evento-05.webp",
+      "/media/queimada/evento-06.webp",
+      "/media/queimada/evento-07.webp",
+      "/media/queimada/evento-08.webp",
+      "/media/queimada/evento-09.webp",
+      "/media/queimada/evento-10.webp",
+      "/media/queimada/evento-11.webp",
+      "/media/queimada/evento-12.webp",
+      "/media/queimada/evento-13.webp",
+      "/media/queimada/evento-14.webp",
+      "/media/queimada/evento-15.webp"
+    ],
+    "destaques": [
+      "/media/queimada/evento-05.webp",
+      "/media/queimada/evento-06.webp"
+    ]
+  },
+  "ogef.0": {
+    "ordem": [
+      "/media/ogef/camisa.webp",
+      "/media/ogef/hero-original.webp",
+      "/media/ogef/hero-minecraft.webp",
+      "/media/ogef/camara-original.webp",
+      "/media/ogef/camara-minecraft.webp",
+      "/media/ogef/warden-original.webp",
+      "/media/ogef/warden-minecraft.webp",
+      "/media/ogef/casa-original.webp",
+      "/media/ogef/casa-minecraft.webp",
+      "/media/ogef/fogo-original.webp",
+      "/media/ogef/fogo-minecraft.webp",
+      "/media/ogef/machado-original.webp",
+      "/media/ogef/machado-minecraft.webp",
+      "/media/ogef/por-do-sol-original.webp",
+      "/media/ogef/por-do-sol-minecraft.webp"
+    ],
+    "destaques": [
+      "/media/ogef/camisa.webp"
+    ]
+  },
+  "blog-da-raposa.0": {
+    "ordem": [
+      "/media/blog-da-raposa/cruzeiro-x-pattico2.webp",
+      "/media/blog-da-raposa/crupiecearteleirao.webp",
+      "/media/blog-da-raposa/cruzeiro-x-bocajr.webp",
+      "/media/blog-da-raposa/alianza-x-cruzeiro1.webp",
+      "/media/blog-da-raposa/cruzeiro-x-universidad-catlica-quito.webp",
+      "/media/blog-da-raposa/labestia-x-la-calera.webp",
+      "/media/blog-da-raposa/finalssima.webp",
+      "/media/blog-da-raposa/nacasadodrago.webp",
+      "/media/blog-da-raposa/cruzeiro-x-botafogo-2.webp",
+      "/media/blog-da-raposa/cruzeiro-x-juventude.webp",
+      "/media/blog-da-raposa/cruzeiroxcuiab.webp",
+      "/media/blog-da-raposa/cruzeiro-x-internacional.webp",
+      "/media/blog-da-raposa/cruzeiro-x-bahia.webp",
+      "/media/blog-da-raposa/cruzeiro-x-amrica.webp",
+      "/media/blog-da-raposa/cru-x-athletic.webp",
+      "/media/blog-da-raposa/cru-x-gremio2.webp",
+      "/media/blog-da-raposa/cruxcor.webp",
+      "/media/blog-da-raposa/cruxflu.webp",
+      "/media/blog-da-raposa/crufla-blog.webp",
+      "/media/blog-da-raposa/palmeiras-x-cruzeiro.webp",
+      "/media/blog-da-raposa/deadblue.webp",
+      "/media/blog-da-raposa/cru-zei-ro.webp",
+      "/media/blog-da-raposa/capito-bolasie-x-amrica2.webp",
+      "/media/blog-da-raposa/cold-pereira-blog.webp",
+      "/media/blog-da-raposa/lvaro-barreal-azul.webp",
+      "/media/blog-da-raposa/crugre2.webp"
+    ],
+    "destaques": [
+      "/media/blog-da-raposa/cruzeiro-x-pattico2.webp"
+    ]
+  },
+  "blog-da-raposa.1": {
+    "ordem": [
+      "/media/blog-da-raposa/anncio-kaiojorge.webp",
+      "/media/blog-da-raposa/anncio-lautarodaz.webp",
+      "/media/blog-da-raposa/jonathan-jesus.webp",
+      "/media/blog-da-raposa/matheus-pereira.webp",
+      "/media/blog-da-raposa/dia-do-fico.webp",
+      "/media/blog-da-raposa/aa.webp",
+      "/media/blog-da-raposa/escala-cruxlibertad.webp",
+      "/media/blog-da-raposa/compra-do-professor.webp",
+      "/media/blog-da-raposa/diniz.webp"
+    ],
+    "destaques": [
+      "/media/blog-da-raposa/anncio-kaiojorge.webp"
+    ]
+  },
+  "442fx.3": {
+    "ordem": [
+      "/media/442fx/giuliano.webp",
+      "/media/442fx/oscar-mao-santa.webp",
+      "/media/442fx/forcas-tadeu.webp",
+      "/media/442fx/g2-campeoes.webp",
+      "/media/442fx/rafifa.webp",
+      "/media/442fx/agenda-outubro.webp",
+      "/media/442fx/aniversario-imbizita.webp"
+    ],
+    "destaques": [
+      "/media/442fx/giuliano.webp"
+    ]
+  }
+}
