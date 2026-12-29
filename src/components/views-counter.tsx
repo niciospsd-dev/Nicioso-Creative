@@ -2,7 +2,7 @@ import { T, useLanguage } from "@/components/language-provider";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useCursorWeight } from "@/hooks/use-cursor-weight";
-import { millions, thousands, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
+import { compactLikes, compactViews, countAtProgress, millions, thousands, THUMBNAIL_STATS } from "@/lib/thumbnail-stats";
 
 /** Progresso 0→1 da contagem, disparado uma vez ao aparecer na tela (direto em 1 com movimento reduzido). */
 export function useCountUp(ref: RefObject<HTMLElement | null>, duration = 2200) {
@@ -61,48 +61,47 @@ export function Stat({ value, label, size, labelClassName = "" }: { value: strin
   );
 }
 
-/** Contador mecânico: cada dígito rola de 0 até o valor final quando o bloco aparece. */
-function Odometer({ text, start, className = "" }: { text: string; start: boolean; className?: string }) {
-  return (
-    <span aria-hidden className={`inline-flex font-display leading-none tracking-tight tabular-nums ${className}`}>
-      {Array.from(text).map((ch, i) => {
-        const d = Number.parseInt(ch, 10);
-        if (Number.isNaN(d)) return <span key={i}>{ch}</span>;
-        return (
-          <span key={i} className="relative inline-block h-[1em] overflow-hidden">
-            <span
-              className="flex flex-col transition-transform duration-[2200ms] ease-[cubic-bezier(.2,.9,.1,1)] motion-reduce:transition-none"
-              style={{ transform: `translateY(-${start ? d + 10 : 0}em)`, transitionDelay: `${i * 120}ms` }}
-            >
-              {Array.from({ length: 20 }, (_, k) => <span key={k} className="h-[1em]">{k % 10}</span>)}
-            </span>
-          </span>
-        );
-      })}
-    </span>
-  );
-}
-
-/** Bloco de números da home: as visualizações por extenso, com os dígitos rolando como um contador. */
+/** Bloco de números da home, como um placar: visualizações em destaque, curtidas e vídeos embaixo.
+    Os números contam rápido (1,2 s) quando o bloco aparece; dígitos de largura fixa para não tremer. */
 export function ViewsCounter() {
   const { t, language } = useLanguage();
   const element = useRef<HTMLDivElement>(null);
-  const progress = useCountUp(element);
+  const progress = useCountUp(element, 1200);
   const lang = language === "en" ? "en" : "pt";
   const s = THUMBNAIL_STATS;
+  const views = compactViews(countAtProgress(progress, s.views), lang);
+  const likes = compactLikes(countAtProgress(progress, s.likes));
+  const videos = String(countAtProgress(progress, s.videos));
+  const data = s.asOf[lang].replace(/^(dados de|as of)\s*/i, "");
+  const etiqueta = "flex items-center gap-2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-[11px]";
+  const placar = "font-display font-extrabold leading-[0.8] tracking-[-0.02em] tabular-nums [font-stretch:75%]";
 
   return (
-    <div ref={element} className="w-full" role="img" aria-label={statsLabel(t, lang)}>
-      <div aria-hidden>
-        <p className="text-sm text-muted-foreground">{lang === "en" ? `YouTube · ${s.asOf.en}` : `YouTube · ${s.asOf.pt}`}</p>
-        <p className="mt-4 flex flex-wrap items-baseline gap-x-4">
-          <Odometer start={progress > 0} text={millions(s.views, lang)} className="text-[5.5rem] font-extrabold text-primary sm:text-8xl lg:text-[8.5rem]" />
-          <span className="font-display text-3xl font-bold sm:text-4xl">{lang === "en" ? "million" : "milhões"}</span>
-        </p>
-        <p className="mt-2 font-display text-2xl font-bold sm:text-3xl">{lang === "en" ? "views on videos with my thumbnails." : "de visualizações em vídeos com minhas thumbnails."}</p>
-        <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
-          {lang === "en" ? `${thousands(s.likes)}K likes across ${s.videos} videos.` : `${thousands(s.likes)} mil curtidas em ${s.videos} vídeos.`}
-        </p>
+    <div ref={element} className="flex h-full w-full flex-col" role="img" aria-label={statsLabel(t, lang)}>
+      <div aria-hidden className="flex h-full flex-col">
+        {/* faixa de cima, como a barra de um placar de transmissão */}
+        <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 sm:px-7">
+          <span className={etiqueta}><span className="h-1.5 w-1.5 bg-primary" /><span>Thumbnails<span className="hidden sm:inline"> · YouTube</span></span></span>
+          <span className={`${etiqueta} tabular-nums`}><span className="hidden sm:inline">{lang === "en" ? "Updated " : "Atualizado "}</span>{data}</span>
+        </div>
+
+        <div className="flex flex-1 flex-col justify-end px-5 pb-5 pt-6 sm:px-7 sm:pt-7">
+          <span className={etiqueta}>{lang === "en" ? "Total views" : "Visualizações"}</span>
+          <span className={`${placar} mt-3 block text-[clamp(5.5rem,30vw,7.5rem)] text-primary sm:text-[10rem] lg:text-[12.5rem]`}>{views}</span>
+        </div>
+
+        {/* indicadores de apoio: menores, brancos, separados por fios */}
+        <dl className="grid grid-cols-2 border-t border-border">
+          {[
+            { label: lang === "en" ? "Likes" : "Curtidas", value: likes },
+            { label: lang === "en" ? "Videos" : "Vídeos", value: videos },
+          ].map((item, i) => (
+            <div key={item.label} className={`flex flex-col-reverse items-start gap-2 px-5 py-4 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between sm:px-7 ${i ? "border-l border-border" : ""}`}>
+              <dt className={etiqueta}>{item.label}</dt>
+              <dd className={`${placar} text-4xl text-foreground sm:text-5xl`}>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   );
