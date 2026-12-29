@@ -48,25 +48,43 @@ export function ThumbnailGrid({ initialCreator }: { initialCreator?: string | un
           </button>
         ))}
       </div>
-      {/* Mosaico igual ao das páginas de projeto, sem corte; a cada 7, uma em destaque. Em "Todas" há um respiro entre as thumbs; no filtro de cada criador, ficam coladas. */}
-      <ProjectMosaic
-        block={{ layout: "feed", images: thumbs.slice(0, visible).map((p, i) => ({ src: p.imageUrl, w: 1280, h: 720, alt: `Thumbnail — ${p.creator}`, ...(i % 7 === 0 ? { destaque: true } : {}) })) }}
-        eagerAte={3}
-        alternar
-        espaco={filter === ALL ? 6 : 0}
-        onOpen={setOpen}
-        ampliar={t("Ampliar")}
-        sobre={(i) => {
-          const p = thumbs[i];
-          if (!p) return null;
-          return (
-            <>
-              {p.test && <span className="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-foreground ring-1 ring-border"><T text="Teste · não foi ao ar" /></span>}
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-background/85 px-4 py-3 text-left font-display text-lg font-bold transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none">{p.creator}</span>
-            </>
-          );
-        }}
-      />
+      {/* "Todas": grade original, com legenda. Filtro de um criador: mosaico colado, sem corte, igual ao das páginas de projeto; a cada 7, uma em destaque. */}
+      {filter === ALL ? (
+        <ul className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          {thumbs.slice(0, visible).map((p, i) => (
+            <li key={p.id}>
+              <button type="button" onClick={() => setOpen(i)} aria-label={`${t("Ampliar thumbnail de")} ${p.creator}`} className="group block w-full cursor-zoom-in text-left outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+                <div className="relative aspect-video overflow-hidden bg-card">
+                  <img src={p.imageUrl} alt={`Thumbnail — ${p.creator}`} loading={i < 3 ? "eager" : "lazy"} decoding="async" width={1280} height={720} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                  {p.test && <span className="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-foreground ring-1 ring-border"><T text="Teste · não foi ao ar" /></span>}
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-background/85 px-4 py-3 font-display text-lg font-bold transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none">{p.creator}</span>
+                </div>
+                <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")} · {p.creator}{p.test && <> · <T text="Teste" /></>}
+                </p>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ProjectMosaic
+          block={{ layout: "feed", images: thumbs.slice(0, visible).map((p, i) => ({ src: p.imageUrl, w: 1280, h: 720, alt: `Thumbnail — ${p.creator}`, ...(i % 7 === 0 ? { destaque: true } : {}) })) }}
+          eagerAte={3}
+          alternar
+          onOpen={setOpen}
+          ampliar={t("Ampliar")}
+          sobre={(i) => {
+            const p = thumbs[i];
+            if (!p) return null;
+            return (
+              <>
+                {p.test && <span className="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-foreground ring-1 ring-border"><T text="Teste · não foi ao ar" /></span>}
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-background/85 px-4 py-3 text-left font-display text-lg font-bold transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none">{p.creator}</span>
+              </>
+            );
+          }}
+        />
+      )}
       {visible < thumbs.length && (
         <div className="mt-14 flex justify-center">
           <button
