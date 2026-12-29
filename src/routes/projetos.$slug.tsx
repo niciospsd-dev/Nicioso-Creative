@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import { T, useLanguage } from "@/components/language-provider";
 import { Footer, Navbar, WeightText } from "@/components/portfolio";
+import { ProjectMosaic } from "@/components/project-mosaic";
 import { ThumbnailLightbox } from "@/components/thumbnail-lightbox";
-import { findProject, nextProject, type ProjectBlock, type ProjectImage } from "@/lib/projects";
+import { findProject, nextProject, type ProjectImage } from "@/lib/projects";
 
 export const Route = createFileRoute("/projetos/$slug")({
   loader: ({ params }) => {
@@ -33,42 +33,6 @@ export const Route = createFileRoute("/projetos/$slug")({
   ),
   component: ProjectPage,
 });
-
-/** Mosaico em linhas: cada linha soma 100% da largura e todas as peças da linha ficam com a
-    mesma altura (largura proporcional ao formato). Nada é cortado e não sobra fundo.
-    Linhas com menos peças deixam as artes maiores. */
-const PADRAO: Record<ProjectBlock["layout"], { celular: number[]; tela: number[] }> = {
-  full: { celular: [1], tela: [1] },
-  grid2: { celular: [1], tela: [2] },
-  grid3: { celular: [2], tela: [3] },
-  grid4: { celular: [2], tela: [4] },
-  feed: { celular: [2, 1, 2, 2], tela: [3, 4, 2, 4, 3] },
-  tiles: { celular: [3], tela: [3] },
-};
-
-function larguras(formatos: number[], padrao: number[]): number[] {
-  const out: number[] = [];
-  let i = 0, linha = 0;
-  const linhas: number[][] = [];
-  while (i < formatos.length) {
-    let n = padrao[linha % padrao.length] ?? 1;
-    const resto = formatos.length - i;
-    if (resto - n === 1 && n > 1) n = resto <= 4 ? resto : n - 1; // evita uma peça sozinha no fim
-    if (resto < n) n = resto;
-    linhas.push(Array.from({ length: n }, (_, k) => i + k));
-    i += n; linha++;
-  }
-  // a última linha sozinha com 1 peça vai para a anterior (quando o padrão é de várias por linha)
-  if (linhas.length > 1 && linhas.at(-1)!.length === 1 && Math.max(...padrao) > 1) {
-    const ultima = linhas.pop()!; linhas.at(-1)!.push(...ultima);
-  }
-  for (const l of linhas) {
-    const soma = l.reduce((t, k) => t + (formatos[k] ?? 1), 0);
-    for (const k of l) out[k] = Math.floor(((formatos[k] ?? 1) / soma) * 100000) / 1000;
-  }
-  return out;
-}
-
 
 /** Selo giratório do prêmio (mesmo conceito do selo do site da Luisa Rany), em verde. */
 function SeloPremio({ texto, className = "" }: { texto: string; className?: string }) {
@@ -118,10 +82,13 @@ function ProjectPage() {
   const all = useMemo(() => (project.blocks ?? []).flatMap((b) => b.images), [project]);
   const [open, setOpen] = useState<number | null>(null);
   const destaques = useMemo(() => {
-    const out: ProjectImage[] = [];
+    const formatoFeed = (i: ProjectImage) => i.w / i.h >= 0.7 && i.w / i.h <= 1.01;
+    // as artes marcadas como destaque no editor vão primeiro para o leque
+    const out: ProjectImage[] = all.filter((i) => i.destaque && formatoFeed(i)).slice(0, 3);
     for (const b of project.blocks ?? []) {
+      if (out.length === 3) break;
       if (b.layout === "tiles") continue;
-      const im = b.images.find((i) => i.w / i.h >= 0.7 && i.w / i.h <= 1.01);
+      const im = b.images.find((i) => formatoFeed(i) && !out.includes(i));
       if (im) out.push(im);
       if (out.length === 3) break;
     }
@@ -215,45 +182,7 @@ function ProjectPage() {
                 {block.layout === "feed" && block.caption && (
                   <h2 className="mb-5 font-display text-2xl font-bold sm:text-3xl"><T text={block.caption} /> <span className="text-base font-medium text-muted-foreground">{block.images.length}</span></h2>
                 )}
-                {block.layout === "tiles" ? (
-                  <ul className="grid grid-cols-3">
-                    {block.images.map((img, k) => (
-                      <li key={img.src} className="min-w-0">
-                        <button type="button" onClick={() => setOpen(offset + k)} aria-label={`${t("Ampliar")}: ${img.alt}`} className="group block aspect-square w-full cursor-zoom-in overflow-hidden bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
-                          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading={bi === 0 ? "eager" : "lazy"} decoding="async" className="h-full w-full object-contain p-[18%] transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (() => {
-                  const formatos = block.images.map((img) => img.w / img.h);
-                  const cel = larguras(formatos, PADRAO[block.layout].celular);
-                  const tela = larguras(formatos, PADRAO[block.layout].tela);
-                  return (
-                    <ul className="flex flex-wrap">
-                      {block.images.map((img, k) => (
-                        <li key={img.src} className="w-[var(--wc)] min-w-0 sm:w-[var(--wt)]" style={{ "--wc": `${cel[k]}%`, "--wt": `${tela[k]}%` } as CSSProperties}>
-                          <button
-                            type="button"
-                            onClick={() => setOpen(offset + k)}
-                            aria-label={`${t("Ampliar")}: ${img.alt}`}
-                            className="group block w-full cursor-zoom-in overflow-hidden bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
-                          >
-                            <img
-                              src={img.src}
-                              alt={img.alt}
-                              width={img.w}
-                              height={img.h}
-                              loading={bi === 0 ? "eager" : "lazy"}
-                              decoding="async"
-                              className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
-                            />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  );
-                })()}
+                <ProjectMosaic block={block} eager={bi === 0} onOpen={(k) => setOpen(offset + k)} ampliar={t("Ampliar")} />
                 {block.caption && block.layout !== "feed" && <figcaption className="mt-3 text-sm text-muted-foreground"><T text={block.caption} /></figcaption>}
               </figure>
             );

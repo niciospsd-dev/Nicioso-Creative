@@ -15,7 +15,7 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "server" },
       // Páginas ocultas (nenhum link do site aponta para elas): o crawler não as acha sozinho.
-      ...(isStatic ? { pages: [{ path: "/floori" }, { path: "/sports" }, { path: "/sports-editor" }], prerender: {
+      ...(isStatic ? { pages: [{ path: "/floori" }, { path: "/sports" }, { path: "/sports-editor" }, { path: "/projetos-editor" }], prerender: {
               enabled: true,
               crawlLinks: true,
               failOnError: true,

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FlooriRouteImport } from './routes/floori'
+import { Route as ProjetosEditorRouteImport } from './routes/projetos-editor'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as SportsEditorRouteImport } from './routes/sports-editor'
 import { Route as ThumbnailsRouteImport } from './routes/thumbnails'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const FlooriRoute = FlooriRouteImport.update({
   id: '/floori',
   path: '/floori',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosEditorRoute = ProjetosEditorRouteImport.update({
+  id: '/projetos-editor',
+  path: '/projetos-editor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SportsRoute = SportsRouteImport.update({
@@ -80,6 +86,7 @@ const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/floori': typeof FlooriRoute
+  '/projetos-editor': typeof ProjetosEditorRoute
   '/sports': typeof SportsRoute
   '/sports-editor': typeof SportsEditorRoute
   '/thumbnails': typeof ThumbnailsRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/floori': typeof FlooriRoute
+  '/projetos-editor': typeof ProjetosEditorRoute
   '/sports': typeof SportsRoute
   '/sports-editor': typeof SportsEditorRoute
   '/thumbnails': typeof ThumbnailsRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/floori': typeof FlooriRoute
+  '/projetos-editor': typeof ProjetosEditorRoute
   '/sports': typeof SportsRoute
   '/sports-editor': typeof SportsEditorRoute
   '/thumbnails': typeof ThumbnailsRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/floori'
+    | '/projetos-editor'
     | '/sports'
     | '/sports-editor'
     | '/thumbnails'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/floori'
+    | '/projetos-editor'
     | '/sports'
     | '/sports-editor'
     | '/thumbnails'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/floori'
+    | '/projetos-editor'
     | '/sports'
     | '/sports-editor'
     | '/thumbnails'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FlooriRoute: typeof FlooriRoute
+  ProjetosEditorRoute: typeof ProjetosEditorRoute
   SportsRoute: typeof SportsRoute
   SportsEditorRoute: typeof SportsEditorRoute
   ThumbnailsRoute: typeof ThumbnailsRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/floori'
       fullPath: '/floori'
       preLoaderRoute: typeof FlooriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos-editor': {
+      id: '/projetos-editor'
+      path: '/projetos-editor'
+      fullPath: '/projetos-editor'
+      preLoaderRoute: typeof ProjetosEditorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sports': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FlooriRoute: FlooriRoute,
+  ProjetosEditorRoute: ProjetosEditorRoute,
   SportsRoute: SportsRoute,
   SportsEditorRoute: SportsEditorRoute,
   ThumbnailsRoute: ThumbnailsRoute,

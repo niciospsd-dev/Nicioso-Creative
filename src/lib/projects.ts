@@ -1,7 +1,8 @@
+import { arrumarProjeto } from "./projects-arranjo";
 import { logoProjects } from "./logo-projects";
 
 /** Uma imagem do projeto. `w`/`h` são as dimensões reais (evitam pulo de layout). */
-export type ProjectImage = { src: string; w: number; h: number; alt: string };
+export type ProjectImage = { src: string; w: number; h: number; alt: string; /** Marcada no editor: fica maior no mosaico. */ destaque?: boolean };
 
 /** Bloco de imagens. O layout é escolhido pelo formato:
     - "full": peças 16:9 ou mais largas, na largura do conteúdo;
@@ -687,7 +688,8 @@ export const PROJECT_CATEGORIES = [...new Set(projects.map((p) => p.category))];
 export const projectPages = projects.filter((p) => !p.href && !p.inProduction);
 
 export function findProject(slug: string) {
-  return projectPages.find((p) => p.slug === slug);
+  const p = projectPages.find((p) => p.slug === slug);
+  return p && arrumarProjeto(p);
 }
 
 export function nextProject(slug: string) {
