@@ -386,3 +386,9 @@
   .floori-email { overflow-y: auto; }
   .floori-email > img { animation: none; }
 }
+
+@keyframes selo-giro {
+  to {
+    rotate: 360deg;
+  }
+}
