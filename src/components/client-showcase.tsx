@@ -62,6 +62,8 @@ function ClientMark({ client, people = false }: { client: PortfolioClient; peopl
       </div>
       <span className="transition-colors group-hover:text-primary text-center text-xs font-bold leading-snug text-foreground sm:text-sm">
         {client.name}
+        {client.via && <span aria-hidden className="ml-0.5 text-primary">*</span>}
+        {client.via && <span className="sr-only"> (via {client.via})</span>}
       </span>
       {hasThumbs && (
         <span className="-mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-primary sm:text-xs">
@@ -94,5 +96,30 @@ export default function ClientShowcase({ clients, label = "Clientes", people = f
         </li>
       ))}
     </ul>
+  );
+}
+
+/* Logos em rotação: a faixa repete o grupo até passar da largura da tela e anda metade por ciclo,
+   então o laço é contínuo. Para ao passar o mouse; com "reduzir movimento", vira uma grade parada. */
+export function LogoMarquee({ clients, label, reverse = false }: { clients: PortfolioClient[]; label: string; reverse?: boolean }) {
+  const repeat = Math.max(2, Math.ceil(12 / clients.length));
+  const set = Array.from({ length: repeat }, () => clients).flat();
+  return (
+    <div className="logo-marquee group/marquee relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div
+        className="marquee-track flex w-max group-hover/marquee:[animation-play-state:paused]"
+        style={{ animationDuration: `${set.length * 4.5}s`, animationDirection: reverse ? "reverse" : "normal" }}
+      >
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-label={copy === 0 ? label : undefined} aria-hidden={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="flex shrink-0">
+            {set.map((client, i) => (
+              <li key={i} aria-hidden={(copy === 0 && i >= clients.length) || undefined} data-copy={i >= clients.length || undefined} className="w-40 shrink-0 sm:w-48">
+                <ClientMark client={client} />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }

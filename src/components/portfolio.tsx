@@ -28,10 +28,10 @@ import { ThumbStats } from "@/components/views-counter";
 import { ProjectCardGrid } from "@/components/project-cards";
 import { projects } from "@/lib/projects";
 import { LogoCarousel } from "@/components/logo-carousel";
-import ClientShowcase from "@/components/client-showcase";
+import ClientShowcase, { LogoMarquee } from "@/components/client-showcase";
 import { NiciosoBolt } from "@/components/nicioso-bolt";
 import { Asterisk } from "@/components/asterisk";
-import { portfolioClients, portfolioInfluencers } from "@/lib/clients";
+import { portfolioClients, portfolioInfluencers, portfolioTeams } from "@/lib/clients";
 import { THUMBNAIL_PROJECTS } from "@/lib/thumbnail-projects";
 
 export const WHATSAPP_URL = "https://wa.me/5562992178210";
@@ -833,8 +833,11 @@ export function ClientsSection() {
     <section id="clientes" className="scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <SectionHeader title={<><T text="Quem confia" /> <em><T text="no meu trabalho" /></em></>} description="Marcas e criadores que fazem parte dessa história." />
-        <h3 className="font-display text-2xl font-bold text-primary"><T text="Empresas" /></h3>
-        <ClientShowcase clients={portfolioClients} label="Empresas" />
+        <h3 className="font-display text-2xl font-bold text-primary"><T text="Times" /></h3>
+        <div className="mt-4"><LogoMarquee clients={portfolioTeams} label="Times" /></div>
+        <p className="mt-2 text-xs text-muted-foreground"><span className="text-primary">*</span> <T text="Via agência Ingresso S.A." /></p>
+        <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Empresas e agências" /></h3>
+        <div className="mt-4"><LogoMarquee clients={portfolioClients} label="Empresas e agências" reverse /></div>
         <h3 className="mt-10 font-display text-2xl font-bold text-primary"><T text="Influenciadores" /></h3>
         <ClientShowcase clients={portfolioInfluencers} label="Influenciadores" people />
       </div>

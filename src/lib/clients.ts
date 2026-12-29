@@ -5,11 +5,19 @@ export interface PortfolioClient {
   ratio?: number;
   /** Rosto recortado com contorno verde (influenciadores). */
   photoUrl?: string;
+  /** Trabalho feito por meio de uma agência (aparece com * e nota). */
+  via?: string;
 }
+
+// Times. Escudos oficiais (Wikimedia Commons) convertidos para branco, com os detalhes vazados.
+export const portfolioTeams: PortfolioClient[] = [
+  { name: "Goiás Esporte Clube", logoUrl: "/media/clientes/goias-esporte-clube.webp", ratio: 1.003 },
+  { name: "Atlético Goianiense", logoUrl: "/media/clientes/atletico-goianiense.webp", ratio: 0.597, via: "Ingresso S.A" },
+  { name: "Vila Nova", logoUrl: "/media/clientes/vila-nova.webp", ratio: 0.848, via: "Ingresso S.A" },
+];
 
 // Logos recortados das artes originais (public/media/*-cliente-*), sem margem transparente.
 export const portfolioClients: PortfolioClient[] = [
-  { name: "Goiás Esporte Clube", logoUrl: "/media/clientes/goias-esporte-clube.webp", ratio: 1.003 },
   { name: "DO.IT", logoUrl: "/media/clientes/do-it.png", ratio: 0.715 },
   { name: "Due", logoUrl: "/media/clientes/due.png", ratio: 2.985 },
   { name: "Level 8", logoUrl: "/media/clientes/level-8.png", ratio: 4.469 },

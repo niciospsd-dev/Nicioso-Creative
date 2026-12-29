@@ -125,6 +125,11 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+  /* logos em rotação viram uma grade parada, sem as cópias */
+  .logo-marquee { mask-image: none; }
+  .logo-marquee .marquee-track { width: auto; }
+  .logo-marquee .marquee-track > ul { flex-wrap: wrap; justify-content: center; flex-shrink: 1; width: 100%; }
+  .logo-marquee [data-copy] { display: none; }
 }
 
 
