@@ -123,7 +123,7 @@ function ProjectPage() {
   }, [project, all]);
   const current: ProjectImage | undefined = open === null ? undefined : all[open];
   const facts = [
-    { label: "Cliente", value: project.client },
+    { label: "Cliente", value: project.client !== project.title ? project.client : undefined },
     { label: "Ano", value: project.year },
     { label: "Categoria", value: project.category },
     { label: "Função", value: project.role },
@@ -146,6 +146,16 @@ function ProjectPage() {
               <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
                 {(project.paragraphs ?? [project.summary]).map((p) => <p key={p}><T text={p} /></p>)}
               </div>
+              {facts.length > 0 && (
+                <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+                  {facts.map((f) => (
+                    <div key={f.label}>
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary"><T text={f.label} /></dt>
+                      <dd className="mt-1 font-display text-base font-bold"><T text={f.value} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               {project.more && (
                 <Link to={project.more.to} className="mt-6 inline-flex items-center gap-2 font-bold text-primary hover:underline">
                   <T text={project.more.label} /><ArrowUpRight className="h-4 w-4" />
@@ -158,20 +168,10 @@ function ProjectPage() {
             </div>
           </div>
 
-          {facts.length > 0 && (
-            <dl className="mt-14 grid grid-cols-2 border-b border-t-2 border-b-border border-t-primary sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
-              {facts.map((f) => (
-                <div key={f.label} className="border-border py-5 pr-4 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary"><T text={f.label} /></dt>
-                  <dd className="mt-1.5 font-display text-lg font-bold leading-snug"><T text={f.value} /></dd>
-                </div>
-              ))}
-            </dl>
-          )}
 
 
           {secoes.length > 1 && (
-            <nav aria-label={t("Partes do projeto")} className="mt-6 flex flex-wrap items-center gap-2">
+            <nav aria-label={t("Partes do projeto")} className="mt-14 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-sm text-muted-foreground"><T text="Neste projeto:" /></span>
               {secoes.map((sec) => (
                 <a key={sec.id} href={`#${sec.id}`} className="rounded-full border border-border px-3 py-1.5 text-sm font-bold transition-colors hover:border-primary hover:text-primary">
