@@ -13,7 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node .output/server/index.mjs",
-    "build:static": "node scripts/propostas.mjs && STATIC=1 vite build",
+    "build:static": "node scripts/propostas.mjs && STATIC=1 vite build && node scripts/sitemap.mjs",
     "propostas": "node scripts/propostas.mjs",
     "nova-proposta": "node scripts/nova-proposta.mjs"
   },

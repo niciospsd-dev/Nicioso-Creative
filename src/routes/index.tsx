@@ -30,6 +30,12 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Imagem de compartilhamento (WhatsApp, LinkedIn, Instagram...): o topo da home, 1200×630.
+      { property: "og:image", content: "https://nicioso.com/og/nicioso.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Nicioso · Design que conta histórias" },
+      { name: "twitter:image", content: "https://nicioso.com/og/nicioso.jpg" },
     ],
   }),
   component: HomePage,
