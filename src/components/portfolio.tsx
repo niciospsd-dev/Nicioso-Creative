@@ -603,21 +603,12 @@ export function HandmadeBadge({ className = "" }: { className?: string }) {
 }
 
 export function ThumbnailsSection() {
-  const [numeros, setNumeros] = useState("c");
-  useEffect(() => setNumeros(new URLSearchParams(location.search).get("numeros") ?? "c"), []);
-  const header = <SectionHeader title={<><T text="Histórias" /> <em><T text="à primeira vista" /></em></>} description="Uma imagem, um convite. Thumbnails para criadores de conteúdo de games e eSports." />;
   return (
     <section id="thumbnails" className="scroll-mt-20 border-y border-border bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        {numeros === "b" ? (
-          <div className="mb-10 grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] [&>div:first-child]:mb-0">{header}<ThumbStats variante="b" /></div>
-        ) : numeros === "c" ? (<>{header}<ThumbStats variante="c" /></>)
-          : numeros === "a" ? (<>{header}<ThumbStats variante="a" /></>) : header}
-        <ThumbnailBento
-          projects={THUMBNAIL_PROJECTS}
-          sobreDestaque={numeros === "d" ? <ThumbStats variante="d" /> : undefined}
-          rodape={numeros === "e" ? <ThumbStats variante="e" /> : undefined}
-        />
+        <SectionHeader title={<><T text="Histórias" /> <em><T text="à primeira vista" /></em></>} description="Uma imagem, um convite. Thumbnails para criadores de conteúdo de games e eSports." />
+        {/* os números fecham a seção, ao lado do convite para a página completa */}
+        <ThumbnailBento projects={THUMBNAIL_PROJECTS} rodape={<ThumbStats />} />
       </div>
     </section>
   );

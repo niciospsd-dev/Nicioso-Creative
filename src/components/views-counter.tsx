@@ -61,82 +61,29 @@ export function Stat({ value, label, size, labelClassName = "" }: { value: strin
   );
 }
 
-/** Números das thumbnails na home, fora da grade. Variantes em teste (?numeros=a|b):
-    a = faixa de colunas entre o título e a grade (como placar, com fios finos);
-    b = no cabeçalho da seção, ao lado do título. Contagem rápida quando aparece na tela. */
-export function ThumbStats({ variante }: { variante: string }) {
+/** Números das thumbnails na home: fecham a seção, na linha do botão "Ver todas as thumbnails".
+    Visualizações em destaque (condensada, verde); curtidas e vídeos de apoio. Contagem rápida ao aparecer. */
+export function ThumbStats() {
   const { t, language } = useLanguage();
   const element = useRef<HTMLDivElement>(null);
   const progress = useCountUp(element, 1200);
   const lang = language === "en" ? "en" : "pt";
   const s = THUMBNAIL_STATS;
-  const views = compactViews(countAtProgress(progress, s.views), lang);
-  const likes = compactLikes(countAtProgress(progress, s.likes));
-  const videos = String(countAtProgress(progress, s.videos));
-  const placar = "font-display font-extrabold leading-[0.8] tracking-[-0.02em] tabular-nums [font-stretch:75%]";
-  const rotulo = "text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground";
   const L = (pt: string, en: string) => (lang === "en" ? en : pt);
-
-  if (variante === "c" || variante === "e") {
-    // c: no cabeçalho, abaixo do texto; e: no rodapé, ao lado do botão. Número e rótulo lado a lado.
-    return (
-      <div ref={element} role="img" aria-label={statsLabel(t, lang)} className={variante === "c" ? "mb-10" : ""}>
-        <div aria-hidden>
-          <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
-            <span className={`${placar} text-[5.5rem] text-primary sm:text-[6.5rem]`}>{views}</span>
-            <span className="pb-1">
-              <span className={`${rotulo} block`}>{L("Visualizações", "Views")}</span>
-              <span className="mt-1.5 block text-sm text-muted-foreground"><span className="font-bold text-foreground">{likes}</span> {L("curtidas", "likes")} · <span className="font-bold text-foreground">{videos}</span> {L("vídeos", "videos")}</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (variante === "d") {
-    // placar sobre a thumbnail principal, no canto, como numa transmissão
-    return (
-      <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="pointer-events-none absolute right-3 top-3 sm:right-5 sm:top-5">
-        <div aria-hidden className="border border-primary/50 bg-background/85 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-4">
-          <span className={`${rotulo} block !text-primary`}>{L("Visualizações", "Views")}</span>
-          <span className={`${placar} mt-2 block text-5xl text-foreground sm:text-7xl`}>{views}</span>
-          <span className="mt-2 block border-t border-border pt-2 text-[11px] text-muted-foreground sm:text-xs"><span className="font-bold text-foreground">{likes}</span> {L("curtidas", "likes")} · <span className="font-bold text-foreground">{videos}</span> {L("vídeos", "videos")}</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (variante === "b") {
-    return (
-      <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="lg:text-right">
-        <div aria-hidden>
-          <span className={`${placar} block text-[6.5rem] text-primary sm:text-[8rem]`}>{views}</span>
-          <p className={`${rotulo} mt-3`}>{L("Visualizações", "Views")}</p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            <span className="font-bold text-foreground">{likes}</span> {L("curtidas", "likes")} <span className="mx-2 text-border">|</span>
-            <span className="font-bold text-foreground">{videos}</span> {L("vídeos", "videos")}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  const itens = [
-    { valor: views, rotulo: L("Visualizações", "Views"), principal: true },
-    { valor: likes, rotulo: L("Curtidas", "Likes"), principal: false },
-    { valor: videos, rotulo: L("Vídeos", "Videos"), principal: false },
-  ];
   return (
-    <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="mb-10">
-      <dl aria-hidden className="grid grid-cols-2 border-y border-border sm:grid-cols-[2fr_1fr_1fr]">
-        {itens.map((it, i) => (
-          <div key={it.rotulo} className={`flex flex-col justify-end py-6 ${it.principal ? "col-span-2 border-b border-border sm:col-span-1 sm:border-b-0 sm:pr-8" : "px-0 sm:px-8"} ${i === 2 ? "border-l border-border pl-6" : ""} ${i === 1 ? "sm:border-l sm:border-border" : ""}`}>
-            <dd className={`${placar} ${it.principal ? "text-[6.5rem] text-primary sm:text-[8rem] lg:text-[10rem]" : "text-6xl text-foreground lg:text-7xl"}`}>{it.valor}</dd>
-            <dt className={`${rotulo} mt-4`}>{it.rotulo}</dt>
-          </div>
-        ))}
-      </dl>
+    <div ref={element} role="img" aria-label={statsLabel(t, lang)}>
+      <div aria-hidden className="flex flex-wrap items-end gap-x-5 gap-y-2">
+        <span className="font-display text-[5.5rem] font-extrabold leading-[0.8] tracking-[-0.02em] text-primary tabular-nums [font-stretch:75%] sm:text-[6.5rem]">
+          {compactViews(countAtProgress(progress, s.views), lang)}
+        </span>
+        <span className="pb-1">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">{L("Visualizações", "Views")}</span>
+          <span className="mt-1.5 block text-sm text-muted-foreground">
+            <span className="font-bold text-foreground">{compactLikes(countAtProgress(progress, s.likes))}</span> {L("curtidas", "likes")} ·{" "}
+            <span className="font-bold text-foreground">{countAtProgress(progress, s.videos)}</span> {L("vídeos", "videos")}
+          </span>
+        </span>
+      </div>
     </div>
   );
 }
