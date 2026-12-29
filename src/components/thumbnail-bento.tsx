@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
@@ -8,7 +9,7 @@ import type { ThumbnailProject } from "@/lib/thumbnail-projects";
 
 /* Destaque grande + grade: a primeira thumb ocupa 2×2, as demais ficam ao lado,
    e o contador fecha a grade com o convite para a página completa. */
-export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
+export function ThumbnailBento({ projects, sobreDestaque, rodape }: { projects: ThumbnailProject[]; sobreDestaque?: ReactNode; rodape?: ReactNode }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState<ThumbnailProject | null>(null);
   const items = projects.filter((p) => p.imageUrl).slice(0, 4).map((p) => ({ ...p, imageUrl: (p.homeImageUrl ?? p.imageUrl)! }));
@@ -16,7 +17,7 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
     <>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5 print:grid-cols-3">
         {items.map((p, i) => (
-          <li key={p.name} className={i === 0 ? "sm:col-span-2 lg:col-span-3 print:col-span-3" : i === 3 ? "sm:col-span-2 lg:col-span-1 print:col-span-1" : ""}>
+          <li key={p.name} className={`${i === 0 ? "relative sm:col-span-2 lg:col-span-3 print:col-span-3" : i === 3 ? "sm:col-span-2 lg:col-span-1 print:col-span-1" : ""}`}>
             <button
               type="button"
               onClick={() => setOpen(p)}
@@ -38,10 +39,12 @@ export function ThumbnailBento({ projects }: { projects: ThumbnailProject[] }) {
                 <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0 text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </span>
             </button>
+            {i === 0 && sobreDestaque}
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex justify-center sm:justify-end print:hidden">
+      <div className={`mt-8 flex flex-col gap-8 print:hidden sm:flex-row sm:items-end ${rodape ? "sm:justify-between" : "items-center sm:justify-end"}`}>
+        {rodape}
         <Button asChild size="lg" className="rounded-full px-7 py-6 text-base font-bold">
           <Link to="/thumbnails"><T text="Ver todas as thumbnails" /><ArrowUpRight /></Link>
         </Button>

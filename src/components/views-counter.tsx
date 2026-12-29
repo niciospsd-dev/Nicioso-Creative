@@ -77,6 +77,36 @@ export function ThumbStats({ variante }: { variante: string }) {
   const rotulo = "text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground";
   const L = (pt: string, en: string) => (lang === "en" ? en : pt);
 
+  if (variante === "c" || variante === "e") {
+    // c: no cabeçalho, abaixo do texto; e: no rodapé, ao lado do botão. Número e rótulo lado a lado.
+    return (
+      <div ref={element} role="img" aria-label={statsLabel(t, lang)} className={variante === "c" ? "mb-10" : ""}>
+        <div aria-hidden>
+          <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
+            <span className={`${placar} text-[5.5rem] text-primary sm:text-[6.5rem]`}>{views}</span>
+            <span className="pb-1">
+              <span className={`${rotulo} block`}>{L("Visualizações", "Views")}</span>
+              <span className="mt-1.5 block text-sm text-muted-foreground"><span className="font-bold text-foreground">{likes}</span> {L("curtidas", "likes")} · <span className="font-bold text-foreground">{videos}</span> {L("vídeos", "videos")}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variante === "d") {
+    // placar sobre a thumbnail principal, no canto, como numa transmissão
+    return (
+      <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="pointer-events-none absolute right-3 top-3 sm:right-5 sm:top-5">
+        <div aria-hidden className="border border-primary/50 bg-background/85 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-4">
+          <span className={`${rotulo} block !text-primary`}>{L("Visualizações", "Views")}</span>
+          <span className={`${placar} mt-2 block text-5xl text-foreground sm:text-7xl`}>{views}</span>
+          <span className="mt-2 block border-t border-border pt-2 text-[11px] text-muted-foreground sm:text-xs"><span className="font-bold text-foreground">{likes}</span> {L("curtidas", "likes")} · <span className="font-bold text-foreground">{videos}</span> {L("vídeos", "videos")}</span>
+        </div>
+      </div>
+    );
+  }
+
   if (variante === "b") {
     return (
       <div ref={element} role="img" aria-label={statsLabel(t, lang)} className="lg:text-right">
