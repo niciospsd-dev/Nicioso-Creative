@@ -3,6 +3,11 @@ export type Language = "pt" | "en" | "es";
 /** Espanhol só existe na página de design esportivo (/sports): aqui ficam os textos das peças
     compartilhadas (menu e rodapé). O seletor do resto do site continua PT/EN. */
 export const SPANISH: Record<string, string> = {
+  "Área em obras": "En obras",
+  "Área em": "En",
+  "obras.": "obras.",
+  "Essa página não existe ou mudou de endereço. O resto do site está de pé:": "Esta página no existe o cambió de dirección. El resto del sitio sigue en pie:",
+  "Voltar ao início": "Volver al inicio",
   "Abrir menu": "Abrir menú",
   "Fechar menu": "Cerrar menú",
   "Menu": "Menú",
@@ -15,6 +20,11 @@ export const SPANISH: Record<string, string> = {
 };
 
 export const ENGLISH: Record<string, string> = {
+  "Área em obras": "Under construction",
+  "Área em": "Under",
+  "obras.": "construction.",
+  "Essa página não existe ou mudou de endereço. O resto do site está de pé:": "This page doesn't exist or has moved. The rest of the site is still standing:",
+  "Voltar ao início": "Back to home",
   "Ver mais projetos": "See more projects",
   "Dia a Dia Atacadista": "Dia a Dia Atacadista",
   "Ogef": "Ogef",

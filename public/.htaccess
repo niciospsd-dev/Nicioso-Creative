@@ -2,8 +2,9 @@
 DirectoryIndex index.html
 Options -Indexes
 
-# Endereços sem página própria abrem o site, que mostra "página não encontrada".
-ErrorDocument 404 /index.html
+# Endereços sem página própria abrem a "casca" do site (sem conteúdo de rota), que mostra a página "Área em obras".
+# (Com /index.html, a home aparecia por um instante antes da página de erro.)
+ErrorDocument 404 /_shell.html
 
 # Força HTTPS.
 <IfModule mod_rewrite.c>
